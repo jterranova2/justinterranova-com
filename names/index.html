@@ -221,6 +221,13 @@ textarea{display:block;width:100%;margin:8px 0;min-height:110px;padding:12px 14p
         <div class="row"><button class="btn" id="linkOther"></button><button class="btn ghost" id="linkMe">Copy my link</button></div>
         <p id="linkmsg" class="muted small" aria-live="polite"></p>
         <textarea id="linkbox" readonly hidden aria-label="Link to copy"></textarea>
+        <div id="mailbox" hidden>
+          <p class="sec">Email when a round is done</p>
+          <p id="mailinfo" class="muted small"></p>
+          <form id="mailset" class="tools"><input type="text" id="mailkey" maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="EmailJS public key" aria-label="EmailJS public key"><button class="btn">Save</button></form>
+          <div id="mailon" class="row" hidden><button class="btn ghost" id="mailtest">Send me a test email</button><button class="btn ghost" id="mailoff">Turn off</button></div>
+          <p id="mailmsg" class="muted small" aria-live="polite"></p>
+        </div>
       </div>
       <button class="btn ghost" id="reset">Clear all ratings</button>
       <p id="deckinfo" class="muted small"></p>
@@ -288,9 +295,9 @@ function cleanPl(d){const o=blank();if(!d||typeof d!=="object")return o;
   for(const [f,max] of [["s2",5],["s3",10]])if(d[f]&&typeof d[f]==="object")for(const k of Object.keys(d[f])){const v=d[f][k];if(okName(k)&&Array.isArray(v)&&(v[0]===null||(Number.isInteger(v[0])&&v[0]>=1&&v[0]<=max)))o[f][k]=[v[0],num(v[1])]}
   if(d.fl&&typeof d.fl==="object"&&Array.isArray(d.fl.r1)&&[0,1].includes(d.fl.r1[0]))o.fl.r1=[d.fl.r1[0],num(d.fl.r1[1])];
   return o}
-function cleanSet(d){const o={p:["",""],sur:"Terranova",mid:"",ts:0};if(!d||typeof d!=="object")return o;
+function cleanSet(d){const o={p:["",""],sur:"Terranova",mid:"",mk:"",ts:0};if(!d||typeof d!=="object")return o;
   if(Array.isArray(d.p))o.p=[str(d.p[0],16),str(d.p[1],16)];
-  o.sur=typeof d.sur==="string"?d.sur.slice(0,24):"Terranova";o.mid=str(d.mid,24);o.ts=num(d.ts);return o}
+  o.sur=typeof d.sur==="string"?d.sur.slice(0,24):"Terranova";o.mid=str(d.mid,24);o.mk=typeof d.mk==="string"&&/^[A-Za-z0-9_-]{6,64}$/.test(d.mk)?d.mk:"";o.ts=num(d.ts);return o}
 function cleanFin(d){const o={top:[],ts:0};if(!d||typeof d!=="object")return o;
   if(Array.isArray(d.top))o.top=d.top.filter(okName).slice(0,3);o.ts=num(d.ts);return o}
 
@@ -484,7 +491,13 @@ const order=(L,p,r)=>L.slice().sort((a,b)=>hash(a+"|"+r+"|"+p)-hash(b+"|"+r+"|"+
 function numBtns(r,cur,n){let h="";for(let v=1;v<=(r===2?5:10);v++)h+=`<button data-sc="${v}" data-r="${r}" data-n="${esc(n)}" aria-pressed="${cur===v}" aria-label="${v}">${v}</button>`;return h}
 function finishR1(){if(fin1(me)){S.pl[me].fl.r1=[0,now()];S.pl[me].ts=now();save("p"+me);finArm=0;render();return}
   if(now()-finArm>4000){finArm=now();render();setTimeout(()=>{if(finArm&&now()-finArm>=4000){finArm=0;render()}},4100);return}
-  finArm=0;S.pl[me].fl.r1=[1,now()];S.pl[me].ts=now();override=null;cur=null;save("p"+me);render()}
+  finArm=0;S.pl[me].fl.r1=[1,now()];S.pl[me].ts=now();override=null;cur=null;save("p"+me);render();notify(1)}
+/* email the other player when one finishes a round; tpl[p] is the template that emails player p */
+const EJS={url:"https://api.emailjs.com/api/v1.0/email/send",svc:"names_gmail",tpl:["to_dad","to_mom"]};
+async function mailTo(p){const k=S.set.mk;if(!SITE||PREVIEW||!k)return false;
+  try{const r=await fetch(EJS.url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({service_id:EJS.svc,template_id:EJS.tpl[p],user_id:k,template_params:{}})});return !!r.ok}catch(e){return false}}
+const mailKey=st=>LS+"-mailed-"+me+"-"+st;
+function notify(st){if(!SITE||PREVIEW||!S.set.mk)return;try{if(localStorage.getItem(mailKey(st)))return;localStorage.setItem(mailKey(st),String(now()))}catch(e){return}mailTo(1-me)}
 function checkNews(){if(!SITE||!RR)return;const o=1-me,R=RR,m=fin1(o)?(R.d2[o]?(R.d3[o]?3:2):1):0,k=LS+"-seen";let seen=0;
   try{seen=+(localStorage.getItem(k)||0)}catch(e){}
   if(m>seen&&ready.size===4){const mine=[fin1(me),R.d2[me],R.d3[me]][m-1];
@@ -621,6 +634,9 @@ function sendLink(p,btn){const u=linkFor(p);
   else copyText(u,$("linkmsg"),$("linkbox"))}
 function renderSetup(){$("sitebox").hidden=!SITE;if(SITE)$("linkOther").textContent=`Send ${pn(1-me)} the link`;for(const i of [0,1]){const el=$("n"+i);if(document.activeElement!==el)el.value=S.set.p[i]}
   if(document.activeElement!==$("sur"))$("sur").value=S.set.sur;
+  $("mailbox").hidden=!SITE||PREVIEW||me!==0;
+  if(!$("mailbox").hidden){const on=!!S.set.mk,o=pn(1-me);$("mailset").hidden=on;$("mailon").hidden=!on;
+    $("mailinfo").textContent=on?`On. You get an email when ${o} finishes a round, and ${o} gets one when you do.`:`Get an email when ${o} finishes a round, and ${o} gets one when you do. In EmailJS, open Account, copy your Public Key and paste it here.`}
   if(!resetArm)$("reset").textContent=SITE?"Clear my ratings":"Clear all ratings";
   $("deckinfo").textContent=`The deck has ${BASE.length.toLocaleString("en-US")} boy names in ${STYLES.length} styles. Each of you only sees names you haven't rated yet.`}
 function render(){
@@ -683,12 +699,17 @@ $("mcopy").onclick=()=>{const m=matches(),t=`Names we both love: ${m.both.map(x=
 $("fbody").addEventListener("click",e=>{const b=e.target.closest("[data-sc]");
   if(b){const r=+b.dataset.r,n=b.dataset.n,v=+b.dataset.sc;if(r!==RR.stage)return;const m=S.pl[me]["s"+r],prev=m[n]||null;
     if(prev&&prev[0]===v)return;
-    hist2.push({r,n,prev});if(hist2.length>80)hist2.shift();m[n]=[v,now()];S.pl[me].ts=now();save("p"+me);render();return}
+    hist2.push({r,n,prev});if(hist2.length>80)hist2.shift();m[n]=[v,now()];S.pl[me].ts=now();save("p"+me);render();if(r===2&&RR.d2[me])notify(2);if(r===3&&RR.d3[me])notify(3);return}
   const a=e.target.closest("[data-a]");if(!a)return;const act=a.dataset.a;
   if(act==="back"){for(let i=hist2.length-1;i>=0;i--)if(hist2[i].r===RR.stage){const h=hist2.splice(i,1)[0];S.pl[me]["s"+h.r][h.n]=[h.prev?h.prev[0]:null,now()];S.pl[me].ts=now();save("p"+me);render();return}}
   if(act==="reopen"){S.pl[me].fl.r1=[0,now()];S.pl[me].ts=now();save("p"+me);location.hash="rate"}
   if(act==="reveal"||act==="again"){revealed=true;$("fbody")._h="";render();scrollTo(0,0)}});
 $("fin1").onclick=finishR1;
+$("mailset").addEventListener("submit",e=>{e.preventDefault();const v=$("mailkey").value.trim();
+  if(!/^[A-Za-z0-9_-]{6,64}$/.test(v)){$("mailmsg").textContent="That doesn't look like an EmailJS public key.";return}
+  S.set.mk=v;S.set.ts=now();$("mailkey").value="";$("mailmsg").textContent="Saved. Send yourself a test email to check it.";save("set");render()});
+$("mailtest").onclick=async()=>{$("mailmsg").textContent="Sending…";$("mailmsg").textContent=await mailTo(me)?"Sent. Check your inbox.":"That didn't send. Check the key, or try again in a minute."};
+$("mailoff").onclick=()=>{S.set.mk="";S.set.ts=now();$("mailmsg").textContent="Emails are off.";save("set");render()};
 function helloSeen(){try{return !!localStorage.getItem(LS+"-hello")}catch(e){return true}}
 $("hello").addEventListener("click",e=>{if(e.target.id!=="hellogo")return;try{localStorage.setItem(LS+"-hello","1")}catch(err){}render()});
 $("copy").onclick=()=>{const F=RR.final;if(!F.length)return;const t=`Our top match: ${full(F[0])}`+(F.length>1?`. Runners-up: ${F.slice(1,5).map((n,i)=>`${i+2}. ${full(n)}`).join(", ")}`:"")+".";
@@ -697,7 +718,7 @@ $("copy").onclick=()=>{const F=RR.final;if(!F.length)return;const t=`Our top mat
 $("reset").onclick=()=>{const b=$("reset"),lab=SITE?"Clear my ratings":"Clear all ratings";
   if(now()-resetArm>4000){resetArm=now();b.textContent=SITE?"Tap again to clear all your ratings":"Tap again to clear both lists";setTimeout(()=>{if(now()-resetArm>=4000){resetArm=0;b.textContent=lab}},4100);return}
   resetArm=0;b.textContent=lab;const t=now();
-  if(SITE){S.pl[me]={...blank(),reset:t,ts:t};hist=hist.filter(h=>h.p!==me);hist2=[];override=null;cur=null;save("p"+me);render();return}
+  if(SITE){S.pl[me]={...blank(),reset:t,ts:t};for(const st of [1,2,3])try{localStorage.removeItem(mailKey(st))}catch(e){}hist=hist.filter(h=>h.p!==me);hist2=[];override=null;cur=null;save("p"+me);render();return}
   S.pl=[{...blank(),reset:t,ts:t},{...blank(),reset:t,ts:t}];S.fin={top:[],ts:t};hist=[];hist2=[];override=null;cur=null;
   save("p0","p1","fin");render()};
 addEventListener("hashchange",route);
