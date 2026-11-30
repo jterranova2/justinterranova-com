@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Soulflake · Justin Terranova</title>
+  <meta name="description" content="Soulflake is a live consumer AI app I designed and shipped solo: a living portrait of each person, an AI guide that talks back, and a backend built so the AI can't run up a bill." />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d1317" media="(prefers-color-scheme: dark)" />
+  <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../styles.css?v=8" />
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://www.justinterranova.com/projects/soulflake/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Justin Terranova" />
+  <meta property="og:title" content="Soulflake · a live AI app, built solo · Justin Terranova" />
+  <meta property="og:description" content="A living portrait of each person, an AI guide that talks back, and a backend built so the AI can't run up a bill." />
+  <meta property="og:url" content="https://www.justinterranova.com/projects/soulflake/" />
+  <meta property="og:image" content="https://www.justinterranova.com/assets/soulflake/oracle.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Soulflake's Oracle: ask what you can't see" />
+  <meta name="twitter:card" content="summary_large_image" />
+</head>
+<body class="proj">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../../index.html">Justin Terranova</a>
+      <nav class="top-nav" aria-label="Site">
+        <a class="hide-sm" href="../../index.html#results">Results</a>
+        <a class="hide-sm" href="../../index.html#experience">Experience</a>
+        <a href="../../index.html#work">Projects</a>
+        <a href="../../resume.html">Resume</a>
+        <button class="theme" type="button" aria-label="Switch to dark theme">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero p-hero" aria-labelledby="p-h">
+      <div class="wrap">
+        <p class="crumbs"><a href="../../index.html#work">Things I've built</a> <span aria-hidden="true">/</span> Soulflake</p>
+        <div class="p-hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Independent work &middot; 2025 to now</p>
+            <h1 id="p-h">Soulflake</h1>
+            <p class="hero-sub">A live consumer AI app I designed and shipped solo.</p>
+            <p class="hero-body">A living portrait of each person, an AI guide that talks back, and a backend built so the AI can't run up a bill. I set the product and the architecture, and Claude Code writes most of the code under my direction.</p>
+            <div class="hero-act">
+              <a class="btn" href="https://www.soulflake.com/" rel="noopener">Try it at soulflake.com
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 11l6-6M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              </a>
+              <a class="btn-ghost" href="#walkthrough">Ask for a walkthrough</a>
+            </div>
+          </div>
+          <figure class="shot">
+            <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>soulflake.com</span></div>
+            <img src="../../assets/soulflake/home.jpg" alt="Soulflake's home page: a glowing snowflake beside the line Be heard. Be seen. Be known., and a button to start a 6-minute snapshot" width="1389" height="703" />
+            <figcaption>The home page, live today.</figcaption>
+          </figure>
+        </div>
+
+        <ul class="figs" aria-label="Soulflake by the numbers">
+          <li><p class="r-fig">9</p><p>facets of a person, from personality to story and mood</p></li>
+          <li><p class="r-fig">60</p><p>pages and tools, from quick tests to games</p></li>
+          <li><p class="r-fig">12</p><p>server functions behind all of it</p></li>
+          <li><p class="r-fig">150+</p><p>versioned database changes, each one reviewable</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- What it does -->
+    <section class="sec" id="what" aria-labelledby="what-h">
+      <div class="wrap sec-grid">
+        <header class="sec-head">
+          <h2 id="what-h">What it does</h2>
+          <p class="sec-lede">One picture of a whole person that grows with every answer, and changes as they do.</p>
+        </header>
+        <div class="sec-body">
+          <p class="p-lead">Soulflake builds a picture of a person across nine facets: personality, taste, values, relationships, motivation, strengths, habits, story and mood. It's drawn as a snowflake shaped only by their answers. Anyone can start without an account, and friends can compare, play together and visit each other.</p>
+          <ul class="feats">
+            <li>
+              <img src="../../assets/soulflake/oracle.jpg" alt="The Oracle: ask what you can't see. It answers from everything your Soulflake knows about you." width="1200" height="630" loading="lazy" />
+              <h3>The Oracle</h3>
+              <p>An AI guide that answers from everything a person's Soulflake knows about them.</p>
+            </li>
+            <li>
+              <img src="../../assets/soulflake/mediator.jpg" alt="The Mediator: hear each other. Talk it through with someone, with a guide who knows you both." width="1200" height="630" loading="lazy" />
+              <h3>The Mediator</h3>
+              <p>Two people talk something through with a guide who knows them both and never takes sides.</p>
+            </li>
+            <li>
+              <img src="../../assets/soulflake/soulglobe.jpg" alt="The Soul Globe: a snowy camp at night with a campfire, string lights and an igloo." width="1200" height="630" loading="lazy" />
+              <h3>The Soul Globe</h3>
+              <p>A shared 3D world in the browser, where each friend's igloo is built from what they share.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it's built -->
+    <section class="sec" id="built" aria-labelledby="built-h">
+      <div class="wrap sec-grid">
+        <header class="sec-head">
+          <h2 id="built-h">How it's built</h2>
+          <p class="sec-lede">Small, plain parts, each with one job. The database enforces the rules, so the page code doesn't have to be trusted.</p>
+        </header>
+        <div class="sec-body">
+          <figure class="arch" aria-labelledby="arch-cap">
+            <div class="arch-grid">
+              <div class="node n-a">
+                <p class="n-kind">Browser</p>
+                <h3>The site</h3>
+                <ul><li>Hand-written HTML, CSS and JS</li><li>Snowflake drawn from the person's own data</li><li>Answers kept here until they save</li></ul>
+              </div>
+              <p class="arrow ar-1" aria-hidden="true"><svg viewBox="0 0 32 12" width="32" height="12" focusable="false"><path d="M1 6h28"/><path d="M24 1.5l5 4.5-5 4.5"/></svg><span>calls</span></p>
+              <div class="node n-b">
+                <p class="n-kind">Server</p>
+                <h3>Vercel functions</h3>
+                <ul><li>Check the person's limits first</li><li>Log each AI call's size, never its words</li></ul>
+              </div>
+              <p class="arrow ar-2" aria-hidden="true"><svg viewBox="0 0 32 12" width="32" height="12" focusable="false"><path d="M1 6h28"/><path d="M24 1.5l5 4.5-5 4.5"/></svg><span>asks</span></p>
+              <div class="n-stack">
+                <div class="node n-c">
+                  <p class="n-kind">AI</p>
+                  <h3>Claude, by Anthropic</h3>
+                  <ul><li>Larger model for the deep moments</li><li>Small, fast model for the rest</li></ul>
+                </div>
+                <div class="node n-d">
+                  <p class="n-kind">Voice</p>
+                  <h3>ElevenLabs, Gemini Live</h3>
+                  <ul><li>Live voice sessions</li><li>Recorded narration, cached</li></ul>
+                </div>
+              </div>
+              <p class="arrow down ar-3" aria-hidden="true"><svg viewBox="0 0 12 40" width="12" height="40" focusable="false"><path class="ln" d="M6 1v35"/><path d="M1.5 31.5l4.5 5 4.5-5"/></svg><span>reads and saves own rows</span></p>
+              <p class="arrow down ar-4" aria-hidden="true"><svg viewBox="0 0 12 40" width="12" height="40" focusable="false"><path class="ln" d="M6 1v35"/><path d="M1.5 31.5l4.5 5 4.5-5"/></svg><span>counts uses, logs calls</span></p>
+              <div class="node n-db">
+                <p class="n-kind">Data</p>
+                <h3>Supabase Postgres</h3>
+                <ul><li>Row-level security on every table</li><li>Anonymous sign-in from the first answer</li><li>Per-person limits and a monthly AI cap</li></ul>
+              </div>
+            </div>
+            <figcaption id="arch-cap">The browser talks to the database directly for a person's own data, and to the server for anything that costs money or needs a secret key.</figcaption>
+          </figure>
+
+          <dl class="skills stack">
+            <div><dt>Front end</dt><dd>Hand-written HTML, CSS and JavaScript, no framework. The snowflake is drawn in the visitor's browser, so it costs nothing to serve. Three.js for the 3D world.</dd></div>
+            <div><dt>Server</dt><dd>Vercel serverless functions, deployed from GitHub on every push.</dd></div>
+            <div><dt>Data</dt><dd>Supabase Postgres with row-level security, anonymous sign-in and an append-only record of raw answers. Every schema change is a versioned migration.</dd></div>
+            <div><dt>AI</dt><dd>Anthropic's Claude: the larger model for the Oracle, the Mediator and full portraits, a small fast one for quick pieces like recommendations.</dd></div>
+            <div><dt>Voice</dt><dd>ElevenLabs and Google's Gemini Live for live voice, with recorded narration cached so nothing is paid for twice.</dd></div>
+            <div><dt>Also</dt><dd>Cloudflare Turnstile for bot checks, Resend for email.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Role -->
+    <section class="sec p-role" aria-labelledby="role-h">
+      <div class="wrap sec-grid">
+        <header class="sec-head">
+          <h2 id="role-h">My role</h2>
+        </header>
+        <div class="sec-body">
+          <p class="p-lead">Founder, product designer and architect, working solo. I decide what gets built, design the data model and how the AI uses it, and direct Claude Code, which writes most of the code.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hard problems -->
+    <section class="sec" id="problems" aria-labelledby="prob-h">
+      <div class="wrap sec-grid">
+        <header class="sec-head">
+          <h2 id="prob-h">Three hard problems</h2>
+          <p class="sec-lede">The same order I use at work: get the data right, keep the costs in check, and measure before changing anything.</p>
+        </header>
+        <ol class="steps">
+          <li>
+            <p class="s-num" aria-hidden="true">1</p>
+            <h3>Privacy built into the database</h3>
+            <p>People tell Soulflake personal things, and their friends should see some of it, not all of it. Answers stay in the visitor's browser until they choose to save. Every table has row-level security, so the database itself only lets each person read and change their own rows, and friends see only the facets each person switches on. A plain-English data page explains all of it.</p>
+            <p class="s-out"><span>Result</span> Privacy that holds even if a page has a bug</p>
+          </li>
+          <li>
+            <p class="s-num" aria-hidden="true">2</p>
+            <h3>AI that can't run up a bill</h3>
+            <p>Open AI features on a public site invite a surprise bill, from a bot or one busy day. Every AI feature asks the database before it runs, and it counts the use against per-person weekly limits. Each call is logged by size, never by its words. The larger model is kept for the deep moments, and a monthly cap rests the AI features for everyone if usage ever passes it.</p>
+            <p class="s-out"><span>Result</span> A worst case that's known and capped ahead of time</p>
+          </li>
+          <li>
+            <p class="s-num" aria-hidden="true">3</p>
+            <h3>Measured before cutting</h3>
+            <p>Database traffic went over the hosting plan's monthly allowance, about 5.7 GB against 5 GB, and 98% of it was database reads. I ranked the causes before changing anything. The biggest was my own internal tools re-downloading pictures, so that went first, and the rest is queued in order of payoff. New rules came out of it: never poll pictures or big rows, check for news once a minute at most, and save only when something changed.</p>
+            <p class="s-out"><span>Result</span> The biggest cause fixed first, with nothing taken away from members</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Next -->
+    <section class="sec p-next" aria-labelledby="next-h">
+      <div class="wrap sec-grid">
+        <header class="sec-head">
+          <h2 id="next-h">What's next</h2>
+        </header>
+        <div class="sec-body">
+          <p class="p-lead">A story-first, voice-led version, where the guide starts the conversation.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="walkthrough" aria-labelledby="contact-h">
+      <div class="wrap">
+        <h2 id="contact-h">Want the walkthrough?</h2>
+        <p class="contact-body">The code is private, but I'm glad to walk you through how it's built, from the data model to the AI design.</p>
+        <p class="contact-mail"><a href="mailto:jterranova2@gmail.com">jterranova2@gmail.com</a></p>
+        <ul class="contact-links">
+          <li><a href="https://www.soulflake.com/" rel="noopener">soulflake.com</a></li>
+          <li><a href="https://www.linkedin.com/in/justinterranova/" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="../../resume.html">Resume</a></li>
+          <li><a href="../../index.html">Home</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <p>&copy; <span class="year">2026</span> Justin Terranova</p>
+      <p>No tracking, no cookies.</p>
+    </div>
+  </footer>
+  <script src="../../script.js?v=7" defer></script>
+</body>
+</html>
