@@ -374,22 +374,30 @@ function onRemote(k,s){const conf=!s.metadata.fromCache;let newer=false;
 function fbStore(base,rm){
   const url=d=>`${base}/rooms/${rm}/${d}.json`,mk=c=>{const e=new Error(c);e.code=c;return e};
   const snap=v=>{let d=null;try{d=v&&typeof v.j==="string"?JSON.parse(v.j):null}catch(e){}return {exists:!!d,data:()=>d,metadata:{fromCache:false,hasPendingWrites:false}}};
+  /* one live connection for the whole list, so two open tabs never run out of connections */
+  const subs={};let es=null,poll=0,dead=false,started=false;
+  const deliver=(d,v)=>{const x=subs[d];if(x)x.next(snap(v))};
+  const failAll=()=>{if(dead)return;dead=true;if(es)es.close();clearInterval(poll);for(const d in subs)subs[d].fail&&subs[d].fail(mk("permission-denied"))};
+  const get=async d=>{if(dead)return;try{const r=await fetch(url(d),{cache:"no-store"});
+    if(r.status===401||r.status===403)return failAll();
+    if(r.ok)deliver(d,await r.json())}catch(e){}};
+  const getAll=()=>{for(const d in subs)get(d)};
+  const parts=p=>String(p||"/").split("/").filter(Boolean);
+  const open=()=>{if(dead)return;if(typeof EventSource!=="function"){if(!poll){getAll();poll=setInterval(getAll,5000)}return}
+    es=new EventSource(`${base}/rooms/${rm}.json`);
+    es.addEventListener("put",e=>{try{const m=JSON.parse(e.data),q=parts(m.path);
+      if(!q.length){for(const d in subs)deliver(d,m.data&&m.data[d])}else if(q.length===1)deliver(q[0],m.data);else get(q[0])}catch(x){console.error(x)}});
+    es.addEventListener("patch",e=>{try{const m=JSON.parse(e.data),q=parts(m.path);
+      if(q.length)get(q[0]);else for(const d of Object.keys(m.data||{}))get(d)}catch(x){console.error(x)}});
+    es.addEventListener("cancel",failAll)};
+  const start=()=>{if(started)return;started=true;
+    document.addEventListener("visibilitychange",()=>{if(document.hidden||dead)return;if(!es||es.readyState===2)open();getAll()});
+    setTimeout(open,0)};
   return {doc(path){const d=path.split("/").pop();return {
     async set(data){let r;
       try{r=await fetch(url(d),{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({j:JSON.stringify(data),t:Date.now()})})}catch(e){throw mk("unavailable")}
       if(r.status===401||r.status===403)throw mk("permission-denied");if(!r.ok)throw mk(r.status===429?"resource_exhausted":"unavailable")},
-    onSnapshot(next,fail){let es=null,poll=0,dead=false;
-      const get=async()=>{if(dead)return;try{const r=await fetch(url(d),{cache:"no-store"});
-        if(r.status===401||r.status===403){stop();fail&&fail(mk("permission-denied"));return}
-        if(r.ok)next(snap(await r.json()))}catch(e){}};
-      const open=()=>{if(dead)return;if(typeof EventSource!=="function"){if(!poll){get();poll=setInterval(get,5000)}return}
-        es=new EventSource(url(d));
-        es.addEventListener("put",e=>{try{const m=JSON.parse(e.data);if(m.path==="/")next(snap(m.data));else get()}catch(x){}});
-        es.addEventListener("patch",get);
-        es.addEventListener("cancel",()=>{stop();fail&&fail(mk("permission-denied"))})};
-      const stop=()=>{dead=true;if(es)es.close();clearInterval(poll)};
-      document.addEventListener("visibilitychange",()=>{if(document.hidden||dead)return;if(es&&es.readyState===2)open();get()});
-      open();return stop}}}}}
+    onSnapshot(next,fail){subs[d]={next,fail};start();return ()=>{delete subs[d]}}}}}}
 function connectSample(){if(!window.claude||typeof window.claude.use!=="function")return;
   window.claude.use("sample").then(s=>{sampler=s||null;render()},()=>{})}
 function connect(){connectSample();
