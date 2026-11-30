@@ -11,6 +11,7 @@ Personal site of Justin Terranova, Data and AI Architect for operations-heavy bu
 | `about.html`, `skills.html`, `portfolio.html` | Redirects to the matching home page section, so old links keep working |
 | `styles.css` | All styles, light and dark themes, print styles |
 | `script.js` | Theme toggle, print button, footer year |
+| `names/index.html` | Boy name picker for two. Not linked from the site and kept out of search. Picks sync through a free Firebase Realtime Database (`SITE_DB` near the top of the script); each shared list is a private link with its own key |
 
 ## Design
 
