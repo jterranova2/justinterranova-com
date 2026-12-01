@@ -29,6 +29,8 @@
       say: "He designed and built Soulflake on his own, a personal AI project with an AI guide, voice, a 3D world, row-level security on every table and limits on every AI feature." },
     { id: "tinker", src: "Projects · Tinker", tags: "tinker robot iphone gimbal local ai voice vision face hardware swift python build claude code brain switch model skin skins faces",
       say: "He built Tinker, the top half of a home robot: an old iPhone as its face, with swappable face skins, a motorized gimbal as its neck, local speech, vision and voice models on his own PC, and a brain he switches by voice between a local model and any Claude model." },
+    { id: "ewr", src: "Projects · Newark live map", tags: "newark airport ewr live map planes aircraft runway airtrain three.js typescript data personal project",
+      say: "He created the Newark live map, a personal project: a small paper model of Newark airport with real planes, the runways in use, the weather and the AirTrain." },
     { id: "skills", src: "Skills", tags: "skills power bi dax sql power query modeling dimensional semantic tableau excel automate vba tools stack data architect architecture",
       say: "His data toolkit: Power BI semantic models, DAX, SQL, Power Query and dimensional modeling, plus Tableau, Excel, Power Automate and VBA." },
     { id: "ai-skills", src: "Skills", tags: "ai agents claude code mcp copilot prompt llm",
@@ -39,6 +41,7 @@
 
   // Questions people ask most, answered in a sentence that leads with the answer.
   var INTENTS = [
+    { test: /(newark|\bewr\b|airport|airplane|\bplanes?\b)/, lead: "Yes. He created the Newark live map.", ids: ["ewr"] },
     { test: /(cost|sav|cut|money|\$|budget|expens)/, lead: "Yes, more than once, and by a lot.", ids: ["msc-load", "msc-fleet", "ceva", "stuart"] },
     { test: /(\bai\b|llm|claude|copilot|gpt|machine|agent|artificial)/, lead: "Yes, at work and in personal projects he builds himself.", ids: ["pge-ai", "soulflake", "tinker"] },
     { test: /(team|lead|led|manage|people|staff|report)/, lead: "Yes, from warehouse floors to developer teams.", ids: ["ceva-team", "uss", "peaxy"] },

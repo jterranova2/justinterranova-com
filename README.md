@@ -7,7 +7,7 @@ Personal site of Justin Terranova, Data and AI Architect for operations-heavy bu
 | File | What it is |
 |------|------------|
 | `index.html` | Single-page home: hero console, Ask Justin's data, results, things I've built, how I work, experience, skills, contact |
-| `projects/tinker/`, `projects/soulflake/`, `projects/work/` | Project pages |
+| `projects/ewr/`, `projects/tinker/`, `projects/soulflake/`, `projects/work/` | Project pages |
 | `resume.html` | Printable resume (Print or save as PDF button; print styles in `styles.css`) |
 | `about.html`, `skills.html`, `portfolio.html` | Redirects to the matching home page section, so old links keep working |
 | `styles.css` | All styles, including the drawn Tinker figure and print styles |
