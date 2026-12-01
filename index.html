@@ -5,14 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Justin Terranova · Data and AI Architect for operations-heavy businesses</title>
   <meta name="description" content="I turn messy operational data into reports people trust, then put AI on top so leaders get answers instead of spreadsheets. Twenty years in logistics, manufacturing, events, software and construction services." />
-  <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0d1317" media="(prefers-color-scheme: dark)" />
-  <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0a0c0d" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=10" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="canonical" href="https://www.justinterranova.com/" />
@@ -34,14 +32,11 @@
     <div class="wrap top-inner">
       <a class="brand" href="#top">Justin Terranova</a>
       <nav class="top-nav" aria-label="Sections">
+        <a class="hide-sm" href="#ask">Ask</a>
         <a class="hide-sm" href="#results">Results</a>
-        <a class="hide-sm" href="#method">How I work</a>
+        <a class="hide-sm" href="#work">Built</a>
         <a class="hide-sm" href="#experience">Experience</a>
-        <a class="hide-sm" href="#work">Projects</a>
         <a href="resume.html">Resume</a>
-        <button class="theme" type="button" aria-label="Switch to dark theme">
-          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
-        </button>
       </nav>
     </div>
   </header>
@@ -51,68 +46,68 @@
     <section class="hero" id="top" aria-labelledby="hero-h">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Data and AI Architect for operations&#8209;heavy businesses</p>
+          <p class="eyebrow">Data and AI Architect <b>/</b> operations&#8209;heavy businesses</p>
           <h1 id="hero-h">I turn messy operational data into reports people trust.</h1>
           <p class="hero-sub">Then I put AI on top, so leaders get answers instead of spreadsheets.</p>
-          <p class="hero-body">Twenty years running operations and building the data systems behind them, in logistics, manufacturing, events, software and construction services.</p>
           <div class="hero-act">
             <a class="btn" href="mailto:jterranova2@gmail.com">Email me
               <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
             </a>
-            <span class="hero-where">Los Gatos, California</span>
+            <a class="btn-ghost" href="#ask">Ask my data</a>
           </div>
         </div>
 
-        <figure class="brief" aria-labelledby="brief-title">
-          <div class="brief-top">
-            <span class="brief-title" id="brief-title">Monday brief</span>
-            <span class="brief-meta">Ops record, 2006 to today</span>
-          </div>
-
-          <dl class="brief-qa">
-            <div>
-              <dt>Asked</dt>
-              <dd class="brief-q">What did Justin move, and by how much?</dd>
+        <div class="con" data-s="clean" id="con">
+          <div class="con-bar"><span class="con-tab t1">results_FINAL_v3 (2).xlsx</span><span class="con-tab t2">One board</span><button class="con-replay" type="button" aria-label="Replay the cleanup">Replay</button></div>
+          <div class="con-stage" role="img" aria-label="A messy spreadsheet of his results, with errors and a duplicate row, cleans itself into six results, each with a source: load-list errors down 88% at MSC, inventory accuracy from 75% to 99% at CEVA, monthly labor cost down 35% at Stuart Event Rentals, route compliance from 92% to 98% at United Site Services, fleet maintenance down 16% at MSC, and labor cost down 15% at Peaxy.">
+            <div class="con-mess" aria-hidden="true">
+              <div class="con-grid">
+                <span class="h n"></span><span class="h">company</span><span class="h">metric</span><span class="h r">before</span><span class="h r x">after</span>
+                <span class="n">2</span><span style="--d:1">MSC</span><span style="--d:2">load list errs</span><span class="r e" style="--d:3">#REF!</span><span class="r x" style="--d:4">-0.88</span>
+                <span class="n">3</span><span style="--d:5">msc&nbsp;&nbsp;</span><span style="--d:6">Fleet maint.</span><span class="r" style="--d:7">$3,000,000+</span><span class="r x" style="--d:8">16%&#8595;</span>
+                <span class="n">4</span><span style="--d:9">CEVA (Tesla M3)</span><span style="--d:10">inv acc</span><span class="r" style="--d:11">75</span><span class="r x" style="--d:12">99%</span>
+                <span class="n">5</span><span class="w" style="--d:13">Stuart Event</span><span style="--d:14">labor/mo</span><span class="r e" style="--d:15">N/A</span><span class="r x" style="--d:16">-.35</span>
+                <span class="n">6</span><span style="--d:17">MSC</span><span class="dup" style="--d:18">load list errs</span><span class="r e dup" style="--d:19">#REF!</span><span class="r x dup" style="--d:20">-0.88</span>
+                <span class="n">7</span><span style="--d:21">U.S.S.</span><span style="--d:22">route compl</span><span class="r" style="--d:23">92%</span><span class="r x sp" style="--d:24">98 </span>
+                <span class="n">8</span><span style="--d:25">peaxy</span><span style="--d:26">Labor $$</span><span class="r" style="--d:27"></span><span class="r x" style="--d:28">-15 pct</span>
+                <span class="n">9</span><span style="--d:29"></span><span style="--d:30"></span><span class="r" style="--d:31"></span><span class="r x" style="--d:32"></span>
+              </div>
+              <div class="con-scan"></div>
             </div>
-            <div>
-              <dt>Answer</dt>
-              <dd>Accuracy up and costs down, in every operation he ran. The biggest single win was load-list errors, down 88%, worth about $2.3M a year.</dd>
+            <div class="con-board" aria-hidden="true">
+              <div class="con-board-h"><b>Six results, one source of truth</b><span class="lbl">Sourced</span></div>
+              <div class="con-tiles">
+                <div class="con-tile" style="--i:0"><div><big><em>&minus;</em>88%</big><p>Load-list errors, MSC</p></div><div><div class="con-meter"><i style="--to:88"></i></div><small>About $2.3M a year saved</small></div></div>
+                <div class="con-tile" style="--i:1"><div><big>75<em>&rarr;</em>99%</big><p>Inventory accuracy, CEVA on the Tesla contract</p></div><div><div class="con-meter"><i style="--to:99"></i></div><small>Tesla Model 3 program</small></div></div>
+                <div class="con-tile" style="--i:2"><div><big><em>&minus;</em>35%</big><p>Monthly labor cost, Stuart Event Rentals</p></div><div><div class="con-meter"><i style="--to:35"></i></div><small>Weekly planning and a labor forecast</small></div></div>
+                <div class="con-tile" style="--i:3"><div><big>92<em>&rarr;</em>98%</big><p>Route compliance, United Site Services</p></div><div><div class="con-meter"><i style="--to:98"></i></div><small>10,000+ services a week</small></div></div>
+                <div class="con-tile" style="--i:4"><div><big><em>&minus;</em>16%</big><p>Fleet maintenance, MSC</p></div><div><div class="con-meter"><i style="--to:16"></i></div><small>Over $3M</small></div></div>
+                <div class="con-tile" style="--i:5"><div><big><em>&minus;</em>15%</big><p>Labor cost, Peaxy</p></div><div><div class="con-meter"><i style="--to:15"></i></div><small>BI dashboards with the executives</small></div></div>
+              </div>
             </div>
-          </dl>
-
-          <div class="brief-chart">
-            <p class="chart-label">Before and after</p>
-            <ul class="dumbbells">
-              <li style="--a:75;--b:99">
-                <span class="c-name">Inventory accuracy</span>
-                <span class="c-val">75% <span aria-hidden="true">&rarr;</span><span class="sr"> to </span> <b>99%</b></span>
-                <span class="c-track" aria-hidden="true"><i class="c-seg"></i><i class="c-dot c-from"></i><i class="c-dot c-to"></i></span>
-              </li>
-              <li style="--a:92;--b:98">
-                <span class="c-name">Route compliance</span>
-                <span class="c-val">92% <span aria-hidden="true">&rarr;</span><span class="sr"> to </span> <b>98%</b></span>
-                <span class="c-track" aria-hidden="true"><i class="c-seg"></i><i class="c-dot c-from"></i><i class="c-dot c-to"></i></span>
-              </li>
-            </ul>
-            <div class="c-axis" aria-hidden="true"><span>70</span><span>80</span><span>90</span><span>100%</span></div>
-
-            <p class="chart-label">Cut by</p>
-            <ul class="bars">
-              <li style="--v:88"><span class="c-name">Load-list errors</span><span class="c-val"><b>88%</b></span><span class="c-bar" aria-hidden="true"><i></i></span></li>
-              <li style="--v:35"><span class="c-name">Labor cost, event rentals</span><span class="c-val"><b>35%</b></span><span class="c-bar" aria-hidden="true"><i></i></span></li>
-              <li style="--v:16"><span class="c-name">Fleet maintenance cost</span><span class="c-val"><b>16%</b></span><span class="c-bar" aria-hidden="true"><i></i></span></li>
-              <li style="--v:15"><span class="c-name">Labor cost, software firm</span><span class="c-val"><b>15%</b></span><span class="c-bar" aria-hidden="true"><i></i></span></li>
-            </ul>
           </div>
-
-          <figcaption class="brief-foot">Every figure comes from the results below. <a href="#results">See where</a></figcaption>
-        </figure>
+          <div class="con-foot"><span data-con-msg>6 results, each with a source</span><span><b>&#9679;</b> his own record</span></div>
+        </div>
       </div>
 
       <div class="wrap">
         <ul class="sectors" aria-label="Industries">
           <li>Logistics</li><li>Manufacturing</li><li>Events</li><li>Software</li><li>Construction services</li>
         </ul>
+      </div>
+    </section>
+
+    <!-- Ask -->
+    <section class="ask-sec" id="ask" aria-labelledby="ask-h">
+      <div class="wrap">
+        <div class="askbar">
+          <div class="askbar-h"><h2 id="ask-h">Ask Justin's data</h2><p>Answers only from his record on this site, with a source for every line.</p></div>
+          <div class="ask" data-autoplay="What has he built with AI?">
+            <form><input aria-label="Your question" autocomplete="off" placeholder="has he led big teams?" /><button type="submit">Ask</button></form>
+            <div class="ask-chips"><button type="button" data-q="Has he cut costs in logistics?">cut costs in logistics?</button><button type="button" data-q="What has he built with AI?">built with AI?</button><button type="button" data-q="Has he led big teams?">led big teams?</button><button type="button" data-q="How deep is his Power BI?">how deep is his Power BI?</button></div>
+            <div class="ask-out" aria-live="polite" hidden></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -165,11 +160,54 @@
       </div>
     </section>
 
+    <!-- Things I've built -->
+    <section class="sec" id="work" aria-labelledby="work-h">
+      <div class="wrap">
+        <header class="sec-h">
+          <div><p class="sec-num">02</p><h2 id="work-h">Things I've built</h2></div>
+          <p>Twenty years of systems built inside the operations I ran, and the products I now build on my own, with AI writing most of the code under my direction.</p>
+        </header>
+        <div class="cards">
+          <article class="card tk">
+            <div class="card-pic"><div data-rig data-moods></div></div>
+            <div class="card-txt">
+              <p class="lbl"><b>01</b> &nbsp;Home robot, in progress</p>
+              <h3><a href="projects/tinker/">Tinker</a></h3>
+              <p class="card-lead">The top half of a robot, built around my old iPhone. Wheels are next.</p>
+              <p class="card-body">The phone is its face, eyes and ears. A motorized gimbal is its neck, so it turns to whoever is talking. A server on my home PC hears, sees and speaks with local AI models, and it switches its brain to Claude when I ask.</p>
+              <ul class="card-specs"><li>Two faces, bold brows and a lifelike human one, with moods</li><li>Turns its head to whoever is talking, then rests when nobody is around</li><li>Camera frames never leave the house</li></ul>
+              <p class="card-links"><a href="projects/tinker/">See how it's built</a></p>
+            </div>
+          </article>
+          <article class="card sf">
+            <img class="card-img" src="assets/soulflake/soulglobe.jpg" alt="Soulflake's Soul Globe: a snowy camp at night with a campfire, string lights and an igloo" width="1200" height="630" loading="lazy" />
+            <div class="card-txt">
+              <p class="lbl"><b>02</b> &nbsp;Consumer AI app, live and free while in testing</p>
+              <h3><a href="projects/soulflake/">Soulflake</a></h3>
+              <p class="card-lead">A living portrait of a person, shaped only by their answers.</p>
+              <p class="card-body">It grows one picture of who you are across nine parts of a life, from mood and taste to values, relationships and life story, drawn as a snowflake no one else has. An AI guide answers from everything it knows about you, a mediator helps two people talk something through, and in the Soul Globe each friend gets an igloo.</p>
+              <ul class="card-specs"><li>60 pages and tools, designed and shipped solo</li><li>Row-level security on every table</li><li>A monthly cap, so the AI can't run up a bill</li></ul>
+              <p class="card-links"><a href="https://www.soulflake.com/" rel="noopener">soulflake.com</a><a href="projects/soulflake/">See how it's built</a></p>
+            </div>
+          </article>
+          <article class="card wk">
+            <div class="card-txt">
+              <p class="lbl"><b>03</b> &nbsp;At work, 2006 to now</p>
+              <h3><a href="projects/work/">Work projects</a></h3>
+              <p class="card-lead">Every system I've built inside the operations I ran, one line each.</p>
+              <ul class="wk-list"><li><b><em>&minus;</em>88%</b><span>Load-list errors at MSC, from a reconciliation automation</span></li><li><b>75<em>&rarr;</em>99%</b><span>Inventory accuracy at CEVA on the Tesla contract</span></li><li><b><em>&minus;</em>35%</b><span>Monthly labor cost at Stuart Event Rentals</span></li></ul>
+              <p class="card-links"><a href="projects/work/">See every project</a></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Method -->
     <section class="sec" id="method" aria-labelledby="method-h">
       <div class="wrap sec-grid">
         <header class="sec-head">
-          <p class="sec-num">02</p>
+          <p class="sec-num">03</p>
           <h2 id="method-h">How I work</h2>
           <p class="sec-lede">Three steps, in this order. Each one pays for itself before the next one starts.</p>
         </header>
@@ -200,7 +238,7 @@
     <section class="sec" id="experience" aria-labelledby="exp-h">
       <div class="wrap sec-grid">
         <header class="sec-head">
-          <p class="sec-num">03</p>
+          <p class="sec-num">04</p>
           <h2 id="exp-h">Experience</h2>
           <div class="about">
             <img src="assets/justin-headshot-film.jpg" alt="Black-and-white portrait of Justin Terranova" width="720" height="720" decoding="async" />
@@ -279,55 +317,6 @@
       </div>
     </section>
 
-    <!-- Things I've built -->
-    <section class="sec" id="work" aria-labelledby="work-h">
-      <div class="wrap sec-grid">
-        <header class="sec-head">
-          <p class="sec-num">04</p>
-          <h2 id="work-h">Things I've built</h2>
-          <p class="sec-lede">Twenty years of systems built at work, most of them from before AI tools were part of the job, and the products I now build on my own, with AI writing most of the code under my direction.</p>
-        </header>
-        <div class="sec-body builds">
-          <a class="build" href="projects/work/">
-            <div class="build-pic pic-work" aria-hidden="true">
-              <ul>
-                <li><p class="r-fig"><span class="r-sign">&minus;</span>88%</p><span>Load-list errors, MSC, 2008 to 2012</span></li>
-                <li><p class="r-fig">75%<span class="r-arrow">&rarr;</span>99%</p><span>Inventory accuracy, CEVA, 2018 to 2019</span></li>
-                <li><p class="r-fig"><span class="r-sign">&minus;</span>35%</p><span>Monthly labor cost, Stuart, 2019 to 2021</span></li>
-              </ul>
-            </div>
-            <div class="build-copy">
-              <span class="work-kind">2006 to now &middot; At work</span>
-              <span class="work-title">Work projects</span>
-              <p>Every system I've built inside the operations I ran, one line each, most of them from before AI tools were part of the job.</p>
-              <span class="build-tags"><span>Data models</span><span>Automation</span><span>BI dashboards</span><span>Operations</span></span>
-              <span class="build-go">See every project</span>
-            </div>
-          </a>
-          <a class="build" href="projects/soulflake/">
-            <div class="build-pic"><img src="assets/soulflake/oracle.jpg" alt="Soulflake's Oracle: a glowing snowflake beside the line Ask what you can't see" width="1200" height="630" loading="lazy" /></div>
-            <div class="build-copy">
-              <span class="work-kind">2025 to now &middot; Founder and builder</span>
-              <span class="work-title">Soulflake</span>
-              <p>A live consumer AI app: a living portrait of each person, an AI guide that talks back, and a backend built so the AI can't run up a bill.</p>
-              <span class="build-tags"><span>Data model</span><span>LLM features</span><span>Voice</span><span>3D</span></span>
-              <span class="build-go">See how it's built</span>
-            </div>
-          </a>
-          <a class="build" href="projects/tinker/">
-            <div class="build-pic pic-tk" aria-hidden="true"><div class="tk-phone"><div class="tk-screen"><i class="tk-brow l"></i><i class="tk-brow r"></i><i class="tk-eye l"></i><i class="tk-eye r"></i><span class="tk-mouth"><i style="--h:30;--d:4"></i><i style="--h:52;--d:3"></i><i style="--h:74;--d:2"></i><i style="--h:90;--d:1"></i><i style="--h:100;--d:0"></i><i style="--h:90;--d:1"></i><i style="--h:74;--d:2"></i><i style="--h:52;--d:3"></i><i style="--h:30;--d:4"></i></span></div></div></div>
-            <div class="build-copy">
-              <span class="work-kind">Home robot &middot; Designer and builder</span>
-              <span class="work-title">Tinker</span>
-              <p>A home robot built around an old iPhone with Claude Code: a Python server on a home PC running local speech, vision and voice models, an iPhone app that drives a motorized gimbal, and an animated face.</p>
-              <span class="build-tags"><span>iPhone app</span><span>Local AI</span><span>Voice</span><span>Vision</span></span>
-              <span class="build-go">See how it's built</span>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
     <!-- Skills -->
     <section class="sec" id="skills" aria-labelledby="skills-h">
       <div class="wrap sec-grid">
@@ -372,6 +361,8 @@
       <p>No tracking, no cookies.</p>
     </div>
   </footer>
-  <script src="script.js?v=7" defer></script>
+  <script src="tinker.js?v=1" defer></script>
+  <script src="ask.js?v=1" defer></script>
+  <script src="script.js?v=8" defer></script>
 </body>
 </html>

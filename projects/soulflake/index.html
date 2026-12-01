@@ -5,14 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Soulflake · Justin Terranova</title>
   <meta name="description" content="Soulflake is a live consumer AI app I designed and shipped solo: a living portrait of each person, an AI guide that talks back, and a backend built so the AI can't run up a bill." />
-  <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0d1317" media="(prefers-color-scheme: dark)" />
-  <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0a0c0d" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../styles.css?v=9" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../styles.css?v=10" />
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
   <link rel="canonical" href="https://www.justinterranova.com/projects/soulflake/" />
@@ -36,11 +34,8 @@
       <nav class="top-nav" aria-label="Site">
         <a class="hide-sm" href="../../index.html#results">Results</a>
         <a class="hide-sm" href="../../index.html#experience">Experience</a>
-        <a href="../../index.html#work">Projects</a>
+        <a href="../../index.html#work">Built</a>
         <a href="../../resume.html">Resume</a>
-        <button class="theme" type="button" aria-label="Switch to dark theme">
-          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
-        </button>
       </nav>
     </div>
   </header>
@@ -52,10 +47,11 @@
         <p class="crumbs"><a href="../../index.html#work">Things I've built</a> <span aria-hidden="true">/</span> Soulflake</p>
         <div class="p-hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow">Independent work &middot; 2025 to now</p>
-            <h1 id="p-h">Soulflake</h1>
-            <p class="hero-sub">A live consumer AI app I designed and shipped solo.</p>
-            <p class="hero-body">A living portrait of each person, an AI guide that talks back, and a backend built so the AI can't run up a bill. I set the product and the architecture, and Claude Code writes most of the code under my direction.</p>
+            <p class="eyebrow">Independent work <b>/</b> consumer AI app</p>
+            <h1 class="p-title" id="p-h">Soulflake</h1>
+            <p class="hero-sub">A living portrait of a person, shaped only by their answers.</p>
+            <p class="hero-body">It grows one picture of who you are across nine parts of a life, from mood and taste to values, relationships and life story, drawn as a snowflake no one else has. An AI guide answers from everything it knows about you, a mediator helps two people talk something through, friends connect and compare, and in the Soul Globe each friend gets an igloo. I designed and shipped it solo, and Claude Code writes most of the code under my direction.</p>
+            <p class="status" aria-label="Where it stands"><span>status <b>live</b></span><span>price <b>free while in testing</b></span><span>team <b>solo</b></span><span>start <b>no account needed</b></span></p>
             <div class="hero-act">
               <a class="btn" href="https://www.soulflake.com/" rel="noopener">Try it at soulflake.com
                 <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 11l6-6M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
@@ -70,12 +66,14 @@
           </figure>
         </div>
 
-        <ul class="figs" aria-label="Soulflake by the numbers">
-          <li><p class="r-fig">9</p><p>facets of a person, from personality to story and mood</p></li>
-          <li><p class="r-fig">60</p><p>pages and tools, from quick tests to games</p></li>
-          <li><p class="r-fig">12</p><p>server functions behind all of it</p></li>
-          <li><p class="r-fig">150+</p><p>versioned database changes, each one reviewable</p></li>
+        <ul class="figrow" aria-label="Soulflake by the numbers">
+          <li><b>9</b><span>parts of a life, from mood and taste to values and story</span></li>
+          <li><b>60</b><span>pages and tools, from quick tests to games</span></li>
+          <li><b>12</b><span>server functions behind all of it</span></li>
+          <li><b>150+</b><span>versioned database changes, each one reviewable</span></li>
         </ul>
+
+        <div class="vslot"><div><i aria-hidden="true">&#9654;</i><b>Video: the Soul Globe, and a portrait forming</b>A 20-second screen recording goes here.</div></div>
       </div>
     </section>
 
@@ -243,6 +241,6 @@
       <p>No tracking, no cookies.</p>
     </div>
   </footer>
-  <script src="../../script.js?v=7" defer></script>
+  <script src="../../script.js?v=8" defer></script>
 </body>
 </html>

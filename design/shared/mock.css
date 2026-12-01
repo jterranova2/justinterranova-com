@@ -1,8 +1,0 @@
-/* The strip at the top of each mockup that switches between directions. Not part of any design. */
-.mock { position: relative; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 8px max(16px, 3vw); background: #ececec; color: #222; font: 500 13px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; border-bottom: 1px solid #d6d6d6; }
-.mock b { font-weight: 650; }
-.mock nav { display: flex; flex-wrap: wrap; gap: 4px; margin-left: auto; }
-.mock a { color: #222; text-decoration: none; padding: 5px 10px; border-radius: 6px; }
-.mock a[aria-current] { background: #222; color: #fff; }
-.mock a:not([aria-current]):hover { background: #dcdcdc; }
-.mock-div { margin: 0; padding: 14px max(16px, 3vw); background: #ececec; color: #444; font: 500 13px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; border-block: 1px solid #d6d6d6; }

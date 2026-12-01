@@ -5,14 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Tinker · Justin Terranova</title>
   <meta name="description" content="Tinker is a home robot I'm building around my old iPhone: the phone is its face, eyes and ears, a motorized gimbal is its neck, and a server on my home PC does the thinking." />
-  <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0d1317" media="(prefers-color-scheme: dark)" />
-  <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0a0c0d" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../styles.css?v=9" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../styles.css?v=10" />
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
   <link rel="canonical" href="https://www.justinterranova.com/projects/tinker/" />
@@ -35,11 +33,8 @@
       <nav class="top-nav" aria-label="Site">
         <a class="hide-sm" href="../../index.html#results">Results</a>
         <a class="hide-sm" href="../../index.html#experience">Experience</a>
-        <a href="../../index.html#work">Projects</a>
+        <a href="../../index.html#work">Built</a>
         <a href="../../resume.html">Resume</a>
-        <button class="theme" type="button" aria-label="Switch to dark theme">
-          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
-        </button>
       </nav>
     </div>
   </header>
@@ -51,10 +46,11 @@
         <p class="crumbs"><a href="../../index.html#work">Things I've built</a> <span aria-hidden="true">/</span> Tinker</p>
         <div class="p-hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow">Independent work &middot; home robot</p>
-            <h1 id="p-h">Tinker</h1>
-            <p class="hero-sub">A home robot built around my old iPhone.</p>
-            <p class="hero-body">The phone is its face, eyes and ears. A motorized gimbal is its neck, and a small server on my home PC does the thinking, with a free local model or Claude. I design it and direct Claude Code, which writes the code.</p>
+            <p class="eyebrow">Independent work <b>/</b> home robot</p>
+            <h1 class="p-title" id="p-h">Tinker</h1>
+            <p class="hero-sub">The top half of a home robot, built around my old iPhone.</p>
+            <p class="hero-body">It has a face, eyes, ears, a voice and a neck. The phone is the face, a motorized gimbal turns its head toward whoever is talking, and a Python server on my home PC does the hearing, seeing and speaking with local AI models. Wheels come next, and then it's a whole robot. I design it and direct Claude Code, which writes the code.</p>
+            <p class="status" aria-label="Where it stands"><span>head <b>working</b></span><span>neck <b>working</b></span><span>brain <b>local + Claude</b></span><span class="next">base <b>next</b></span></p>
             <div class="hero-act">
               <a class="btn" href="#walkthrough">Ask for a walkthrough
                 <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
@@ -62,26 +58,27 @@
               <a class="btn-ghost" href="#built">See how it's built</a>
             </div>
           </div>
-          <figure class="tk">
-            <div class="tk-phone" role="img" aria-label="Tinker's face on the phone: two mint pill eyes under thick eyebrows, and a mouth of bars that bounce with its voice">
-              <div class="tk-screen">
-                <i class="tk-brow l"></i><i class="tk-brow r"></i>
-                <i class="tk-eye l"></i><i class="tk-eye r"></i>
-                <span class="tk-mouth"><i style="--h:30;--d:4"></i><i style="--h:52;--d:3"></i><i style="--h:74;--d:2"></i><i style="--h:90;--d:1"></i><i style="--h:100;--d:0"></i><i style="--h:90;--d:1"></i><i style="--h:74;--d:2"></i><i style="--h:52;--d:3"></i><i style="--h:30;--d:4"></i></span>
-              </div>
-            </div>
-            <div class="tk-stand" aria-hidden="true"></div>
-            <div class="tk-base" aria-hidden="true"></div>
-            <figcaption>Tinker's face design, redrawn in the browser for this page: pill eyes, bold brows and a mouth that bounces with its voice.</figcaption>
+          <figure class="p-stage">
+            <div data-rig data-ghost data-moods></div>
+            <figcaption class="readout">mood: <b data-mood-label>Talking</b> &nbsp;&middot;&nbsp; dashed: the wheeled base, next</figcaption>
           </figure>
         </div>
 
-        <ul class="figs" aria-label="Tinker by the numbers">
-          <li><p class="r-fig">4</p><p>brains it can switch between by voice: one local, three from Claude</p></li>
-          <li><p class="r-fig">0</p><p>camera frames sent to a cloud AI, since only text leaves the PC</p></li>
-          <li><p class="r-fig">14</p><p>abilities in its optional cloud voice agent</p></li>
-          <li><p class="r-fig">45 s</p><p>with nobody around before the head goes to rest</p></li>
+        <div class="sheet">
+          <div><h2>Face</h2><p>Two faces, bold brows or a lifelike human one. Eyes dart toward people, brows follow its mood, and the mouth moves with every word.</p><small>Web app on an iPhone 14 Pro Max, MediaPipe</small></div>
+          <div><h2>Neck</h2><p>Turns to whoever is talking, not just the nearest face, and rests when nobody is around.</p><small>Insta360 Flow 2 Pro, native Swift app with Apple's DockKit</small></div>
+          <div><h2>Brain</h2><p>Hears, recognizes faces, describes the scene and talks back. Claude only ever sees text.</p><small>Python, faster-whisper, Kokoro, Chatterbox, Qwen3-VL via Ollama, Claude</small></div>
+          <div class="next"><h2>Base</h2><p>Wheels, so the head can go where the conversation is.</p><small>Next</small></div>
+        </div>
+
+        <ul class="figrow" aria-label="Tinker by the numbers">
+          <li><b>2</b><span>faces: bold brows, and a lifelike human face</span></li>
+          <li><b>4</b><span>brains it can switch between by voice: one local, three from Claude</span></li>
+          <li><b>0</b><span>camera frames sent to a cloud AI, since only text leaves the PC</span></li>
+          <li><b>45 s</b><span>with nobody around before the head goes to rest</span></li>
         </ul>
+
+        <div class="vslot"><div><i aria-hidden="true">&#9654;</i><b>Video: Tinker turning to whoever talks</b>A 20-second clip goes here.</div></div>
       </div>
     </section>
 
@@ -225,7 +222,7 @@
           <h2 id="next-h">What's next</h2>
         </header>
         <div class="sec-body">
-          <p class="p-lead">Connecting it to my calendar, mail and notes, read-only at first, so it can help with my actual day.</p>
+          <p class="p-lead">Wheels. A driving base goes under the head, so Tinker can go where the conversation is, and the top half becomes a whole robot. After that, connecting it to my calendar, mail and notes, read-only at first, so it can help with my actual day.</p>
         </div>
       </div>
     </section>
@@ -252,6 +249,7 @@
       <p>No tracking, no cookies.</p>
     </div>
   </footer>
-  <script src="../../script.js?v=7" defer></script>
+  <script src="../../tinker.js?v=1" defer></script>
+  <script src="../../script.js?v=8" defer></script>
 </body>
 </html>

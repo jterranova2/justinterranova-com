@@ -28,7 +28,7 @@
     var ghost = el.hasAttribute("data-ghost"), pick = el.hasAttribute("data-moods");
     el.classList.add("rig");
     el.setAttribute("role", "img");
-    el.setAttribute("aria-label", "Tinker: an iPhone showing a face with mint pill eyes, bold brows and a bouncing bar mouth, held by a motorized gimbal on a small tripod" + (ghost ? ", with a dashed outline of the wheeled base that comes next" : ""));
+    el.setAttribute("aria-label", "Tinker, drawn in the browser: an iPhone showing its bold-brows face with mint pill eyes and a bouncing bar mouth, held by a motorized gimbal on a small tripod" + (ghost ? ", with a dashed outline of the wheeled base that comes next" : ""));
     el.innerHTML = '<div class="rig-head">' + FACE + "</div>" + body(ghost) +
       (pick ? '<ul class="rig-moods" aria-label="Pick a mood">' + MOODS.map(function (m) { return '<li><button type="button" data-m="' + m[0] + '" aria-pressed="false">' + m[1] + "</button></li>"; }).join("") + "</ul>" : "");
     var screen = el.querySelector(".tk-screen"), i = k % MOODS.length, auto = true, timer;

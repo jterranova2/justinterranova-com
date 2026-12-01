@@ -1,7 +1,7 @@
 /* Ask Justin's data: preview engine.
    Answers only from the record below, with a source for every line.
    The live version sends the same record to Claude through a small server
-   (see design/README.md); this local engine is the fallback when that is off. */
+   (see README.md); this local engine is the fallback when that is off. */
 (function () {
   "use strict";
 
@@ -22,7 +22,7 @@
     { id: "stuart", src: "Results · Stuart Event Rentals", tags: "stuart events labor cost forecast planning calculator load list director operations",
       say: "As Director of Operations at Stuart Event Rentals he cut monthly labor cost 35%, with a weekly planning system, a labor forecast that flags short-staffed days weeks ahead, and a load-list calculator." },
     { id: "uss", src: "Results · United Site Services", tags: "united site services route compliance fleet branch vehicles staff safety logistics team lead",
-      say: "He ran a United Site Services branch handling 10,000+ services a week with 80+ vehicles and 75+ staff, and took route compliance from 92% to 98% with zero safety incidents." },
+      say: "He ran a United Site Services branch handling 10,000+ services a week with 80+ vehicles and 75+ staff, and took route compliance from 92% to 98%, and went seven months with zero safety incidents." },
     { id: "peaxy", src: "Results · Peaxy", tags: "peaxy software labor cost dashboards bi executive ceo program manager developers team erp revenue",
       say: "At Peaxy he built the BI dashboards behind a 15% labor cost cut, and earlier ran programs up to $8M a year with teams of up to 50 developers." },
     { id: "freight", src: "Experience · Dachser and Militzer & Münch", tags: "freight forwarding logistics germany frankfurt new york import air international",
@@ -31,7 +31,7 @@
       say: "He designed and shipped Soulflake solo: a live consumer AI app with an AI guide, voice, a 3D world, row-level security on every table and a monthly cap so the AI can't run up a bill." },
     { id: "tinker", src: "Projects · Tinker", tags: "tinker robot iphone gimbal local ai voice vision face hardware swift python build claude code",
       say: "He built Tinker, the top half of a home robot: an old iPhone as its face, a motorized gimbal as its neck, and local speech, vision and voice models on his own PC. Wheels are next." },
-    { id: "skills", src: "Skills", tags: "skills power bi dax sql power query modeling dimensional semantic tableau excel automate vba tools stack",
+    { id: "skills", src: "Skills", tags: "skills power bi dax sql power query modeling dimensional semantic tableau excel automate vba tools stack data architect architecture",
       say: "His data toolkit: Power BI semantic models, DAX, SQL, Power Query and dimensional modeling, plus Tableau, Excel, Power Automate and VBA." },
     { id: "ai-skills", src: "Skills", tags: "ai agents claude code mcp copilot prompt llm",
       say: "On AI he works with Claude Code, MCP, Microsoft Copilot and prompt design, with LLM features running in production." },
