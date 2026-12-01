@@ -1,7 +1,5 @@
-/* Ask Justin's data: preview engine.
-   Answers only from the record below, with a source for every line.
-   The live version sends the same record to Claude through a small server
-   (see README.md); this local engine is the fallback when that is off. */
+/* Ask Justin's data.
+   Answers only from the record below, with a source for every line. */
 (function () {
   "use strict";
 
