@@ -49,8 +49,8 @@
             <p class="eyebrow">Independent work <b>/</b> home robot</p>
             <h1 class="p-title" id="p-h">Tinker</h1>
             <p class="hero-sub">The top half of a home robot, built around my old iPhone.</p>
-            <p class="hero-body">It has a face, eyes, ears, a voice and a neck. The phone is the face, a motorized gimbal turns its head toward whoever is talking, and a Python server on my home PC does the hearing, seeing and speaking with local AI models. Its brain is my call: say the word and it switches between a free local model and any Claude model. Wheels come next, and then it's a whole robot. I design it and direct Claude Code, which writes the code.</p>
-            <p class="status" aria-label="Where it stands"><span>head <b>working</b></span><span>neck <b>working</b></span><span>brain <b>local or any Claude</b></span><span class="next">base <b>next</b></span></p>
+            <p class="hero-body">It has a face, eyes, ears, a voice and a neck. The phone is the face, with skins it can swap between, a motorized gimbal turns its head toward whoever is talking, and a Python server on my home PC does the hearing, seeing and speaking with local AI models. Its brain is my call: say the word and it switches between a free local model and any Claude model. Wheels come next, and then it's a whole robot. I design it and direct Claude Code, which writes the code.</p>
+            <p class="status" aria-label="Where it stands"><span>head <b>working</b></span><span>face <b>2 skins</b></span><span>neck <b>working</b></span><span>brain <b>local or any Claude</b></span><span class="next">base <b>next</b></span></p>
             <div class="hero-act">
               <a class="btn" href="#walkthrough">Ask for a walkthrough
                 <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
@@ -65,14 +65,14 @@
         </div>
 
         <div class="sheet">
-          <div><h2>Face</h2><p>Two faces, bold brows or a lifelike human one. Eyes dart toward people, brows follow its mood, and the mouth moves with every word.</p><small>Web app on an iPhone 14 Pro Max, MediaPipe</small></div>
+          <div><h2>Face</h2><p>Swappable skins: bold brows, or a lifelike human face. Eyes dart toward people, brows follow its mood, and the mouth moves with every word.</p><small>Web app on an iPhone 14 Pro Max, MediaPipe</small></div>
           <div><h2>Neck</h2><p>Turns to whoever is talking, not just the nearest face, and rests when nobody is around.</p><small>Insta360 Flow 2 Pro, native Swift app with Apple's DockKit</small></div>
           <div><h2>Brain</h2><p>Switches by voice between a free local model and any Claude model, from the fastest to the most capable. Claude only ever sees text.</p><small>Python, faster-whisper, Kokoro, Chatterbox, Qwen3-VL via Ollama, Claude</small></div>
           <div class="next"><h2>Base</h2><p>Wheels, so the head can go where the conversation is.</p><small>Next</small></div>
         </div>
 
         <ul class="figrow" aria-label="Tinker by the numbers">
-          <li><b>2</b><span>faces: bold brows, and a lifelike human face</span></li>
+          <li><b>2</b><span>face skins it can swap between: bold brows, and a lifelike human face</span></li>
           <li><b>4</b><span>brains it can switch between by voice: one local, three from Claude</span></li>
           <li><b>0</b><span>camera frames sent to a cloud AI, since only text leaves the PC</span></li>
           <li><b>45 s</b><span>with nobody around before the head goes to rest</span></li>
@@ -132,7 +132,7 @@
               <div class="node n-a">
                 <p class="n-kind">Face, eyes and ears</p>
                 <h3>Old iPhone 14 Pro Max</h3>
-                <ul><li>A web app draws the face</li><li>Finds faces in the browser</li><li>Sends sound and pictures to the PC</li></ul>
+                <ul><li>A web app draws the face, in swappable skins</li><li>Finds faces in the browser</li><li>Sends sound and pictures to the PC</li></ul>
               </div>
               <p class="arrow ar-1" aria-hidden="true"><svg viewBox="0 0 32 12" width="32" height="12" focusable="false"><path d="M1 6h28"/><path d="M24 1.5l5 4.5-5 4.5"/></svg><span>streams</span></p>
               <div class="node n-b">
