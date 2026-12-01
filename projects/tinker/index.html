@@ -49,8 +49,8 @@
             <p class="eyebrow">Independent work <b>/</b> home robot</p>
             <h1 class="p-title" id="p-h">Tinker</h1>
             <p class="hero-sub">The top half of a home robot, built around my old iPhone.</p>
-            <p class="hero-body">It has a face, eyes, ears, a voice and a neck. The phone is the face, a motorized gimbal turns its head toward whoever is talking, and a Python server on my home PC does the hearing, seeing and speaking with local AI models. Wheels come next, and then it's a whole robot. I design it and direct Claude Code, which writes the code.</p>
-            <p class="status" aria-label="Where it stands"><span>head <b>working</b></span><span>neck <b>working</b></span><span>brain <b>local + Claude</b></span><span class="next">base <b>next</b></span></p>
+            <p class="hero-body">It has a face, eyes, ears, a voice and a neck. The phone is the face, a motorized gimbal turns its head toward whoever is talking, and a Python server on my home PC does the hearing, seeing and speaking with local AI models. Its brain is my call: say the word and it switches between a free local model and any Claude model. Wheels come next, and then it's a whole robot. I design it and direct Claude Code, which writes the code.</p>
+            <p class="status" aria-label="Where it stands"><span>head <b>working</b></span><span>neck <b>working</b></span><span>brain <b>local or any Claude</b></span><span class="next">base <b>next</b></span></p>
             <div class="hero-act">
               <a class="btn" href="#walkthrough">Ask for a walkthrough
                 <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
@@ -67,7 +67,7 @@
         <div class="sheet">
           <div><h2>Face</h2><p>Two faces, bold brows or a lifelike human one. Eyes dart toward people, brows follow its mood, and the mouth moves with every word.</p><small>Web app on an iPhone 14 Pro Max, MediaPipe</small></div>
           <div><h2>Neck</h2><p>Turns to whoever is talking, not just the nearest face, and rests when nobody is around.</p><small>Insta360 Flow 2 Pro, native Swift app with Apple's DockKit</small></div>
-          <div><h2>Brain</h2><p>Hears, recognizes faces, describes the scene and talks back. Claude only ever sees text.</p><small>Python, faster-whisper, Kokoro, Chatterbox, Qwen3-VL via Ollama, Claude</small></div>
+          <div><h2>Brain</h2><p>Switches by voice between a free local model and any Claude model, from the fastest to the most capable. Claude only ever sees text.</p><small>Python, faster-whisper, Kokoro, Chatterbox, Qwen3-VL via Ollama, Claude</small></div>
           <div class="next"><h2>Base</h2><p>Wheels, so the head can go where the conversation is.</p><small>Next</small></div>
         </div>
 
@@ -112,7 +112,7 @@
             <li>
               <span class="n-kind">Brain</span>
               <h3>You pick its brain</h3>
-              <p>Tell it to switch its brain to local, and it does. If a cloud brain fails or the internet drops, it falls back to local and says so.</p>
+              <p>Tell it which brain to use, local or any Claude model, and it switches. If a cloud brain fails or the internet drops, it falls back to local and says so.</p>
             </li>
           </ul>
         </div>
@@ -143,14 +143,14 @@
               <p class="arrow ar-2" aria-hidden="true"><svg viewBox="0 0 32 12" width="32" height="12" focusable="false"><path d="M1 6h28"/><path d="M24 1.5l5 4.5-5 4.5"/></svg><span>thinks with</span></p>
               <div class="n-stack">
                 <div class="node n-c">
-                  <p class="n-kind">Brain, default</p>
+                  <p class="n-kind">Brain, by voice</p>
                   <h3>Local model</h3>
                   <ul><li>Runs on the PC</li><li>Nothing leaves the house</li></ul>
                 </div>
                 <div class="node n-d">
                   <p class="n-kind">Brain, by voice</p>
                   <h3>Claude, by Anthropic</h3>
-                  <ul><li>Three sizes to pick from</li><li>Gets text only, never pictures</li></ul>
+                  <ul><li>Any model, fastest to most capable</li><li>Gets text only, never pictures</li></ul>
                 </div>
               </div>
               <p class="arrow down ar-3" aria-hidden="true"><svg viewBox="0 0 12 40" width="12" height="40" focusable="false"><path class="ln" d="M6 1v35"/><path d="M1.5 31.5l4.5 5 4.5-5"/></svg><span>who's in view, who's talking</span></p>
@@ -168,7 +168,7 @@
             <div><dt>Neck</dt><dd>A native Swift app using Apple's DockKit to drive an Insta360 Flow 2 Pro gimbal. A bridge from the web page tells it who's in view and who's talking.</dd></div>
             <div><dt>Server</dt><dd>Python on a Windows PC, reached by the phone through a Cloudflare tunnel.</dd></div>
             <div><dt>Ears and voice</dt><dd>faster-whisper for speech to text, and Kokoro or Chatterbox, the more expressive one, for its voice.</dd></div>
-            <div><dt>Brain</dt><dd>Qwen3-VL 4B through Ollama by default, or Claude by Anthropic when switched, with local as the fallback.</dd></div>
+            <div><dt>Brain</dt><dd>Qwen3-VL 4B through Ollama, or any Claude model, switched by voice, with local as the fallback.</dd></div>
             <div><dt>Also</dt><dd>An optional ElevenLabs voice agent with 14 abilities.</dd></div>
           </dl>
         </div>
@@ -204,13 +204,13 @@
           <li>
             <p class="s-num" aria-hidden="true">2</p>
             <h3>A voice that doesn't run up a bill</h3>
-            <p>The first voice was a paid cloud agent, and one weekend of conversations used up its credits. So everyday talk moved onto my own PC: local models listen, think and speak, and the cloud agent stays as an option for when I want it.</p>
-            <p class="s-out"><span>Result</span> Everyday talk runs on my own PC, with no usage bill</p>
+            <p>The first voice was a paid cloud agent, and one weekend of conversations used up its credits. So listening and speaking moved onto my own PC with local models, and the cloud agent stays as an option for when I want it.</p>
+            <p class="s-out"><span>Result</span> Listening and speaking run on my own PC, with no usage bill</p>
           </li>
           <li>
             <p class="s-num" aria-hidden="true">3</p>
             <h3>A brain you can swap in a sentence</h3>
-            <p>All of Tinker's thinking sits behind one small interface, so the brain is just a setting: the free local model, or one of three Claude models. Replies stream, so it starts speaking at the first full sentence. Camera frames never leave the PC, because the local eyes describe the scene and only that text goes to Claude. An empty Custom slot is ready for anyone who wants to plug in their own AI.</p>
+            <p>All of Tinker's thinking sits behind one small interface, so the brain is just a setting: the free local model, or any Claude model, from the fastest to the most capable. Replies stream, so it starts speaking at the first full sentence. Camera frames never leave the PC, because the local eyes describe the scene and only that text goes to Claude. An empty Custom slot is ready for anyone who wants to plug in their own AI.</p>
             <p class="s-out"><span>Result</span> Any AI can be its brain, with local always there as the fallback</p>
           </li>
         </ol>
