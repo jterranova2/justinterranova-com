@@ -27,8 +27,8 @@
       say: "At Peaxy he built the BI dashboards behind a 15% labor cost cut, and earlier ran programs up to $8M a year with teams of up to 50 developers." },
     { id: "freight", src: "Experience · Dachser and Militzer & Münch", tags: "freight forwarding logistics germany frankfurt new york import air international",
       say: "He started in freight forwarding, at Dachser in New York and Militzer & Münch in Frankfurt." },
-    { id: "soulflake", src: "Projects · Soulflake", tags: "soulflake app consumer ai llm claude built solo founder product voice 3d supabase vercel database security build code shipped live",
-      say: "He designed and shipped Soulflake solo: a live consumer AI app with an AI guide, voice, a 3D world, row-level security on every table and a monthly cap so the AI can't run up a bill." },
+    { id: "soulflake", src: "Projects · Soulflake", tags: "soulflake app personal project ai llm claude built solo product voice 3d supabase vercel database security build code testing",
+      say: "He designed and built Soulflake on his own, a personal AI project now in testing, with an AI guide, voice, a 3D world, row-level security on every table and limits on every AI feature." },
     { id: "tinker", src: "Projects · Tinker", tags: "tinker robot iphone gimbal local ai voice vision face hardware swift python build claude code brain switch model skin skins faces",
       say: "He built Tinker, the top half of a home robot: an old iPhone as its face, with swappable face skins, a motorized gimbal as its neck, local speech, vision and voice models on his own PC, and a brain he switches by voice between a local model and any Claude model. Wheels are next." },
     { id: "skills", src: "Skills", tags: "skills power bi dax sql power query modeling dimensional semantic tableau excel automate vba tools stack data architect architecture",
@@ -42,7 +42,7 @@
   // Questions people ask most, answered in a sentence that leads with the answer.
   var INTENTS = [
     { test: /(cost|sav|cut|money|\$|budget|expens)/, lead: "Yes, more than once, and by a lot.", ids: ["msc-load", "msc-fleet", "ceva", "stuart"] },
-    { test: /(\bai\b|llm|claude|copilot|gpt|machine|agent|artificial)/, lead: "Yes, at work and in products he ships himself.", ids: ["pge-ai", "soulflake", "tinker"] },
+    { test: /(\bai\b|llm|claude|copilot|gpt|machine|agent|artificial)/, lead: "Yes, at work and in personal projects he builds himself.", ids: ["pge-ai", "soulflake", "tinker"] },
     { test: /(team|lead|led|manage|people|staff|report)/, lead: "Yes, from warehouse floors to developer teams.", ids: ["ceva-team", "uss", "peaxy"] },
     { test: /(power ?bi|dax|dashboard|bi\b|model|sql)/, lead: "It's his main tool.", ids: ["pge", "skills"] },
     { test: /(robot|tinker|hardware|iphone|gimbal)/, lead: "Yes. It's called Tinker.", ids: ["tinker"] },

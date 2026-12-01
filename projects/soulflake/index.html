@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Soulflake · Justin Terranova</title>
-  <meta name="description" content="Soulflake is a live consumer AI app I designed and shipped solo: a living portrait of each person, an AI guide that talks back, and a backend built so the AI can't run up a bill." />
+  <meta name="description" content="Soulflake is a personal AI project I designed and built on my own: a living portrait of each person, an AI guide that talks back, and privacy enforced in the database." />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#0a0c0d" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,8 +16,8 @@
   <link rel="canonical" href="https://www.justinterranova.com/projects/soulflake/" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Justin Terranova" />
-  <meta property="og:title" content="Soulflake · a live AI app, built solo · Justin Terranova" />
-  <meta property="og:description" content="A living portrait of each person, an AI guide that talks back, and a backend built so the AI can't run up a bill." />
+  <meta property="og:title" content="Soulflake · a personal AI project · Justin Terranova" />
+  <meta property="og:description" content="A living portrait of each person, an AI guide that talks back, and privacy enforced in the database." />
   <meta property="og:url" content="https://www.justinterranova.com/projects/soulflake/" />
   <meta property="og:image" content="https://www.justinterranova.com/assets/soulflake/oracle.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -47,13 +47,13 @@
         <p class="crumbs"><a href="../../index.html#work">Things I've built</a> <span aria-hidden="true">/</span> Soulflake</p>
         <div class="p-hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow">Independent work <b>/</b> consumer AI app</p>
+            <p class="eyebrow">Personal project <b>/</b> AI app</p>
             <h1 class="p-title" id="p-h">Soulflake</h1>
             <p class="hero-sub">A living portrait of a person, shaped only by their answers.</p>
-            <p class="hero-body">It grows one picture of who you are across nine parts of a life, from mood and taste to values, relationships and life story, drawn as a snowflake no one else has. An AI guide answers from everything it knows about you, a mediator helps two people talk something through, friends connect and compare, and in the Soul Globe each friend gets an igloo. I designed and shipped it solo, and Claude Code writes most of the code under my direction.</p>
-            <p class="status" aria-label="Where it stands"><span>status <b>live</b></span><span>price <b>free while in testing</b></span><span>team <b>solo</b></span><span>start <b>no account needed</b></span></p>
+            <p class="hero-body">It grows one picture of who you are across nine parts of a life, from mood and taste to values, relationships and life story, drawn as a snowflake no one else has. An AI guide answers from everything it knows about you, a mediator helps two people talk something through, friends connect and compare, and in the Soul Globe each friend gets an igloo. I designed and built it on my own time, and Claude Code writes most of the code under my direction.</p>
+            <p class="status" aria-label="Where it stands"><span>status <b>in testing</b></span><span>kind <b>personal project</b></span><span>made by <b>one person</b></span><span>start <b>no account needed</b></span></p>
             <div class="hero-act">
-              <a class="btn" href="https://www.soulflake.com/" rel="noopener">Try it at soulflake.com
+              <a class="btn" href="https://www.soulflake.com/" rel="noopener">Visit soulflake.com
                 <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 11l6-6M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
               </a>
               <a class="btn-ghost" href="#walkthrough">Ask for a walkthrough</a>
@@ -62,7 +62,7 @@
           <figure class="shot">
             <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>soulflake.com</span></div>
             <img src="../../assets/soulflake/home.jpg" alt="Soulflake's home page: a glowing snowflake beside the line Be heard. Be seen. Be known., and a button to start a 6-minute snapshot" width="1389" height="703" />
-            <figcaption>The home page, live today.</figcaption>
+            <figcaption>The home page today.</figcaption>
           </figure>
         </div>
 
@@ -148,18 +148,18 @@
               <div class="node n-db">
                 <p class="n-kind">Data</p>
                 <h3>Supabase Postgres</h3>
-                <ul><li>Row-level security on every table</li><li>Anonymous sign-in from the first answer</li><li>Per-person limits and a monthly AI cap</li></ul>
+                <ul><li>Row-level security on every table</li><li>Anonymous sign-in from the first answer</li><li>Limits on every AI feature</li></ul>
               </div>
             </div>
-            <figcaption id="arch-cap">The browser talks to the database directly for a person's own data, and to the server for anything that costs money or needs a secret key.</figcaption>
+            <figcaption id="arch-cap">The browser talks to the database directly for a person's own data, and to the server for anything that needs a secret key.</figcaption>
           </figure>
 
           <dl class="skills stack">
-            <div><dt>Front end</dt><dd>Hand-written HTML, CSS and JavaScript, no framework. The snowflake is drawn in the visitor's browser, so it costs nothing to serve. Three.js for the 3D world.</dd></div>
+            <div><dt>Front end</dt><dd>Hand-written HTML, CSS and JavaScript, no framework. The snowflake is drawn in the visitor's browser. Three.js for the 3D world.</dd></div>
             <div><dt>Server</dt><dd>Vercel serverless functions, deployed from GitHub on every push.</dd></div>
             <div><dt>Data</dt><dd>Supabase Postgres with row-level security, anonymous sign-in and an append-only record of raw answers. Every schema change is a versioned migration.</dd></div>
             <div><dt>AI</dt><dd>Anthropic's Claude: the larger model for the Oracle, the Mediator and full portraits, a small fast one for quick pieces like recommendations.</dd></div>
-            <div><dt>Voice</dt><dd>ElevenLabs and Google's Gemini Live for live voice, with recorded narration cached so nothing is paid for twice.</dd></div>
+            <div><dt>Voice</dt><dd>ElevenLabs and Google's Gemini Live for live voice, with recorded narration cached and reused.</dd></div>
             <div><dt>Also</dt><dd>Cloudflare Turnstile for bot checks, Resend for email.</dd></div>
           </dl>
         </div>
@@ -173,7 +173,7 @@
           <h2 id="role-h">My role</h2>
         </header>
         <div class="sec-body">
-          <p class="p-lead">Founder, product designer and architect, working solo. I decide what gets built, design the data model and how the AI uses it, and direct Claude Code, which writes most of the code.</p>
+          <p class="p-lead">Designer and architect, on my own time. I decide what gets built, design the data model and how the AI uses it, and direct Claude Code, which writes most of the code.</p>
         </div>
       </div>
     </section>
@@ -183,7 +183,7 @@
       <div class="wrap sec-grid">
         <header class="sec-head">
           <h2 id="prob-h">Three hard problems</h2>
-          <p class="sec-lede">The same order I use at work: get the data right, keep the costs in check, and measure before changing anything.</p>
+          <p class="sec-lede">The same order I use at work: get the data right, set limits early, and measure before changing anything.</p>
         </header>
         <ol class="steps">
           <li>
@@ -194,15 +194,15 @@
           </li>
           <li>
             <p class="s-num" aria-hidden="true">2</p>
-            <h3>AI that can't run up a bill</h3>
-            <p>Open AI features on a public site invite a surprise bill, from a bot or one busy day. Every AI feature asks the database before it runs, and it counts the use against per-person weekly limits. Each call is logged by size, never by its words. The larger model is kept for the deep moments, and a monthly cap rests the AI features for everyone if usage ever passes it.</p>
-            <p class="s-out"><span>Result</span> A worst case that's known and capped ahead of time</p>
+            <h3>AI with built-in limits</h3>
+            <p>Open AI features on a public site invite overload, from a bot or one busy day. Every AI feature asks the database before it runs, and it counts the use against per-person weekly limits. Each call is logged by size, never by its words. The larger model is kept for the deep moments, and an overall limit rests the AI features for everyone if usage ever passes it.</p>
+            <p class="s-out"><span>Result</span> A worst case that's known ahead of time</p>
           </li>
           <li>
             <p class="s-num" aria-hidden="true">3</p>
             <h3>Measured before cutting</h3>
-            <p>Database traffic went over the hosting plan's monthly allowance, about 5.7 GB against 5 GB, and 98% of it was database reads. I ranked the causes before changing anything. The biggest was my own internal tools re-downloading pictures, so that went first, and the rest is queued in order of payoff. New rules came out of it: never poll pictures or big rows, check for news once a minute at most, and save only when something changed.</p>
-            <p class="s-out"><span>Result</span> The biggest cause fixed first, with nothing taken away from members</p>
+            <p>Database traffic grew to about 5.7 GB in a month, and 98% of it was database reads. I ranked the causes before changing anything. The biggest was my own internal tools re-downloading pictures, so that went first, and the rest is queued in order of impact. New rules came out of it: never poll pictures or big rows, check for news once a minute at most, and save only when something changed.</p>
+            <p class="s-out"><span>Result</span> The biggest cause fixed first, with nothing taken away from the people using it</p>
           </li>
         </ol>
       </div>
