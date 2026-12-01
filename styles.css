@@ -567,7 +567,7 @@ h2 { font: 600 clamp(2rem, 1.5rem + 1.8vw, 3rem)/1.05 var(--serif); letter-spaci
 .p-stage > * { position: relative; }
 .p-stage .rig { max-width: 360px; }
 .p-hero .hero-body { color: var(--ink-2); }
-.sheet { margin-top: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
+.sheet { margin-top: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
 .sheet > div { padding: 20px; border-right: 1px solid var(--rule); background: var(--panel); }
 .sheet > div:last-child { border-right: 0; }
 .sheet > div.next { background: repeating-linear-gradient(135deg, var(--panel), var(--panel) 10px, #0d1112 10px, #0d1112 20px); }
@@ -630,6 +630,7 @@ h2 { font: 600 clamp(2rem, 1.5rem + 1.8vw, 3rem)/1.05 var(--serif); letter-spaci
   .sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sheet > div { border-bottom: 1px solid var(--rule); }
   .sheet > div:nth-child(2n) { border-right: 0; }
+  .sheet > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .figrow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
