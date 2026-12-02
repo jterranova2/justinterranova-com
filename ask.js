@@ -108,6 +108,8 @@
     input.addEventListener("input", fit);
     input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event("submit", { cancelable: true })); } });
     window.addEventListener("resize", fit);
+    window.addEventListener("load", fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     root.querySelectorAll("[data-q]").forEach(function (b) {
       b.addEventListener("click", function () { ask(b.getAttribute("data-q")); });
     });

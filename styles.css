@@ -654,3 +654,23 @@ h2 { font: 600 clamp(2rem, 1.5rem + 1.8vw, 3rem)/1.05 var(--serif); letter-spaci
   .con[data-s=fix] .con-scan { animation: none; }
   .rig-head, .tk-eye b, .m-talk .tk-mouth i { animation: none; }
 }
+/* ---------- Phones and any screen: tap targets and small text ---------- */
+@media screen {
+  /* Links people tap on their own get a 44px tall target (Apple's guideline), without changing the look. */
+  .brand, .top-nav a, .card-links a, .more a, .cv-bar a, .cv-contact a { display: inline-flex; align-items: center; min-height: 44px; }
+  .cv-print { min-height: 44px; }
+  .top-nav a { padding-inline: 6px; margin-inline: -6px; }
+  .ask button[type=submit] { min-height: 44px; }
+  .cv-contact { align-items: center; }
+  /* Keep the phone menu short: the links marked hide-sm stay hidden under 760px. */
+  @media (max-width: 760px) { .top-nav a.hide-sm { display: none; } }
+  /* Nothing readable under 12px. */
+  .n-kind, .tag-sample, .k-name, .tl-name small, .tbl small, .chart-label { font-size: 12px; }
+  .lede-link { display: flex; width: fit-content; align-items: center; min-height: 44px; margin-top: 4px; }
+}
+@media (max-width: 480px) {
+  /* The messy-spreadsheet animation: narrower cells so values don't run into each other. */
+  .con-mess { font-size: 12px; }
+  .con-grid { grid-template-columns: 20px 1fr .9fr 1.25fr; }
+  .con-grid > span { padding: 0 6px; }
+}
