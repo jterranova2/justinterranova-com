@@ -50,7 +50,7 @@
             <p class="eyebrow">Personal project <b>/</b> airport map</p>
             <h1 class="p-title" id="p-h">EWR Miniature</h1>
             <p class="hero-sub">A small paper model of Newark airport, with the real planes moving on it.</p>
-            <p class="hero-body">Planes land, taxi and take off as they do at Newark Liberty. It shows which runways are in use, the weather, the AirTrain and its shuttle buses, and the light changes from day to night with the real sun. Tap a plane to see its type and age, or leave it running on a TV. Created by Justin Terranova, with Claude Code writing most of the code under my direction.</p>
+            <p class="hero-body">Planes land, taxi and take off as they do at Newark Liberty. It shows which runways are in use, the weather, the AirTrain and its shuttle buses, and the light changes from day to night with the real sun. Tap a plane to see its type and age, or leave it running on a TV. Created by Justin Terranova.</p>
             <p class="status" aria-label="At a glance"><span>kind <b>personal project</b></span><span>made by <b>one person</b></span><span>runs on <b>phone, desktop and TV</b></span></p>
             <div class="hero-act">
               <a class="btn" href="https://www.justinterranova.com/ewr/">Open the map
@@ -91,7 +91,7 @@
             <li>
               <img src="../../assets/ewr/night.jpg?v=2" alt="The terminals at night, with lit windows" width="1200" height="630" loading="lazy" />
               <h3>Day and night</h3>
-              <p>The light follows the real sun at Newark, and the runway lights are the ones the FAA lists.</p>
+              <p>The light follows the real sun at Newark, and the runway lights match the real airport.</p>
             </li>
           </ul>
         </div>
@@ -103,15 +103,15 @@
       <div class="wrap sec-grid">
         <header class="sec-head">
           <h2 id="built-h">How it's built</h2>
-          <p class="sec-lede">Public data on a hand-made board, with a check on every rule that matters. <a class="lede-link" href="making/">How it came together</a></p>
+          <p class="sec-lede">Live public data on a hand-built model, checked before anything reaches the page.</p>
         </header>
         <div class="sec-body">
           <dl class="skills stack">
-            <div><dt>Front end</dt><dd>TypeScript and Three.js, with plain HTML and CSS panels.</dd></div>
-            <div><dt>Map</dt><dd>OpenStreetMap for the ground and buildings. FAA survey data for the runways and their lights.</dd></div>
-            <div><dt>Live data</dt><dd>Aircraft positions from FlyItalyADSB, with adsb.lol as backup, the FAA aircraft registry for build years, the airport's recorded broadcast (ATIS), National Weather Service observations and the Port Authority's shuttle positions.</dd></div>
-            <div><dt>Schedules</dt><dd>NJ TRANSIT and Amtrak timetables, always marked as scheduled.</dd></div>
-            <div><dt>Tests</dt><dd>Automated checks on runways, feed rules, plane motion and AirTrain closures.</dd></div>
+            <div><dt>Front end</dt><dd>A 3D web app that runs in the browser on phones, desktops and TVs.</dd></div>
+            <div><dt>Data</dt><dd>Live public feeds, combined and cross-checked on a small server before they reach the page.</dd></div>
+            <div><dt>Honesty</dt><dd>Every panel is marked live, estimated or scheduled, and anything uncertain is left out.</dd></div>
+            <div><dt>Quality</dt><dd>Automated tests guard the rules that matter on every change.</dd></div>
+            <div><dt>Credits</dt><dd>Map data &copy; OpenStreetMap contributors. Flight data: <a href="https://flyitalyadsb.com" rel="noopener noreferrer">FlyItalyADSB</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer">CC BY-SA 4.0</a>.</dd></div>
           </dl>
         </div>
       </div>
@@ -124,7 +124,7 @@
           <h2 id="role-h">My role</h2>
         </header>
         <div class="sec-body">
-          <p class="p-lead">Designer, on my own time. I decide what the map shows and what it must never claim, and direct Claude Code, which writes most of the code.</p>
+          <p class="p-lead">Designer and builder, on my own time. I decide what the map shows, and what it must never claim.</p>
         </div>
       </div>
     </section>
@@ -140,19 +140,19 @@
           <li>
             <p class="s-num" aria-hidden="true">1</p>
             <h3>Never invent a runway</h3>
-            <p>Runways come only from FAA survey data, and OpenStreetMap is used as an independent check. Which ones are in use comes from the airport's broadcast. If that's old, the wind can suggest an answer, marked as likely. If neither is clear, nothing is drawn.</p>
+            <p>Runways in use appear only when the data confirms them. A best guess is marked as likely, and when nothing is clear, nothing is drawn.</p>
             <p class="s-out"><span>Result</span> Confirmed, likely and unknown never look the same</p>
           </li>
           <li>
             <p class="s-num" aria-hidden="true">2</p>
-            <h3>When two sources disagree</h3>
-            <p>AirTrain closures are announced in advance, and replacement buses report where they are. Either can be wrong. The map compares them, and when they conflict it says the status is unconfirmed and draws no trains there.</p>
+            <h3>When sources disagree</h3>
+            <p>When two live sources contradict each other, the map says the status is unconfirmed instead of picking one.</p>
             <p class="s-out"><span>Result</span> Conflicts are shown, not hidden</p>
           </li>
           <li>
             <p class="s-num" aria-hidden="true">3</p>
             <h3>Privacy for the planes</h3>
-            <p>Some aircraft owners ask not to be tracked. For those, the callsign and tail number are removed on the server, so the page never receives them. Registered owners' names are never shown for anyone.</p>
+            <p>Aircraft whose owners ask not to be tracked lose their identity before the page receives them, and owners' names are never shown.</p>
             <p class="s-out"><span>Result</span> What's withheld never reaches the page</p>
           </li>
         </ol>

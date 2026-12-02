@@ -50,7 +50,7 @@
             <p class="eyebrow">Personal project <b>/</b> AI app</p>
             <h1 class="p-title" id="p-h">Soulflake</h1>
             <p class="hero-sub">A living portrait of a person, shaped only by their answers.</p>
-            <p class="hero-body">It grows one picture of who you are across nine parts of a life, from mood and taste to values, relationships and life story, drawn as a snowflake no one else has. An AI guide answers from everything it knows about you, a mediator helps two people talk something through, friends connect and compare, and <a href="../snowvalley/">Snow Valley</a> turns it into a shared 3D world. I designed and built it on my own time, and Claude Code writes most of the code under my direction.</p>
+            <p class="hero-body">It grows one picture of who you are across nine parts of a life, from mood and taste to values, relationships and life story, drawn as a snowflake no one else has. An AI guide answers from everything it knows about you, a mediator helps two people talk something through, friends connect and compare, and <a href="../snowvalley/">Snow Valley</a> turns it into a shared 3D world. I designed and built it on my own time.</p>
             <p class="status" aria-label="At a glance"><span>kind <b>personal project</b></span><span>made by <b>one person</b></span><span>start <b>no account needed</b></span></p>
             <div class="hero-act">
               <a class="btn" href="https://www.soulflake.com/" rel="noopener">Visit soulflake.com
@@ -117,50 +117,12 @@
           <p class="sec-lede">Small, plain parts, each with one job. The database enforces the rules, so the page code doesn't have to be trusted.</p>
         </header>
         <div class="sec-body">
-          <figure class="arch" aria-labelledby="arch-cap">
-            <div class="arch-grid">
-              <div class="node n-a">
-                <p class="n-kind">Browser</p>
-                <h3>The site</h3>
-                <ul><li>Hand-written HTML, CSS and JS</li><li>Snowflake drawn from the person's own data</li><li>Answers kept here until they save</li></ul>
-              </div>
-              <p class="arrow ar-1" aria-hidden="true"><svg viewBox="0 0 32 12" width="32" height="12" focusable="false"><path d="M1 6h28"/><path d="M24 1.5l5 4.5-5 4.5"/></svg><span>calls</span></p>
-              <div class="node n-b">
-                <p class="n-kind">Server</p>
-                <h3>Vercel functions</h3>
-                <ul><li>Check the person's limits first</li><li>Log each AI call's size, never its words</li></ul>
-              </div>
-              <p class="arrow ar-2" aria-hidden="true"><svg viewBox="0 0 32 12" width="32" height="12" focusable="false"><path d="M1 6h28"/><path d="M24 1.5l5 4.5-5 4.5"/></svg><span>asks</span></p>
-              <div class="n-stack">
-                <div class="node n-c">
-                  <p class="n-kind">AI</p>
-                  <h3>Claude, by Anthropic</h3>
-                  <ul><li>Larger model for the deep moments</li><li>Small, fast model for the rest</li></ul>
-                </div>
-                <div class="node n-d">
-                  <p class="n-kind">Voice</p>
-                  <h3>ElevenLabs, Gemini Live</h3>
-                  <ul><li>Live voice sessions</li><li>Recorded narration, cached</li></ul>
-                </div>
-              </div>
-              <p class="arrow down ar-3" aria-hidden="true"><svg viewBox="0 0 12 40" width="12" height="40" focusable="false"><path class="ln" d="M6 1v35"/><path d="M1.5 31.5l4.5 5 4.5-5"/></svg><span>reads and saves own rows</span></p>
-              <p class="arrow down ar-4" aria-hidden="true"><svg viewBox="0 0 12 40" width="12" height="40" focusable="false"><path class="ln" d="M6 1v35"/><path d="M1.5 31.5l4.5 5 4.5-5"/></svg><span>counts uses, logs calls</span></p>
-              <div class="node n-db">
-                <p class="n-kind">Data</p>
-                <h3>Supabase Postgres</h3>
-                <ul><li>Row-level security on every table</li><li>Anonymous sign-in from the first answer</li><li>Limits on every AI feature</li></ul>
-              </div>
-            </div>
-            <figcaption id="arch-cap">The browser talks to the database directly for a person's own data, and to the server for anything that needs a secret key.</figcaption>
-          </figure>
-
           <dl class="skills stack">
-            <div><dt>Front end</dt><dd>Hand-written HTML, CSS and JavaScript, no framework. The snowflake is drawn in the visitor's browser. Three.js for the 3D world.</dd></div>
-            <div><dt>Server</dt><dd>Vercel serverless functions, deployed from GitHub on every push.</dd></div>
-            <div><dt>Data</dt><dd>Supabase Postgres with row-level security, anonymous sign-in and an append-only record of raw answers. Every schema change is a versioned migration.</dd></div>
-            <div><dt>AI</dt><dd>Anthropic's Claude: the larger model for the Oracle, the Mediator and full portraits, a small fast one for quick pieces like recommendations.</dd></div>
-            <div><dt>Voice</dt><dd>ElevenLabs and Google's Gemini Live for live voice, with recorded narration cached and reused.</dd></div>
-            <div><dt>Also</dt><dd>Cloudflare Turnstile for bot checks, Resend for email.</dd></div>
+            <div><dt>Front end</dt><dd>A fast web app with no framework. The snowflake is drawn in the visitor's browser, and Snow Valley is a full 3D world.</dd></div>
+            <div><dt>Server</dt><dd>Serverless functions handle anything that needs a secret key.</dd></div>
+            <div><dt>Data</dt><dd>A Postgres database with row-level security on every table, and a versioned history of every change to its structure.</dd></div>
+            <div><dt>AI</dt><dd>Language models power the guide, the mediator and full portraits, each matched to its task, with limits on every feature.</dd></div>
+            <div><dt>Voice</dt><dd>Live voice conversations, and recorded narration that is reused.</dd></div>
           </dl>
         </div>
       </div>
@@ -173,7 +135,7 @@
           <h2 id="role-h">My role</h2>
         </header>
         <div class="sec-body">
-          <p class="p-lead">Designer and architect, on my own time. I decide what gets built, design the data model and how the AI uses it, and direct Claude Code, which writes most of the code.</p>
+          <p class="p-lead">Designer and architect, on my own time. I decide what gets built, and design the data model and how the AI uses it.</p>
         </div>
       </div>
     </section>
@@ -189,19 +151,19 @@
           <li>
             <p class="s-num" aria-hidden="true">1</p>
             <h3>Privacy built into the database</h3>
-            <p>People tell Soulflake personal things, and their friends should see some of it, not all of it. Answers stay in the visitor's browser until they choose to save. Every table has row-level security, so the database itself only lets each person read and change their own rows, and friends see only the facets each person switches on. A plain-English data page explains all of it.</p>
+            <p>People tell Soulflake personal things, and their friends should see some of it, not all of it. Answers stay in the visitor's browser until they choose to save. The database itself only lets each person read and change their own data, and friends see only the facets each person switches on. A plain-English data page explains all of it.</p>
             <p class="s-out"><span>Result</span> Privacy that holds even if a page has a bug</p>
           </li>
           <li>
             <p class="s-num" aria-hidden="true">2</p>
             <h3>AI with built-in limits</h3>
-            <p>Open AI features on a public site invite overload, from a bot or one busy day. Every AI feature asks the database before it runs, and it counts the use against per-person weekly limits. Each call is logged by size, never by its words. The larger model is kept for the deep moments, and an overall limit rests the AI features for everyone if usage ever passes it.</p>
+            <p>Open AI features on a public site invite overload, from a bot or one busy day. Every AI feature checks its limits before it runs, with per-person caps and an overall ceiling, and calls are logged by size, never by their words.</p>
             <p class="s-out"><span>Result</span> A worst case that's known ahead of time</p>
           </li>
           <li>
             <p class="s-num" aria-hidden="true">3</p>
             <h3>Measured before cutting</h3>
-            <p>Database traffic grew to about 5.7 GB in a month, and 98% of it was database reads. I ranked the causes before changing anything. The biggest was my own internal tools re-downloading pictures, so that went first. New rules came out of it: never poll pictures or big rows, check for news once a minute at most, and save only when something changed.</p>
+            <p>When database traffic grew, I ranked the causes before changing anything and fixed the biggest first. It was my own internal tools, not anything visitors used.</p>
             <p class="s-out"><span>Result</span> The biggest cause fixed first, with nothing taken away from the people using it</p>
           </li>
         </ol>

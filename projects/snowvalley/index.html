@@ -50,7 +50,7 @@
             <p class="eyebrow">Personal project <b>/</b> shared 3D world</p>
             <h1 class="p-title" id="p-h">Snow Valley</h1>
             <p class="hero-sub">A shared 3D world you can enter from a phone, a browser or a Meta Quest, built live from a database.</p>
-            <p class="hero-body">A valley of mountains, forests, frozen rivers, halls and temples where connected people meet in real time. Every member has a home there, generated from their own records, with a room for each part of their profile, and others see only what that member chooses to share. It is part of Soulflake, my personal AI project, and a project in its own right. I design it and direct Claude Code, which writes most of the code.</p>
+            <p class="hero-body">A valley of mountains, forests, frozen rivers, halls and temples where connected people meet in real time. Every member has a home there, generated from their own records, with a room for each part of their profile, and others see only what that member chooses to share. It is part of Soulflake, my personal AI project, and a project in its own right.</p>
             <p class="status" aria-label="At a glance"><span>kind <b>personal project</b></span><span>made by <b>one person</b></span><span>runs on <b>phone, browser and Meta Quest</b></span></p>
             <div class="hero-act">
               <a class="btn" href="#walkthrough">Ask for a walkthrough
@@ -70,7 +70,7 @@
           <li><b>3</b><span>ways in: phone, browser and Meta Quest</span></li>
           <li><b>55,000</b><span>lines of code across 19 modules</span></li>
           <li><b>9</b><span>rooms in every home, each built from that member's data</span></li>
-          <li><b>3&times;</b><span>a second, positions shared live between connected people</span></li>
+          <li><b>Live</b><span>presence, chat and voice between connected people</span></li>
         </ul>
       </div>
     </section>
@@ -125,16 +125,16 @@
       <div class="wrap sec-grid">
         <header class="sec-head">
           <h2 id="built-h">How it's built</h2>
-          <p class="sec-lede">One codebase in the browser, with the database as the source of every home in the valley.</p>
+          <p class="sec-lede">One world in the browser, with the database as the source of every home in the valley.</p>
         </header>
         <div class="sec-body">
           <dl class="skills stack">
-            <div><dt>Engine</dt><dd>three.js and WebGL in the browser, with WebXR for headsets. Nothing to install.</dd></div>
-            <div><dt>Data</dt><dd>Postgres on Supabase. Each member's home and rooms are generated from their own records, and each home's plot is saved, so it stays where it was built.</dd></div>
-            <div><dt>Privacy</dt><dd>Row-level security decides what reaches the page. Connected people see only the rooms a member shares with them; anyone else sees a plain home.</dd></div>
-            <div><dt>Live</dt><dd>Supabase Realtime on private channels. Positions go out three times a second. Typed messages appear above the speaker, and recorded voice clips play from where they stand, fading with distance. Nothing live is stored.</dd></div>
-            <div><dt>Devices</dt><dd>Touch controls on phones, mouse and keyboard on computers, and on Meta Quest, controllers with laser pointers, snap turning, comfort settings and your real height.</dd></div>
-            <div><dt>Performance</dt><dd>Phones and lighter laptops get a lighter version from the first frame. While it runs, quality steps down in six stages if the frame rate drops, and remembers the setting per device. Each Quest model has its own settings.</dd></div>
+            <div><dt>Platform</dt><dd>Runs in the browser on phones and computers, and in a Meta Quest headset. Nothing to install.</dd></div>
+            <div><dt>Data</dt><dd>Every home and room is generated from the member's own records, and each home keeps its place in the valley.</dd></div>
+            <div><dt>Privacy</dt><dd>The database decides what reaches the page. Connected people see only what a member shares with them; anyone else sees a plain home.</dd></div>
+            <div><dt>Live</dt><dd>Connected people see each other move, chat and talk in real time, with voices placed where the speaker stands. Nothing live is stored.</dd></div>
+            <div><dt>Devices</dt><dd>Touch on phones, mouse and keyboard on computers, and hand controllers in the headset, with comfort settings.</dd></div>
+            <div><dt>Performance</dt><dd>Each device gets the level of detail it can handle, and it keeps adjusting while it runs.</dd></div>
           </dl>
         </div>
       </div>
@@ -147,7 +147,7 @@
           <h2 id="role-h">My role</h2>
         </header>
         <div class="sec-body">
-          <p class="p-lead">Designer and architect, on my own time. I designed the world, the data model behind it and the rules for who sees what, and direct Claude Code, which writes most of the code.</p>
+          <p class="p-lead">Designer and architect, on my own time. I designed the world, the data model behind it and the rules for who sees what.</p>
         </div>
       </div>
     </section>
@@ -163,7 +163,7 @@
           <li>
             <p class="s-num" aria-hidden="true">1</p>
             <h3>A world built from a database</h3>
-            <p>Every home and its rooms are generated from the member's records when the valley loads, on a plot saved in the database. As a member answers more on Soulflake, their home and rooms change to match.</p>
+            <p>Every home and its rooms are generated from the member's own records. As a member answers more on Soulflake, their home and rooms change to match.</p>
             <p class="s-out"><span>Result</span> The valley is a live view of the data</p>
           </li>
           <li>
@@ -175,7 +175,7 @@
           <li>
             <p class="s-num" aria-hidden="true">3</p>
             <h3>One world, from a phone to a headset</h3>
-            <p>A single codebase runs on touch phones, desktops and Meta Quest. Weaker devices take a lighter path from the first frame, quality steps down in stages while it runs, and each headset model has its own settings.</p>
+            <p>A single codebase runs on touch phones, desktops and Meta Quest, and each device gets the detail it can handle.</p>
             <p class="s-out"><span>Result</span> The same valley on every device</p>
           </li>
         </ol>
