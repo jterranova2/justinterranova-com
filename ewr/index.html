@@ -1,56 +1,54 @@
 <!doctype html>
-<html lang="en" data-ewr-gate>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#0a0c0d">
+  <meta name="theme-color" content="#141210">
+  <meta name="description" content="A live miniature of Newark Liberty International Airport. A personal project by Justin Terranova.">
+  <meta name="author" content="Justin Terranova">
   <title>EWR Miniature</title>
+  <meta property="og:title" content="EWR Miniature">
+  <meta property="og:description" content="A live miniature of Newark Liberty International Airport. A personal project by Justin Terranova.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://www.justinterranova.com/ewr/poster.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="./data/map.json" as="fetch" type="application/json" crossorigin>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e0603f'/%3E%3Cpath d='M16 5l3 10 9 5v3l-9-3-1 5 3 3H11l3-3-1-5-9 3v-3l9-5z' fill='%23fffaf0'/%3E%3C/svg%3E">
-  <style>
-    :root { color-scheme: dark; }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; height: 100%; background: #0a0c0d; color: #e8ecea; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
-    body { display: grid; place-items: center; padding: 24px; }
-    form { width: min(100%, 360px); padding: 28px 24px; border: 1px solid #22292a; border-radius: 16px; background: #111516; }
-    h1 { margin: 0; font-size: 22px; letter-spacing: -.01em; }
-    p { margin: 6px 0 20px; color: #9aa5a3; font-size: 15px; }
-    label { display: block; margin-bottom: 6px; font-size: 13px; color: #9aa5a3; }
-    input { width: 100%; height: 48px; padding: 0 14px; border: 1px solid #2c3536; border-radius: 10px; background: #0a0c0d; color: inherit; font: inherit; font-size: 16px; }
-    input:focus { outline: 2px solid #8ef0c8; outline-offset: 1px; }
-    button { width: 100%; height: 48px; margin-top: 12px; border: 0; border-radius: 10px; background: #8ef0c8; color: #0a0c0d; font: inherit; font-weight: 600; cursor: pointer; }
-    #err { min-height: 20px; margin: 10px 0 0; color: #ff9d8a; font-size: 14px; }
-    a { color: #8ef0c8; }
-  </style>
+  <script type="module" crossorigin src="./assets/index-PhNV1rna.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Bwp9DrBE.css">
 </head>
 <body>
-  <form id="gate" autocomplete="off">
-    <h1>EWR Miniature</h1>
-    <p>The live map is private. Enter the password to open it, or see the <a href="../projects/ewr/">project page</a>.</p>
-    <label for="pw">Password</label>
-    <input id="pw" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required autofocus>
-    <button type="submit">Open the map</button>
-    <p id="err" role="alert"></p>
-  </form>
   <script>
-  (function () {
-    var D = { s: "yMTAmr6l9Ez5em9+XJWubQ==", i: "qdlf3zEGxMxpt42h", n: 250000, c: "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" };
-    function bytes(s) { return Uint8Array.from(atob(s), function (x) { return x.charCodeAt(0); }); }
-    function open(pw) {
-      var e = new TextEncoder();
-      return crypto.subtle.importKey("raw", e.encode(pw), "PBKDF2", false, ["deriveKey"]).then(function (k) {
-        return crypto.subtle.deriveKey({ name: "PBKDF2", salt: bytes(D.s), iterations: D.n, hash: "SHA-256" }, k, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
-      }).then(function (k) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(D.i) }, k, bytes(D.c)); })
-        .then(function (b) { var h = new TextDecoder().decode(b); try { localStorage.setItem("ewr-gate", pw); } catch (x) {} document.open(); document.write(h); document.close(); });
-    }
-    var f = document.getElementById("gate"), pw = document.getElementById("pw"), err = document.getElementById("err");
-    var saved = null; try { saved = localStorage.getItem("ewr-gate"); } catch (x) {}
-    if (saved) open(saved).catch(function () { try { localStorage.removeItem("ewr-gate"); } catch (x) {} });
-    f.addEventListener("submit", function (ev) {
-      ev.preventDefault(); err.textContent = "";
-      open(pw.value.trim()).catch(function () { err.textContent = "That password didn't work."; pw.select(); });
-    });
-  })();
+    // After dark, tint the daytime loading picture and the page to the night edge, and turn the card to its night colors, so they do not flash. Rough hours; the 3D scene uses the real sun.
+    try {
+      var h = +new Date().toLocaleString('en-US', { hour: 'numeric', hourCycle: 'h23', timeZone: 'America/New_York' });
+      if (h >= 18 || h < 6) { document.body.className = 'dim night'; document.documentElement.style.setProperty('--edge', '#070913'); document.querySelector('meta[name="theme-color"]').content = '#070913'; }
+    } catch (e) {}
   </script>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="dusk" color-interpolation-filters="sRGB"><feColorMatrix values="0.4 -0.225 0.098 0 0.006 0.103 0.114 0.05 0 0.016 0.086 -0.204 0.472 0 0.051 0 0 0 1 0"/></filter></svg>
+  <picture>
+    <source media="(max-width: 640px)" srcset="./poster-tall.webp">
+    <img id="poster" src="./poster.webp" alt="" fetchpriority="high">
+  </picture>
+  <canvas id="scene" role="application" aria-label="Map of Newark Liberty International Airport. Drag to move, scroll or pinch to zoom. On a keyboard, arrow keys move it and plus and minus zoom."></canvas>
+  <div id="labels" aria-hidden="true"></div>
+  <div id="side">
+    <main id="card" class="sheet fold">
+      <header><button id="back" type="button" aria-label="Back">‹</button><h1>EWR Miniature</h1><button id="bar" type="button" aria-expanded="false" aria-controls="ops menu" aria-label="EWR Miniature menu" aria-labelledby="bar feedline ops"><span class="live"></span><span class="rw">Waiting for ATIS</span><i aria-hidden="true"></i></button><button id="pin" type="button" aria-pressed="false" aria-label="Keep the menu open" title="Keep the menu open"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M6.5 3h7M8 3.2v4.3l-2.4 3.7h8.8L12 7.5V3.2M10 11.5V17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="find" type="button" aria-label="Search"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.500" cy="8.500" r="5.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
+      <p id="intro">A personal project: a small paper model of Newark Liberty. Drag, pinch or scroll to explore.</p>
+      <button id="ops" type="button" data-basis="none"><b>Runways in use</b> <span>Waiting for ATIS</span></button>
+      <nav id="menu" aria-label="Panels"></nav>
+      <div id="panel"></div>
+      <p id="feed" role="status" data-state="wait"><span id="feedline">Listening for planes…</span></p>
+    </main>
+    <div id="credit" class="sheet"><p>Created by <b>Justin Terranova</b></p></div>
+  </div>
+  <aside id="alert" class="sheet" role="status" hidden><div><b></b> <span></span></div><button type="button">Details</button></aside>
+  <button id="compass" class="sheet" type="button" aria-label="Turn the map north-up"><span>N</span></button>
+  <p id="toast" class="sheet" role="status" hidden></p>
+  <p id="osm"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a><span id="flights" hidden> · Flight data: <a target="_blank" rel="noopener"></a>, <a target="_blank" rel="noopener"></a></span></p>
+  <section id="tv" tabindex="-1" aria-label="TV Mode. Press any key to leave." hidden><div class="brand"><p>Created by <b>Justin Terranova</b></p></div><div class="cap"><time></time><b></b><span></span></div><p>Press any key or tap to leave</p></section>
+  <p id="status" role="status"><span class="wait">Unfolding the airport…</span><span class="bad">The map could not load. Please refresh.</span></p>
+  <noscript>EWR Miniature needs JavaScript.</noscript>
 </body>
 </html>
