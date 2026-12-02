@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#141210">
+  <meta name="description" content="A live miniature of San José Mineta International Airport.">
+  <meta name="author" content="Justin Terranova">
+  <title>SJC Miniature</title>
+  <meta name="robots" content="noindex">
+  <link rel="preload" href="./data/map.json" as="fetch" type="application/json" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e0603f'/%3E%3Cpath d='M16 5l3 10 9 5v3l-9-3-1 5 3 3H11l3-3-1-5-9 3v-3l9-5z' fill='%23fffaf0'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-C86WEQx9.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Bwp9DrBE.css">
+</head>
+<body>
+  <script>
+    // After dark, tint the daytime loading picture and the page to the night edge, and turn the card to its night colors, so they do not flash. Rough hours; the 3D scene uses the real sun.
+    try {
+      var h = +new Date().toLocaleString('en-US', { hour: 'numeric', hourCycle: 'h23', timeZone: 'America/Los_Angeles' });
+      if (h >= 18 || h < 6) { document.body.className = 'dim night'; document.documentElement.style.setProperty('--edge', '#070913'); document.querySelector('meta[name="theme-color"]').content = '#070913'; }
+    } catch (e) {}
+  </script>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="dusk" color-interpolation-filters="sRGB"><feColorMatrix values="0.4 -0.225 0.098 0 0.006 0.103 0.114 0.05 0 0.016 0.086 -0.204 0.472 0 0.051 0 0 0 1 0"/></filter></svg>
+  <picture>
+    <source media="(max-width: 640px)" srcset="./poster-tall.webp">
+    <img id="poster" src="./poster.webp" alt="" fetchpriority="high">
+  </picture>
+  <canvas id="scene" role="application" aria-label="Map of San José Mineta International Airport. Drag to move, scroll or pinch to zoom. On a keyboard, arrow keys move it and plus and minus zoom."></canvas>
+  <div id="labels" aria-hidden="true"></div>
+  <div id="side">
+    <main id="card" class="sheet fold">
+      <header><button id="back" type="button" aria-label="Back">‹</button><h1>SJC Miniature</h1><button id="bar" type="button" aria-expanded="false" aria-controls="ops menu" aria-label="SJC Miniature menu" aria-labelledby="bar feedline ops"><span class="live"></span><span class="rw">Waiting for ATIS</span><i aria-hidden="true"></i></button><button id="pin" type="button" aria-pressed="false" aria-label="Keep the menu open" title="Keep the menu open"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M6.5 3h7M8 3.2v4.3l-2.4 3.7h8.8L12 7.5V3.2M10 11.5V17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="find" type="button" aria-label="Search"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.500" cy="8.500" r="5.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
+      <p id="intro">A small paper model of San José Mineta International. Drag, pinch or scroll to explore.</p>
+      <button id="ops" type="button" data-basis="none"><b>Runways in use</b> <span>Waiting for ATIS</span></button>
+      <nav id="menu" aria-label="Panels"></nav>
+      <div id="panel"></div>
+      <p id="feed" role="status" data-state="wait"><span id="feedline">Listening for planes…</span></p>
+    </main>
+    <div id="credit" class="sheet"><p>Created by <b>Justin Terranova</b></p></div>
+  </div>
+  <aside id="alert" class="sheet" role="status" hidden><div><b></b> <span></span></div><button type="button">Details</button></aside>
+  <button id="compass" class="sheet" type="button" aria-label="Turn the map north-up"><span>N</span></button>
+  <p id="toast" class="sheet" role="status" hidden></p>
+  <p id="osm"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a><span id="flights" hidden> · Flight data: <a target="_blank" rel="noopener"></a>, <a target="_blank" rel="noopener"></a></span></p>
+  <section id="tv" tabindex="-1" aria-label="TV Mode. Press any key to leave." hidden><div class="brand"><p>Created by <b>Justin Terranova</b></p></div><div class="cap"><time></time><b></b><span></span></div><p>Press any key or tap to leave</p></section>
+  <p id="status" role="status"><span class="wait">Unfolding the airport…</span><span class="bad">The map could not load. Please refresh.</span></p>
+  <noscript>SJC Miniature needs JavaScript.</noscript>
+</body>
+</html>
