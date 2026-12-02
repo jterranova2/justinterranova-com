@@ -505,8 +505,9 @@ h2 { font: 600 clamp(2rem, 1.5rem + 1.8vw, 3rem)/1.05 var(--serif); letter-spaci
 .ask form { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--bg); padding: 6px 6px 6px 16px; }
 .ask form:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(143,245,207,.12); }
 .ask form::before { content: ">"; font: 500 17px/1 var(--mono); color: var(--accent); }
-.ask input { flex: 1; min-width: 0; border: 0; background: none; color: var(--ink); font: 400 16.5px/1.3 var(--mono); padding: 12px 0; outline: none; }
-.ask input::placeholder { color: #5d6966; }
+.ask input, .ask textarea { flex: 1; min-width: 0; border: 0; background: none; color: var(--ink); font: 400 16.5px/1.3 var(--mono); padding: 12px 0; outline: none; }
+.ask textarea { display: block; resize: none; overflow: hidden; height: calc(1.3em + 24px); }
+.ask input::placeholder, .ask textarea::placeholder { color: #5d6966; }
 .ask button[type=submit] { flex: none; min-height: 42px; padding: 0 16px; border-radius: 8px; border: 0; background: var(--accent); color: var(--accent-ink); font: 600 14px/1 var(--sans); cursor: pointer; }
 .ask button[type=submit]:hover { background: #b4ffe3; }
 .ask-chips { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }

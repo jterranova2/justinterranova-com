@@ -78,7 +78,7 @@
 
   // Wire every .ask block on the page.
   function mount(root) {
-    var form = root.querySelector("form"), input = root.querySelector("input"), out = root.querySelector(".ask-out");
+    var form = root.querySelector("form"), input = root.querySelector("textarea, input"), out = root.querySelector(".ask-out");
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var timer = null;
 
@@ -101,11 +101,17 @@
       timer = setInterval(function () { n += 2; paint(n); if (n >= tokens.length) { clearInterval(timer); done(); } }, 34);
     }
 
+    // A one-row text area wraps long questions on narrow phones; grow it to fit.
+    function fit() { if (input.tagName !== "TEXTAREA") return; input.style.height = "auto"; input.style.height = input.scrollHeight + "px"; }
+    function ask(q) { input.value = q; fit(); render(q); }
     form.addEventListener("submit", function (e) { e.preventDefault(); var q = input.value.trim(); if (q) render(q); });
+    input.addEventListener("input", fit);
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event("submit", { cancelable: true })); } });
+    window.addEventListener("resize", fit);
     root.querySelectorAll("[data-q]").forEach(function (b) {
-      b.addEventListener("click", function () { input.value = b.getAttribute("data-q"); render(input.value); });
+      b.addEventListener("click", function () { ask(b.getAttribute("data-q")); });
     });
-    if (root.hasAttribute("data-autoplay")) { input.value = root.getAttribute("data-autoplay"); render(input.value); }
+    if (root.hasAttribute("data-autoplay")) ask(root.getAttribute("data-autoplay"));
   }
 
   document.querySelectorAll(".ask").forEach(mount);
