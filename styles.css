@@ -537,8 +537,10 @@ h2 { font: 600 clamp(2rem, 1.5rem + 1.8vw, 3rem)/1.05 var(--serif); letter-spaci
 .card.tk { grid-column: span 12; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
 .card.md { grid-column: span 12; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 .card.md .card-img { height: 100%; aspect-ratio: auto; border-bottom: 0; border-left: 1px solid var(--rule); }
-.card.sf { grid-column: span 7; }
-.card.wk { grid-column: span 5; }
+.card.sf { grid-column: span 12; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.card.sf .card-img { height: 100%; aspect-ratio: auto; object-fit: contain; border-bottom: 0; border-right: 1px solid var(--rule); }
+.card.wk { grid-column: span 12; }
+.card.wk .wk-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
 .card-pic { position: relative; background: radial-gradient(80% 70% at 50% 45%, #13201c, #0b0f10 70%); padding: clamp(28px, 4vw, 56px) clamp(20px, 3vw, 44px) 24px; color: var(--ink-2); }
 .card-pic::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px); background-size: 32px 32px; opacity: .35; -webkit-mask-image: radial-gradient(70% 70% at 50% 50%, #000, transparent); mask-image: radial-gradient(70% 70% at 50% 50%, #000, transparent); pointer-events: none; }
 .card-pic > * { position: relative; }
@@ -632,7 +634,9 @@ h2 { font: 600 clamp(2rem, 1.5rem + 1.8vw, 3rem)/1.05 var(--serif); letter-spaci
 
 /* ---------- Night shift: responsive and motion ---------- */
 @media (max-width: 980px) {
-  .card.tk, .card.md { grid-template-columns: minmax(0, 1fr); }
+  .card.tk, .card.md, .card.sf { grid-template-columns: minmax(0, 1fr); }
+  .card.sf .card-img { height: auto; aspect-ratio: 1200 / 560; border-right: 0; border-bottom: 1px solid var(--rule); }
+  .card.wk .wk-list { grid-template-columns: minmax(0, 1fr); }
   .card.md .card-img { order: -1; height: auto; aspect-ratio: 1200 / 560; border-left: 0; border-bottom: 1px solid var(--rule); }
   .card.sf, .card.wk { grid-column: span 12; }
   .ask-out { grid-template-columns: minmax(0, 1fr); }
