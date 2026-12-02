@@ -291,7 +291,7 @@ h2 { font: 600 clamp(2rem, 1.5rem + 1.8vw, 3rem)/1.05 var(--serif); letter-spaci
 .shot-bar { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; background: var(--panel-2); border-bottom: 1px solid var(--rule); }
 .shot-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--rule); }
 .shot-bar span { margin-left: 10px; font: 400 12px/1 var(--mono); color: var(--muted); }
-.shot img { width: 100%; }
+.shot img, .shot video { display: block; width: 100%; height: auto; }
 .shot figcaption { padding: 10px 14px; font: 400 12px/1.4 var(--mono); color: var(--muted); background: var(--panel); border-top: 1px solid var(--rule); }
 .figs { margin-top: clamp(48px, 7vw, 88px); padding-block: 24px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 32px; }
 .figs .r-fig { font-size: clamp(2rem, 1.5rem + 1.6vw, 2.8rem); }
