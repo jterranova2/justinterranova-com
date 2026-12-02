@@ -1,4 +1,4 @@
-import{G as e}from"./index-PhNV1rna.js";var t=`
+import{G as e}from"./index-Bp7VVbIa.js";var t=`
 B737|Boeing 737-700|126-148|33.6|35.8|3010|2 CFM56-7B|1997
 B738|Boeing 737-800|162-184|39.5|35.8|2935|2 CFM56-7B|1997
 B739|Boeing 737-900 or 900ER|177-215|42.1|35.8||2 CFM56-7B|2000
