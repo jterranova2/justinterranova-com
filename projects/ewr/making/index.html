@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How the Newark map came together · Justin Terranova</title>
+  <meta name="description" content="How the Newark live map was built: live flights, runways, weather and the AirTrain on a small paper model, with every fact checked and 376 automated tests. A personal project by Justin Terranova." />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0a0c0d" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../styles.css?v=13" />
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://www.justinterranova.com/projects/ewr/making/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Justin Terranova" />
+  <meta property="og:title" content="How the Newark map came together · Justin Terranova" />
+  <meta property="og:description" content="Live flights, runways, weather and the AirTrain on a small paper model, with every fact checked and 376 automated tests." />
+  <meta property="og:url" content="https://www.justinterranova.com/projects/ewr/making/" />
+  <meta property="og:image" content="https://www.justinterranova.com/assets/ewr/plane.jpg?v=2" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A paper model of Newark airport after dark, with planes on the taxiways and runways" />
+  <meta name="twitter:card" content="summary_large_image" />
+</head>
+<body class="proj">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../../../index.html">Justin Terranova</a>
+      <nav class="top-nav" aria-label="Site">
+        <a class="hide-sm" href="../../../index.html#results">Results</a>
+        <a class="hide-sm" href="../../../index.html#experience">Experience</a>
+        <a href="../../../index.html#work">Built</a>
+        <a href="../../../resume.html">Resume</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero p-hero" aria-labelledby="p-h">
+      <div class="wrap">
+        <p class="crumbs"><a href="../../../index.html#work">Things I've built</a> <span aria-hidden="true">/</span> <a href="../">Newark live map</a> <span aria-hidden="true">/</span> How it came together</p>
+        <div class="p-hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Personal project <b>/</b> the making of</p>
+            <h1 class="p-title" id="p-h">How the Newark map came together</h1>
+            <p class="hero-sub">It looks like a small paper model. Underneath, it is a lot of moving parts.</p>
+            <p class="hero-body">I built the Newark live map on my own time. The idea is simple: a model of the airport with the real planes moving on it. Keeping it true to what is happening at Newark right now is the hard part. Here is what goes into it.</p>
+            <div class="hero-act">
+              <a class="btn" href="https://www.justinterranova.com/ewr/">Open the map
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 11l6-6M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              </a>
+              <a class="btn-ghost" href="../">About the map</a>
+            </div>
+          </div>
+          <figure class="shot">
+            <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>justinterranova.com/ewr</span></div>
+            <img src="../../../assets/ewr/plane.jpg?v=2" alt="Planes on the taxiways and runways after dark, labeled with their flight numbers" width="1200" height="630" />
+            <figcaption>Newark after dark. Map data &copy; OpenStreetMap contributors.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- The parts -->
+    <section class="sec" id="parts" aria-labelledby="parts-h">
+      <div class="wrap sec-grid">
+        <header class="sec-head">
+          <h2 id="parts-h">Eight parts</h2>
+          <p class="sec-lede">What the map does, and what it takes to do it.</p>
+        </header>
+        <ol class="steps">
+          <li>
+            <p class="s-num" aria-hidden="true">1</p>
+            <h3>The whole airport, live</h3>
+            <p>Every plane on the map is a real flight, placed from public position reports a few seconds old. The runways in use come from the airport's recorded broadcast. The weather comes from National Weather Service observations. The AirTrain combines closure notices with the live positions of the replacement shuttle buses. Each source updates on its own clock, and any of them can go quiet. So every panel says whether it is showing something live, estimated or scheduled, and when the map can't tell, it draws nothing.</p>
+            <p class="s-out"><span>Result</span> Live, estimated and scheduled never look the same</p>
+          </li>
+          <li>
+            <p class="s-num" aria-hidden="true">2</p>
+            <h3>The camera and the edges</h3>
+            <p>The map was inspired by Tiny SFO, a live model of San Francisco's airport. I measured its camera angle and matched it: 46 degrees above the ground, facing a heading of 332. Instead of ending at a hard frame, the model fades into mist at the edges.</p>
+            <p class="s-out"><span>Result</span> A familiar view, with its own art and code</p>
+          </li>
+          <li>
+            <p class="s-num" aria-hidden="true">3</p>
+            <h3>Light from the real sun</h3>
+            <p>The light follows the sun over Newark, so the map moves through dawn, day, dusk and night by itself. After dark the terminal windows glow, the lamps come on, and the runway lights are the ones the FAA lists for each runway. A Lighting panel lets you look at any time of day, then go back to the real sun.</p>
+            <p class="s-out"><span>Result</span> The map looks like the hour it is</p>
+          </li>
+          <li>
+            <p class="s-num" aria-hidden="true">4</p>
+            <h3>Airline colors</h3>
+            <p>Each plane wears its airline's colors, drawn by hand in code and kept simple, with no logo files. You can tell one airline from another at a glance, even zoomed out.</p>
+            <p class="s-out"><span>Result</span> Flights you can recognize without reading a label</p>
+          </li>
+          <li>
+            <p class="s-num" aria-hidden="true">5</p>
+            <h3>Click a plane</h3>
+            <p>Tap any plane and a panel opens with its altitude, speed, heading and climb, its type, tail number and build year, and facts about the type: seats, length, wingspan, range, engines and first flight. Other things on the map open a picture panel of their own.</p>
+            <p class="s-out"><span>Result</span> Every dot on the map has a story behind it</p>
+          </li>
+          <li>
+            <p class="s-num" aria-hidden="true">6</p>
+            <h3>Every fact checked</h3>
+            <p>Every aircraft spec and every airline was checked against a source. Seats, range, length and wingspan come from Boeing and Airbus product pages or the makers' airport planning documents. A script compared the drawn size of 265 aircraft types with published figures, and the wrong ones were fixed. Airline names and codes were checked as well, and airlines that have stopped flying were removed. Where two good sources disagree, the number is left blank instead of guessed.</p>
+            <p class="s-out"><span>Result</span> A blank instead of a wrong number</p>
+          </li>
+          <li>
+            <p class="s-num" aria-hidden="true">7</p>
+            <h3>376 automated tests</h3>
+            <p>376 tests run on every change. They check the runways, the rules for each data feed, how planes move, routes, aircraft facts, airline colors and scenery. If a change breaks any of those, it doesn't go in.</p>
+            <p class="s-out"><span>Result</span> Changes can be made quickly without breaking what works</p>
+          </li>
+          <li>
+            <p class="s-num" aria-hidden="true">8</p>
+            <h3>Several AI agents, one codebase</h3>
+            <p>Most of the code was written by AI agents in Claude Code, several working in parallel on the same codebase, each in its own copy. I coordinated them: what each one worked on, what the map must never claim, and what went into the finished map. The tests are what let that many agents work on one map at once.</p>
+            <p class="s-out"><span>Result</span> One person directing the work, from design to release</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="walkthrough" aria-labelledby="contact-h">
+      <div class="wrap">
+        <h2 id="contact-h">See it running.</h2>
+        <p class="contact-body">The code is private, but I'm glad to walk you through how it's built. Not for navigation, and not affiliated with the Port Authority, NJ TRANSIT, Amtrak or any airline.</p>
+        <p class="contact-mail"><a href="https://www.justinterranova.com/ewr/">justinterranova.com/ewr</a></p>
+        <ul class="contact-links">
+          <li><a href="mailto:jterranova2@gmail.com">Email</a></li>
+          <li><a href="../">Newark live map</a></li>
+          <li><a href="../../work/">Work projects</a></li>
+          <li><a href="https://www.linkedin.com/in/justinterranova/" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="../../../resume.html">Resume</a></li>
+          <li><a href="../../../index.html">Home</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <p>&copy; <span class="year">2026</span> Justin Terranova</p>
+      <p>No tracking, no cookies.</p>
+    </div>
+  </footer>
+  <script src="../../../script.js?v=8" defer></script>
+</body>
+</html>
