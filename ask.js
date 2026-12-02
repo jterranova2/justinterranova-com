@@ -37,11 +37,28 @@
       say: "His data toolkit: Power BI semantic models, DAX, SQL, Power Query and dimensional modeling, plus Tableau, Excel, Power Automate and VBA." },
     { id: "ai-skills", src: "Skills", tags: "ai agents claude code mcp copilot prompt llm",
       say: "On AI he works with Claude Code, MCP, Microsoft Copilot and prompt design, with LLM features running in production." },
+    { id: "offer", src: "Summary · Home and resume", tags: "offer bring value hire company summary overview strengths best",
+      say: "He builds the data foundation a business runs on, and the tools on top of it: the data model, dashboards people trust, automation that removes manual work, and AI that answers from the data. He has done it inside the operations he ran for twenty years, in logistics, manufacturing, events, software and construction services, and today he is Lead BI Developer and Data Model Architect at PG&E." },
+    { id: "proof", src: "Results", tags: "results proof impact numbers savings achievements",
+      say: "The results are measured: load-list errors down 88% at MSC, saving about $2.3M a year; inventory accuracy from 75% to 99% at CEVA; monthly labor cost down 35% at Stuart Event Rentals; fleet maintenance down 16%, over $3M; and route compliance from 92% to 98% at United Site Services." },
+    { id: "edge", src: "Experience and projects", tags: "different unique stand out edge strengths why",
+      say: "What sets him apart: he has run the operations himself, leading teams of up to 250+ people, so he builds for the people who use the numbers. He works across the whole path, from messy source data to the reports and AI on top, and on his own time he builds AI apps, a live airport map and a shared 3D world." },
+    { id: "fit", src: "Experience · titles held", tags: "roles fit job position title suited",
+      say: "Roles that match his record: Data and AI Architect, lead BI developer and data model architect (his role at PG&E now), analytics and reporting lead, and operations or program leadership where data is the lever. He has held operations manager, director of operations and senior program manager roles." },
     { id: "edu", src: "Skills · Education", tags: "education degree college school certification certificate course",
       say: "He has a Bachelor of Arts from Washington College, plus Power BI Desktop for Business Intelligence (Udemy, 2024), Dale Carnegie, OSHA 10 and Vistage." }
   ];
 
   // Questions people ask most, answered in a sentence that leads with the answer.
+  var TOPIC = /(snow ?valley|metaverse|\bvr\b|newark|\bewr\b|airport|robot|tinker|soulflake|power ?bi|\bdax\b|\bsql\b|dashboard|peaxy|stuart|\bmsc\b|ceva|united site|pg ?& ?e|\bpge\b|budget|forecast|education|degree|college)/;
+  var BROAD = [
+    { test: /(\brole|\bposition|\btitle|job (fit|for)|\bfit\b|suited|kind of (job|work|role)|where (would|does|could) he fit|what (job|jobs))/, lead: "He fits roles where data has to drive the business.", ids: ["fit", "offer", "proof"] },
+    { test: /(different|unique|stand ?out|special|sets? (him )?apart|edge|compared|than other|over other|vs\.? other|candidates?|why (justin|him))/, lead: "He has run operations and built the systems behind them, which is rare.", ids: ["edge", "proof", "offer"] },
+    { test: /(weakness|weak spot|downside|gaps?\b)/, lead: "His record lists results, not weaknesses. Here is where he is strongest.", ids: ["edge", "offer", "proof"] },
+    { test: /(strength|strong|best at|good at|great at|excel|superpower|skill ?set|skills|talent)/, lead: "His strengths are clear in the record.", ids: ["edge", "offer", "proof"] },
+    { test: /(offer|bring|value|hire|hiring|recruit|why (should|would|him)|worth|impact|contribut|help (us|our|my|a|the)|asset|benefit|pitch|sell|summar|overview|who is|about (him|justin)|tell me about|background|qualif|profile|elevator|in a nutshell|in short|company|business|employer|organi[sz]ation|team need)/, lead: "Here's what he brings, in short.", ids: ["offer", "proof", "edge"] }
+  ];
+
   var INTENTS = [
     { test: /(snow ?valley|soul ?globe|metaverse|webxr|\bquest\b|\bvr\b|virtual reality|3d world|virtual world|multiplayer|three\.?js)/, lead: "Yes. It's called Snow Valley.", ids: ["snowvalley"] },
     { test: /(newark|\bewr\b|airport|airplane|\bplanes?\b)/, lead: "Yes, a live model of Newark airport.", ids: ["ewr"] },
@@ -61,19 +78,50 @@
   }
   function byId(id) { for (var i = 0; i < RECORD.length; i++) if (RECORD[i].id === id) return RECORD[i]; return null; }
 
+  var KEY = "offer bring value hire hiring company business strength strengths strong skills weakness different unique special role roles position fit suited impact worth recruit background qualified qualifications employer organization benefit summary overview contribute justin".split(" ");
+  function dist(a, b) {
+    if (Math.abs(a.length - b.length) > 2) return 9;
+    var d = [], i, j;
+    for (i = 0; i <= a.length; i++) { d[i] = [i]; }
+    for (j = 1; j <= b.length; j++) d[0][j] = j;
+    for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++)
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1),
+        i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1] ? d[i - 2][j - 2] + 1 : 99);
+    return d[a.length][b.length];
+  }
+  function tidy(q) {
+    var t = q.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, " ").replace(/\s+([?.!,])/g, "$1").trim();
+    return t.split(" ").map(function (w) {
+      var core = w.replace(/[^a-z]/g, "");
+      if (core.length < 5 || KEY.indexOf(core) >= 0) return w;
+      for (var k = 0; k < KEY.length; k++) if (dist(core, KEY[k]) <= (core.length >= 8 ? 2 : 1)) return w.replace(core, KEY[k]);
+      return w;
+    }).join(" ");
+  }
+  // Anything about a person, work or hiring is about him; only clearly unrelated questions are turned away.
+  var ABOUT = /(\bhe\b|\bhim\b|\bhis\b|justin|terranova|\byou\b|\byour\b|company|business|team|work|job|role|hire|skill|experience|career|resume|cv\b|offer|strength|employ|candidate|manager|data|ai\b|project|built|build)/;
+
   function answer(q) {
-    var t = q.toLowerCase();
+    var t = tidy(q);
+    if (!TOPIC.test(t)) {
+      for (var b = 0; b < BROAD.length; b++) {
+        if (BROAD[b].test.test(t)) return { lead: BROAD[b].lead, facts: BROAD[b].ids.map(byId) };
+      }
+    }
     for (var i = 0; i < INTENTS.length; i++) {
       if (INTENTS[i].test.test(t)) {
         var picks = INTENTS[i].ids.map(byId).slice(0, 3);
         return { lead: INTENTS[i].lead, facts: picks };
       }
     }
-    var w = words(q), scored = RECORD.map(function (f) {
+    var w = words(t), scored = RECORD.map(function (f) {
       var s = 0; w.forEach(function (x) { if (x.length > 2 && (f.tags.indexOf(x) >= 0 || f.say.toLowerCase().indexOf(x) >= 0)) s++; });
       return { f: f, s: s };
     }).filter(function (o) { return o.s > 0; }).sort(function (a, b) { return b.s - a.s; });
-    if (!scored.length) return { lead: "That isn't in his record, and I only answer from it.", facts: [], miss: true };
+    if (!scored.length) {
+      if (ABOUT.test(t)) return { lead: "Here's what he brings, in short.", facts: ["offer", "proof", "edge"].map(byId) };
+      return { lead: "That isn't in his record, and I only answer from it.", facts: [], miss: true };
+    }
     return { lead: "Here's what his record says.", facts: scored.slice(0, 2).map(function (o) { return o.f; }) };
   }
 
