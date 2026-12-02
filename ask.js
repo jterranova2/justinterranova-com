@@ -31,6 +31,8 @@
       say: "He built Tinker, the top half of a home robot: an old iPhone as its face, with swappable face skins, a motorized gimbal as its neck, local speech, vision and voice models on his own PC, and a brain he switches by voice between a local model and a cloud model." },
     { id: "snowvalley", src: "Projects · Snow Valley", tags: "snow valley 3d world metaverse multiplayer vr webxr meta quest phone browser realtime database personal project soulflake",
       say: "He built Snow Valley, a shared 3D world you can enter from a phone, a browser or a Meta Quest. Every member's home and rooms are generated live from the database, connected people meet in real time, and each sees only what the other shares. It's part of Soulflake." },
+    { id: "midway", src: "Projects · The Midway", tags: "midway world fair worlds 1893 chicago ferris wheel vr headset 3d history simulator personal project",
+      say: "He built The Midway, a personal project: the 1893 Chicago World's Fair as a 3D world, on a desktop or in VR, with a Ferris Wheel you can ride." },
     { id: "ewr", src: "Projects · EWR Miniature", tags: "ewr miniature newark airport ewr live map planes aircraft runway airtrain data personal project",
       say: "He created EWR Miniature, a personal project: a small paper model of Newark airport with real planes, the runways in use, the weather and the AirTrain." },
     { id: "skills", src: "Skills", tags: "skills power bi dax sql power query modeling dimensional semantic tableau excel automate vba tools stack data architect architecture",
@@ -50,7 +52,7 @@
   ];
 
   // Questions people ask most, answered in a sentence that leads with the answer.
-  var TOPIC = /(snow ?valley|metaverse|\bvr\b|newark|\bewr\b|airport|robot|tinker|soulflake|power ?bi|\bdax\b|\bsql\b|dashboard|peaxy|stuart|\bmsc\b|ceva|united site|pg ?& ?e|\bpge\b|budget|forecast|education|degree|college)/;
+  var TOPIC = /(snow ?valley|metaverse|\bvr\b|newark|\bewr\b|airport|robot|tinker|soulflake|midway|world.?s fair|1893|power ?bi|\bdax\b|\bsql\b|dashboard|peaxy|stuart|\bmsc\b|ceva|united site|pg ?& ?e|\bpge\b|budget|forecast|education|degree|college)/;
   var BROAD = [
     { test: /(\brole|\bposition|\btitle|job (fit|for)|\bfit\b|suited|kind of (job|work|role)|where (would|does|could) he fit|what (job|jobs))/, lead: "He fits roles where data has to drive the business.", ids: ["fit", "offer", "proof"] },
     { test: /(different|unique|stand ?out|special|sets? (him )?apart|edge|compared|than other|over other|vs\.? other|candidates?|why (justin|him))/, lead: "He has run operations and built the systems behind them, which is rare.", ids: ["edge", "proof", "offer"] },
@@ -60,7 +62,9 @@
   ];
 
   var INTENTS = [
-    { test: /(snow ?valley|soul ?globe|metaverse|webxr|\bquest\b|\bvr\b|virtual reality|3d world|virtual world|multiplayer|three\.?js)/, lead: "Yes. It's called Snow Valley.", ids: ["snowvalley"] },
+    { test: /(snow ?valley|soul ?globe|metaverse|webxr|multiplayer)/, lead: "Yes. It's called Snow Valley.", ids: ["snowvalley"] },
+    { test: /(\bquest\b|\bvr\b|virtual reality|headset|3d world|virtual world|three\.?js)/, lead: "Yes, two of them: Snow Valley and The Midway.", ids: ["snowvalley", "midway"] },
+    { test: /(midway|world.?s fair|1893|ferris|historical sim)/, lead: "Yes. It's called The Midway.", ids: ["midway"] },
     { test: /(newark|\bewr\b|airport|airplane|\bplanes?\b)/, lead: "Yes, a live model of Newark airport.", ids: ["ewr"] },
     { test: /(cost|sav|cut|money|\$|budget|expens)/, lead: "Yes, more than once, and by a lot.", ids: ["msc-load", "msc-fleet", "ceva", "stuart"] },
     { test: /(\bai\b|llm|copilot|gpt|machine|agent|artificial)/, lead: "Yes, at work and in personal projects he builds himself.", ids: ["pge-ai", "soulflake", "tinker"] },
