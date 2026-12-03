@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../styles.css?v=19" />
+  <link rel="stylesheet" href="../../styles.css?v=20" />
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
   <link rel="canonical" href="https://www.justinterranova.com/projects/soulflake/" />
@@ -25,7 +25,7 @@
   <meta property="og:image:alt" content="Soulflake's Oracle: ask what you can't see" />
   <meta name="twitter:card" content="summary_large_image" />
 </head>
-<body class="proj">
+<body class="proj sf-page">
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="top">
@@ -79,12 +79,72 @@
       </div>
     </section>
 
+    <nav class="wrap sf-jump" aria-label="On this page">
+      <div class="tw-jump">
+        <a href="#vision">The thinking</a>
+        <a href="#anatomy">Anatomy of a Soulflake</a>
+        <a href="#what">What it does</a>
+        <a href="#how">How it works</a>
+        <a href="#science">The science</a>
+        <a href="#built">The stack</a>
+        <a href="#world">The world</a>
+        <a href="#goal">Where it's going</a>
+      </div>
+    </nav>
+
+    <!-- The thinking -->
+    <section class="sec sf-vision" id="vision" aria-labelledby="vision-h">
+      <div class="wrap">
+        <p class="sec-num">01 / The thinking</p>
+        <h2 class="sf-big" id="vision-h">Be known. <span>Not labeled.</span></h2>
+        <div class="sf-vision-grid">
+          <p class="p-lead">Most personality tests hand you a label and send you on your way. Soulflake grows something closer to the truth: one picture of you, shaped only by your answers, built on real research, that keeps changing as you do.</p>
+          <div>
+            <p class="sf-body">It starts from one idea. You can't really understand other people, or change much of anything, until you understand yourself. Before you set out to fix the world, clean your own room. Soulflake takes that one step further: before you can understand the people around you, you need to understand the person doing the understanding.</p>
+            <p class="sf-body">So it's a tool for calibrating how you see yourself: real measurements next to your hunches, and a clear view of where they agree and where they don't. Connection is the second step. Knowing yourself is the first.</p>
+          </div>
+        </div>
+        <div class="sheet sf-sheet-4" role="list" aria-label="What Soulflake is, and isn't">
+          <div role="listitem"><h3 class="sf-sheet-h">You are not a four-letter code</h3><p>Six traits on a spectrum sit at the heart of it. Myers-Briggs and Enneagram are in there as best guesses.</p></div>
+          <div role="listitem"><h3 class="sf-sheet-h">Evidence for everything</h3><p>Everything it says traces back to something you answered, and it shows you which.</p></div>
+          <div role="listitem"><h3 class="sf-sheet-h">No finish line</h3><p>No score to beat. Each part takes shape and keeps growing as long as you like.</p></div>
+          <div role="listitem"><h3 class="sf-sheet-h">For curiosity, not judgment</h3><p>Never screening, hiring or treatment, and never a diagnosis. Push back on anything it says.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Anatomy -->
+    <section class="sec sf-alt" id="anatomy" aria-labelledby="anat-h">
+      <div class="wrap sec-grid">
+        <header class="sec-head">
+          <p class="sec-num">02 / Anatomy</p>
+          <h2 id="anat-h">One snowflake, nine parts of a life</h2>
+          <p class="sec-lede">No two snowflakes form the same way. Each one is shaped by everything it passes through on the way down. People are like that too.</p>
+        </header>
+        <div class="sec-body">
+          <figure class="shot sf-wide">
+            <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>soulflake.com/about, an example soulflake</span></div>
+            <img src="../../assets/soulflake/anatomy.jpg" alt="An example Soulflake: a glowing hexagonal nucleus, six violet trait crystals around it, and six frosted arms reaching out" width="1600" height="900" loading="lazy" />
+            <figcaption>An example Soulflake, drawn live in the browser. Every shape comes from answers.</figcaption>
+          </figure>
+          <dl class="skills stack">
+            <div><dt>The nucleus</dt><dd>Mood sits at the center. It's the only part that should move daily: moods change by the hour.</dd></div>
+            <div><dt>Six trait crystals</dt><dd>The six HEXACO traits: Humility, Emotionality, Extraversion, Agreeableness, Conscientiousness and Openness. How bright each one glows is set by what you said.</dd></div>
+            <div><dt>Six arms</dt><dd>One each for Taste, Strengths, Values, Relationships, Motivation and Habits. Their branches grow, and a shape sits at each tip.</dd></div>
+            <div><dt>The story behind</dt><dd>Your Story fills in behind it all: a timeline of your life's moments and chapters, and letters to future you.</dd></div>
+            <div><dt>Frost to glass</dt><dd>Parts you haven't explored wait as plain frost, and each part clears into glass as the read gets surer. Certainty is something you can see.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
     <!-- What it does -->
     <section class="sec" id="what" aria-labelledby="what-h">
       <div class="wrap sec-grid">
         <header class="sec-head">
-          <h2 id="what-h">What it does</h2>
-          <p class="sec-lede">One picture of a whole person that grows with every answer, and changes as they do.</p>
+          <p class="sec-num">03 / The platform</p>
+          <h2 id="what-h">One place for all of you</h2>
+          <p class="sec-lede">Not a label. One picture of a whole person that grows with every answer, and changes as they do.</p>
         </header>
         <div class="sec-body">
           <p class="p-lead">Soulflake builds a picture of a person across nine facets: personality, taste, values, relationships, motivation, strengths, habits, story and mood. It's drawn as a snowflake shaped only by their answers. Anyone can start without an account, and friends can compare, play together and visit each other.</p>
@@ -105,7 +165,95 @@
               <p>A shared 3D world on phones, browsers and Meta Quest, where each member's home is built from what they share.</p>
             </li>
           </ul>
+          <ul class="feats plain sf-also" aria-label="Also inside">
+            <li><span class="n-kind">Reflect</span><h3>A written portrait, every month</h3><p>Reflect reads across every part at once, writes a full portrait of you each month, and keeps a complete log of how you've changed.</p></li>
+            <li><span class="n-kind">Mira</span><h3>Counsel, seer, wishmaker, confidant</h3><p>Ask her anything. She answers as whichever your question needs, from everything your Soulflake knows.</p></li>
+            <li><span class="n-kind">People</span><h3>Chemistry, games and reports</h3><p>Each connection gets a part-by-part report, a Chemistry tab for where you click, and games like Two truths and a lie.</p></li>
+            <li><span class="n-kind">Extras</span><h3>A note for today</h3><p>A short note written from your Soulflake every day, guided mode, ambient music, and questions read aloud or answered out loud.</p></li>
+          </ul>
         </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="sec sf-alt" id="how" aria-labelledby="how-h">
+      <div class="wrap sec-grid">
+        <header class="sec-head">
+          <p class="sec-num">04 / How it works</p>
+          <h2 id="how-h">Four steps, no homework, no jargon</h2>
+          <p class="sec-lede">You don't need to know anything about personality science. That's Soulflake's job.</p>
+        </header>
+        <div class="sec-body">
+          <ol class="steps">
+            <li>
+              <p class="s-num" aria-hidden="true">1</p>
+              <h3>Start with a personality snapshot</h3>
+              <p>Tap how much short statements sound like you. No right answers, nothing to study for. The Light snapshot takes about six minutes; Standard and Thorough go deeper, and each builds on the last, so you never repeat yourself.</p>
+              <p class="s-out"><span>You get</span> Six traits, each a spot on a spectrum, not a box</p>
+            </li>
+            <li>
+              <p class="s-num" aria-hidden="true">2</p>
+              <h3>Explore each part as it opens</h3>
+              <p>Parts open in layers, and each one lights up its piece of the Soulflake: a shelf of favorites for Taste, compasses for Values, a timeline for Story. Not sure what's next? Guided mode picks one step at a time.</p>
+              <p class="s-out"><span>You get</span> Questions to answer, and insights they reveal</p>
+            </li>
+            <li>
+              <p class="s-num" aria-hidden="true">3</p>
+              <h3>See it come together in Reflect</h3>
+              <p>Reflect reads across every part at once, so you see how the pieces connect, then gives you small things to try: seven-day experiments, a goal coach and more.</p>
+              <p class="s-out"><span>You get</span> A full portrait, Mira, the Mediator and a change log</p>
+            </li>
+            <li>
+              <p class="s-num" aria-hidden="true">4</p>
+              <h3>Bring your people in</h3>
+              <p>Connect with a friend, partner or family member by request; they approve it. You only see a part of someone's Soulflake if you've both explored it and they share it. A compatibility link works for anyone, no account needed.</p>
+              <p class="s-out"><span>You get</span> A part-by-part report and a Chemistry tab</p>
+            </li>
+          </ol>
+          <div class="sf-pair">
+            <figure class="shot">
+              <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>parts light up as they open</span></div>
+              <img src="../../assets/soulflake/facets.jpg" alt="A Soulflake with three of its nine parts lit (Personality, Taste and Mood) and the other six still waiting" width="800" height="704" loading="lazy" />
+              <figcaption>Nine parts. Three explored, six still frost.</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>two people, side by side</span></div>
+              <img src="../../assets/soulflake/pair.jpg" alt="Two Soulflakes side by side, one violet and one pink. Alike: both curious, both night owls. Different: one plans, one wings it." width="800" height="552" loading="lazy" />
+              <figcaption>Where two people are alike, and where they differ.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The science -->
+    <section class="sec" id="science" aria-labelledby="sci-h">
+      <div class="wrap">
+        <div class="sec-grid">
+          <header class="sec-head">
+            <p class="sec-num">05 / The science</p>
+            <h2 id="sci-h">From answers to a Soulflake</h2>
+          </header>
+          <p class="p-lead">Every part rests on established research in psychology. No single answer decides anything: each one nudges the picture a little, and the more answers agree, the surer that part gets.</p>
+        </div>
+        <ol class="sf-flow" aria-label="How answers become a Soulflake">
+          <li class="node"><span class="n-kind">01 / You answer</span><h3>Quick taps, and a few small games</h3><p>How well a statement fits, how you feel right now, what you'd pick. Short scenarios and games are harder to fake, even by accident.</p></li>
+          <li class="node"><span class="n-kind">02 / Evidence</span><h3>Answers become evidence</h3><p>Each answer nudges the picture. Agreement between answers makes a part surer.</p></li>
+          <li class="node"><span class="n-kind">03 / Norms</span><h3>Compared with people in general</h3><p>Answers are set against how people typically answer, so higher or lower on a spectrum actually means something.</p></li>
+          <li class="node sf-flow-end"><span class="n-kind">04 / Drawn</span><h3>The Soulflake is drawn</h3><p>Answers set how bright each crystal glows, how arms branch and which shape tips them. How sure each part is shows as how clear it looks.</p></li>
+        </ol>
+        <ul class="figrow" aria-label="The science by the numbers">
+          <li><b>6</b><span>HEXACO traits, each a spot on a spectrum</span></li>
+          <li><b>13</b><span>Soulflake types: twelve, plus Balanced</span></li>
+          <li><b>~6 min</b><span>for the Light snapshot's first read</span></li>
+          <li><b>100+</b><span>achievements to show how far you've come</span></li>
+        </ul>
+        <dl class="skills stack sf-rules">
+          <div><dt>Change, tracked honestly</dt><dd>Every result is kept as a snapshot, and a change only counts as real once it's bigger than the margin of error between two takes.</dd></div>
+          <div><dt>Types say how sure they are</dt><dd>Enneagram and MBTI-style types are translated from the trait snapshot, and each one says when it's a close call.</dd></div>
+          <div><dt>Popular vs. proven</dt><dd>Ideas that are popular rather than proven, like love languages and four-letter types, are labeled that way wherever they appear.</dd></div>
+          <div><dt>Not a horoscope</dt><dd>Nothing comes from a birthday or the stars. Not therapy, and not a diagnosis: a mirror for knowing yourself better.</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -113,6 +261,7 @@
     <section class="sec" id="built" aria-labelledby="built-h">
       <div class="wrap sec-grid">
         <header class="sec-head">
+          <p class="sec-num">06 / The stack</p>
           <h2 id="built-h">How it's built</h2>
           <p class="sec-lede">Small, plain parts, each with one job. The database enforces the rules, so the page code doesn't have to be trusted.</p>
         </header>
@@ -128,15 +277,36 @@
       </div>
     </section>
 
-    <!-- Role -->
-    <section class="sec p-role" aria-labelledby="role-h">
-      <div class="wrap sec-grid">
-        <header class="sec-head">
-          <h2 id="role-h">My role</h2>
-        </header>
-        <div class="sec-body">
-          <p class="p-lead">Designer and architect, on my own time. I decide what gets built, and design the data model and how the AI uses it.</p>
+    <!-- The world -->
+    <section class="sec" id="world" aria-labelledby="world-h">
+      <div class="wrap">
+        <div class="sec-grid">
+          <header class="sec-head">
+            <p class="sec-num">07 / The world</p>
+            <h2 id="world-h">A portrait you can walk into</h2>
+          </header>
+          <div>
+            <p class="p-lead">Everything Soulflake finds out about you also becomes a place. In a snowy valley sits your igloo, built from your Soulflake, with a room for each part you've explored: your values as a snow chapel, your mood as a still lake under the night sky, your story as a passage through your years.</p>
+            <p class="sf-body">Reading a result is one thing. Walking through a room made from it, with your strongest traits standing tallest, makes it stick in a way a page can't. Rooms you haven't explored stay frosted over and open as you answer more. On soulflake.com it's called the Soulglobe; here it has <a href="../snowglobe/">its own page as Snow Globe</a>.</p>
+          </div>
         </div>
+        <figure class="shot sf-wide sf-world-shot">
+          <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>base camp, your igloo by the fire</span></div>
+          <img src="../../assets/soulflake/globe-camp.jpg" alt="Base Camp in daylight snow: an igloo with a glowing doorway beside a campfire ringed with stones, lanterns and firs all around" width="1200" height="520" loading="lazy" />
+          <figcaption>Base Camp. The igloos of your connections sit around the fire.</figcaption>
+        </figure>
+        <ul class="feats sf-feats-2">
+          <li>
+            <img src="../../assets/soulflake/globe-rec-house.jpg" alt="The Rec House: a log cabin room with a stone fireplace, sofas and framed paintings around a big screen" width="1000" height="500" loading="lazy" />
+            <h3>The Rec House</h3>
+            <p>A cabin for hanging out together. When your people are in at the same time, you see each other walking around.</p>
+          </li>
+          <li>
+            <img src="../../assets/soulflake/globe-mira.jpg" alt="Mira's temple: a pale figure among columns asking, which of me do you seek, with Counsel, Seer, Wishmaker and Confidant lit around her" width="800" height="400" loading="lazy" />
+            <h3>Mira, deep in the woods</h3>
+            <p>The Oracle, in a temple of her own. She answers one question from your Soulflake.</p>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -167,6 +337,36 @@
             <p class="s-out"><span>Result</span> The biggest cause fixed first, with nothing taken away from the people using it</p>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <!-- Where it's going -->
+    <section class="sec sf-goal" id="goal" aria-labelledby="goal-h">
+      <div class="wrap">
+        <p class="sec-num">08 / The goal</p>
+        <h2 class="sf-big" id="goal-h">A lifelong companion for understanding yourself <span>and the people you love.</span></h2>
+        <div class="sheet sf-sheet-4" role="list" aria-label="Where Soulflake stands today">
+          <div role="listitem"><h3 class="sf-sheet-h">Know yourself</h3><p>Nine parts of you, from Mood and Personality to Values and Story.</p><small>live today</small></div>
+          <div role="listitem"><h3 class="sf-sheet-h">See it come together</h3><p>A monthly written portrait, Mira to ask, and a log of how you've changed.</p><small>live today</small></div>
+          <div role="listitem"><h3 class="sf-sheet-h">Bring your people in</h3><p>Compare part by part and play games together, with you in charge of what's shared.</p><small>live today</small></div>
+          <div role="listitem" class="next"><h3 class="sf-sheet-h">More on the way</h3><p>Deeper ways to connect, and more things to do together.</p><small>next</small></div>
+        </div>
+        <blockquote class="sf-quote">
+          <p>I believe understanding yourself is where any good you do in the world begins. You can't clearly see other people, let alone help them, through a fog about who you are. Soulflake is my attempt at a tool for clearing that fog.</p>
+          <footer>From my note on <a href="https://www.soulflake.com/about/story/" rel="noopener">soulflake.com/about/story</a></footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Role -->
+    <section class="sec p-role" aria-labelledby="role-h">
+      <div class="wrap sec-grid">
+        <header class="sec-head">
+          <h2 id="role-h">My role</h2>
+        </header>
+        <div class="sec-body">
+          <p class="p-lead">Designer and architect, on my own time. I decide what gets built, and design the data model and how the AI uses it.</p>
+        </div>
       </div>
     </section>
 
