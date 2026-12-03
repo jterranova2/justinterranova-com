@@ -342,6 +342,7 @@ h2 { font: 600 clamp(2rem, 1.5rem + 1.8vw, 3rem)/1.05 var(--serif); letter-spaci
   .p-hero-grid { grid-template-columns: minmax(0, 1fr); }
   .shot { max-width: 720px; }
 }
+#soulflake .shot { margin-inline: auto; }
 @media (max-width: 760px) {
   .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .feats { grid-template-columns: minmax(0, 1fr); }
