@@ -14,6 +14,7 @@
   const MINT = [143, 245, 207], TEAL = [94, 214, 230], VIOLET = [178, 156, 255];
   let W = 0, H = 0, u = 1, y0 = 0, dpr = 1, phone = false;
   let bundles = [], comets = [], cranes = [], running = false, seen = true, raf = 0, lastDraw = 0;
+  let lite = false, cost = 0, frames = 0, ready = false; // lite: fewer strands, no bloom, for slow devices
 
   const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -25,7 +26,7 @@
   function layout() {
     const r = host.getBoundingClientRect();
     W = Math.max(1, r.width); H = Math.max(1, r.height);
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, lite ? 1 : 1.5);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     cv.style.width = W + 'px'; cv.style.height = H + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -35,14 +36,14 @@
     seed = 7;
 
     // Cranes, right-anchored: x of the front (water-side) leg, and whether the boom is raised.
-    const R = W - (phone ? 40 : 120) * u;
+    const R = W - 40 * u;
     cranes = [
       { x: R - 420 * u, s: 0.86, raised: false },
       { x: R - 170 * u, s: 1, raised: true },
     ];
 
     // Three power-line bundles: they enter high on the right and sag toward the left.
-    const n = phone ? 12 : 22;
+    const n = lite ? 8 : phone ? 12 : 22;
     bundles = [0, 1, 2].map(k => {
       const strands = [];
       for (let i = 0; i < n; i++) {
@@ -122,6 +123,9 @@
       const tip = [hx - Math.sin(lean) * L, hy - Math.cos(lean) * L];
       shapes.push(['poly', [[hx + 5 * s, hy + 4 * s], [hx - 6 * s, hy - 4 * s], [tip[0] - 2.4 * s, tip[1]], [tip[0] + 2.4 * s, tip[1] + 1 * s]]]);
       shapes.push(['line', [[ax, apexY], [lerp(hx, tip[0], 0.62), lerp(hy, tip[1], 0.62)]], 1.3 * s]);
+      const zig = [], nx = Math.cos(lean) * 3.2 * s, ny = -Math.sin(lean) * 3.2 * s;
+      for (let i = 1; i < 20; i++) { const f = i / 20, o = i % 2 ? 1 : -1; zig.push([lerp(hx, tip[0], f) + nx * o, lerp(hy, tip[1], f) + ny * o]); }
+      shapes.push(['lat', zig, 0.8 * s]);
       c.tip = tip;
     } else {
       // boom out over the water, with the trolley and spreader hanging from it
@@ -129,6 +133,9 @@
       shapes.push(['poly', [[X + 2 * s, boomY], [tipX, boomY - 2 * s], [tipX, boomY - 8 * s], [X + 2 * s, boomY - 11 * s]]]);
       shapes.push(['line', [[ax, apexY], [X - 120 * s, boomY - 9 * s]], 1.3 * s]);
       shapes.push(['line', [[ax, apexY], [tipX + 6 * s, boomY - 7 * s]], 1.3 * s]);
+      const zig = [];
+      for (let x = X - 4 * s, i = 0; x > tipX + 4 * s; x -= 11 * s, i++) zig.push([x, boomY - (i % 2 ? 9 : 2) * s]);
+      shapes.push(['lat', zig, 0.8 * s]);
       c.tip = [tipX, boomY - 5 * s];
       c.trolley = { x: X - 150 * s, y: boomY, s };
     }
@@ -142,6 +149,7 @@
       ctx.beginPath();
       ctx.moveTo(pts[0][0], pts[0][1]);
       for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+      if (k === 'lat') { ctx.strokeStyle = 'rgba(143,245,207,0.13)'; ctx.lineWidth = w; ctx.stroke(); continue; }
       if (k === 'poly') { ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); if (rim) { ctx.strokeStyle = rim; ctx.lineWidth = 1; ctx.stroke(); } }
       else {
         if (rim) { ctx.strokeStyle = rim; ctx.lineWidth = w + 1.4; ctx.stroke(); }
@@ -172,6 +180,7 @@
 
   // a container ship moored under the working crane: one dark mass, a few warm windows
   function drawShip() {
+    if (phone) return;
     const c = cranes[0], s = c.s * u, X = c.x;
     const bow = X - 330 * s, stern = X + 30 * s, deck = y0 - 20 * s;
     ctx.save();
@@ -257,7 +266,7 @@
       for (const s of b.strands) {
         const p = strandPts(b, s, time);
         ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.bezierCurveTo(p[2], p[3], p[4], p[5], p[6], p[7]);
-        ctx.globalAlpha = s.al * 0.16; ctx.lineWidth = 5 * u; ctx.stroke(); // soft bloom
+        if (!lite) { ctx.globalAlpha = s.al * 0.16; ctx.lineWidth = 5 * u; ctx.stroke(); } // soft bloom
         ctx.globalAlpha = s.al; ctx.lineWidth = Math.max(0.7, 0.95 * u); ctx.stroke();
       }
     }
@@ -325,22 +334,30 @@
         comets[i].p += comets[i].v * dt;
         if (comets[i].p > 1.15) comets[i] = newComet(1 + Math.random() * 4);
       }
+      const t0 = performance.now();
       frame(t);
+      // if drawing is slow on this device, thin the art out, then hold it still
+      cost = cost * 0.9 + (performance.now() - t0) * 0.1; frames++;
+      if (frames > 24 && cost > 14) {
+        if (!lite) { lite = true; frames = 0; cost = 0; layout(); }
+        else { stop(); frame(t); return; }
+      }
     }
     raf = requestAnimationFrame(tick);
   }
 
   function start() {
     if (still.matches) { running = false; comets.forEach((c, i) => { c.p = [0.35, 0.62, 0.8, 0.5, 0.2][i] || 0.5; }); frame(12); return; }
-    if (running || !seen || document.hidden) return;
+    if (running || !ready || !seen || document.hidden) return;
     running = true; lastDraw = 0;
     raf = requestAnimationFrame(tick);
   }
   function stop() { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
 
-  layout(); start();
+  layout(); frame(0);
+  setTimeout(() => { ready = true; start(); }, 1400);
   let rz = 0;
-  addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { layout(); if (!running) start(); if (still.matches) start(); }, 120); });
+  addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { layout(); frame(performance.now() / 1000); if (!running) start(); }, 120); });
   document.addEventListener('visibilitychange', () => { document.hidden ? stop() : start(); });
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; seen ? start() : stop(); }).observe(host);
