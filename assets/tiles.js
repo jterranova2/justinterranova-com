@@ -32,7 +32,7 @@
   /* ---------- Newark: a departure on 4L ---------- */
   // Map pixels of assets/thumbs/miniatures.webp (1120 x 700). Runway 4L centre line runs up and to the right.
   const RW = { x0: 426, y0: 760, dx: 0.524, dy: -0.852 };
-  const LIFT = 520, CYCLE = 10.5, V0 = 70, ACC = 60, LEN = 50;
+  const LIFT = 520, CYCLE = 11, V0 = 50, ACC = 40, LEN = 62;
   const HALF = [[.5, 0], [.46, .03], [.38, .05], [.1, .055], [-.1, .46], [-.17, .47], [-.07, .06], [-.3, .05], [-.37, .045], [-.45, .19], [-.5, .19], [-.47, .035], [-.52, 0]];
   function planePath(ctx) {
     ctx.beginPath();
@@ -92,10 +92,10 @@
     let base, patch, body, flakes = [], puffs = [], nextPuff = 0, prev = 0;
     const R = (a, b) => a + Math.random() * (b - a);
     t.resize = () => {
-      const n = Math.round(t.W * t.H / 1300);
+      const n = Math.round(t.W * t.H / 850);
       flakes = Array.from({ length: n }, () => {
         const r = Math.random() < 0.15 ? R(1.6, 2.6) : R(0.5, 1.4);
-        return { x: R(0, t.W), y: R(0, t.H), r, v: 8 + r * 11, d: R(2, 9), ph: R(0, 6.3), f: R(0.4, 1.1), a: R(0.55, 0.95) };
+        return { x: R(0, t.W), y: R(0, t.H), r, v: 8 + r * 11, d: R(2, 9), ph: R(0, 6.3), f: R(0.4, 1.1), a: R(0.6, 0.95) };
       });
     };
     t.kAt = (time) => 1 - (1 - K_END) * ease((time - ROLL_START) / ROLL);
