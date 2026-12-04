@@ -13,7 +13,7 @@ html,body{margin:0;background:#444;color:#eee;font:11px/14px sans-serif;overflow
 var q=new URLSearchParams(location.search);
 var site=q.get('site')||'https://www.justinterranova.com', v=q.get('v')||String(Date.now());
 var pages=(q.get('pages')||'/|/resume.html|/projects/work/|/projects/soulflake/|/projects/soulglobe/|/projects/midway/|/projects/tinker/|/projects/ewr/|/sjc/|/ewr/|/creative/').split('|');
-var i=+(q.get('i')||-1), mode=q.get('m')||'p', base=0, H=12000, VH=+(q.get('vh')||900);
+var i=+(q.get('i')||-1), mode=q.get('m')||'p', base=+(q.get('base')||0), H=+(q.get('H')||22000), VH=+(q.get('vh')||900);
 var M={p:{w:390,cols:4,s:1},d:{w:1440,cols:2,s:0.5}};
 var row=document.getElementById('row'), lab=document.getElementById('lab');
 function url(){var p=pages[i],k=p.indexOf('#'),path=k<0?p:p.slice(0,k),h=k<0?'':p.slice(k);return site+path+(path.indexOf('?')<0?'?':'&')+'v='+v+h;}
@@ -35,7 +35,7 @@ document.addEventListener('keydown',function(e){
   else if(e.key==='j'){base+=c.cols;shift();}
   else if(e.key==='k'){base=Math.max(0,base-c.cols);shift();}
   else if(e.key==='m'){mode=mode==='p'?'d':'p';base=0;build();}
-  else if(e.key==='t'){H=H===12000?VH/c.s:12000;base=0;build();}
+  else if(e.key==='t'){H=H===22000?VH/c.s:22000;base=0;build();}
   else if(e.key==='r'){build();}
 });
 if(i>=0)build();
