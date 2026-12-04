@@ -70,7 +70,7 @@
     { test: /(\bsjc\b|san jos)/, lead: "Yes, a live model of San Jos\u00e9 airport.", ids: ["sjc", "ewr"] },
     { test: /(newark|\bewr\b|airport|airplane|\bplanes?\b)/, lead: "Yes, a live model of Newark airport.", ids: ["ewr"] },
     { test: /(cost|sav|cut|money|\$|budget|expens)/, lead: "Yes, more than once, and by a lot.", ids: ["msc-load", "msc-fleet", "ceva", "stuart"] },
-    { test: /(\bai\b|llm|copilot|gpt|machine|agent|artificial)/, lead: "Yes, at work and in personal projects he builds himself.", ids: ["pge-ai", "soulflake", "tinker"] },
+    { test: /(\bai\b|llm|copilot|gpt|machine|agent|artificial)/, lead: "Yes. He builds with AI at work and in his own projects.", ids: ["pge-ai", "soulflake", "tinker"] },
     { test: /(team|lead|led|manage|people|staff|report)/, lead: "Yes, from warehouse floors to developer teams.", ids: ["ceva-team", "uss", "peaxy"] },
     { test: /(power ?bi|dax|dashboard|bi\b|model|sql)/, lead: "It's his main tool.", ids: ["pge", "skills"] },
     { test: /(robot|tinker|hardware|iphone|gimbal)/, lead: "Yes. It's called Tinker.", ids: ["tinker"] },
@@ -117,8 +117,13 @@
     }
     for (var i = 0; i < INTENTS.length; i++) {
       if (INTENTS[i].test.test(t)) {
-        var picks = INTENTS[i].ids.map(byId).slice(0, 3);
-        return { lead: INTENTS[i].lead, facts: picks };
+        var picks = INTENTS[i].ids.map(byId).slice(0, 3), lead = INTENTS[i].lead;
+        // "What has he built?" isn't a yes-or-no question, so drop the leading "Yes".
+        if (/^(what|which|how|where|who|when|tell|show|list|name)\b/.test(t)) {
+          lead = lead.replace(/^Yes[.,] /, "");
+          lead = lead.charAt(0).toUpperCase() + lead.slice(1);
+        }
+        return { lead: lead, facts: picks };
       }
     }
     var w = words(t), scored = RECORD.map(function (f) {
@@ -162,7 +167,7 @@
     // A one-row text area wraps long questions on narrow phones; grow it to fit.
     function fit() { if (input.tagName !== "TEXTAREA") return; input.style.height = "auto"; input.style.height = input.scrollHeight + "px"; }
     function ask(q) { input.value = q; fit(); render(q); }
-    form.addEventListener("submit", function (e) { e.preventDefault(); var q = input.value.trim(); if (q) render(q); });
+    form.addEventListener("submit", function (e) { e.preventDefault(); var q = input.value.trim(); if (!q && showing()) { ask(showing()); return; } if (q) render(q); });
     input.addEventListener("input", fit);
     input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event("submit", { cancelable: true })); } });
     window.addEventListener("resize", fit);
@@ -171,7 +176,30 @@
     root.querySelectorAll("[data-q]").forEach(function (b) {
       b.addEventListener("click", function () { ask(b.getAttribute("data-q")); });
     });
-    if (root.hasAttribute("data-autoplay")) ask(root.getAttribute("data-autoplay"));
+    // Example questions type themselves into the empty box, one at a time, until the visitor
+    // starts typing. Nothing is answered until someone asks; Ask on an empty box asks the one shown.
+    var ex = (root.getAttribute("data-examples") || "").split("|").filter(Boolean);
+    var base = input.getAttribute("placeholder") || "", ei = 0, ek = 0, dir = 1, tick = null, seen = !("IntersectionObserver" in window);
+    function showing() { return ex.length && ek > 0 ? ex[ei] : ""; }
+    function step() {
+      var busy = document.activeElement === input || input.value || !seen;
+      if (busy) { input.setAttribute("placeholder", base); ek = 0; dir = 1; tick = setTimeout(step, 900); return; }
+      var q = ex[ei];
+      if (dir > 0) {
+        ek++; input.setAttribute("placeholder", q.slice(0, ek));
+        if (ek >= q.length) { dir = -1; tick = setTimeout(step, 2800); return; }
+        tick = setTimeout(step, 48 + Math.random() * 40);
+      } else {
+        ek = Math.max(0, ek - 2); input.setAttribute("placeholder", q.slice(0, ek) || base);
+        if (ek === 0) { dir = 1; ei = (ei + 1) % ex.length; tick = setTimeout(step, 700); return; }
+        tick = setTimeout(step, 18);
+      }
+    }
+    if (ex.length && reduce) { input.setAttribute("placeholder", ex[0]); ek = ex[0].length; }
+    else if (ex.length) {
+      if (!seen) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }).observe(root);
+      tick = setTimeout(step, 1200);
+    }
   }
 
   document.querySelectorAll(".ask").forEach(mount);
