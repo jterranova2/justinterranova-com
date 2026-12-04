@@ -1074,5 +1074,6 @@ h2 { font: 600 clamp(2rem, 1.5rem + 1.8vw, 3rem)/1.05 var(--serif); letter-spaci
 }
 @media (max-width: 760px) {
   .hero-stage { padding-bottom: 250px; }
+  .hero-sub br { display: none; }
   .hz-art { top: auto; height: 300px; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 30%); mask-image: linear-gradient(180deg, transparent 0, #000 30%); }
 }

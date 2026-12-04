@@ -30,7 +30,7 @@
     cv.style.width = W + 'px'; cv.style.height = H + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     phone = W < 761;
-    u = phone ? H / 330 : Math.min(H / 600, W / 1200);
+    u = phone ? Math.min(H / 330, W / 700) : Math.min(H / 600, W / 1200);
     y0 = phone ? H - 46 * u : H - 92 * u;
     seed = 7;
 
