@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=39" />
+  <link rel="stylesheet" href="styles.css?v=40" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="canonical" href="https://www.justinterranova.com/" />
@@ -160,7 +160,7 @@
         </header>
         <div class="builds">
           <article class="build">
-            <div class="build-media"><img src="assets/thumbs/miniatures.webp?v=4" alt="A paper model of Newark airport from above, with terminals, runways and the AirTrain" width="1120" height="700" loading="lazy" /><span class="media-live" aria-hidden="true">Live</span><small class="media-credit">Map data &copy; OpenStreetMap contributors</small></div>
+            <div class="build-media" data-motion="plane"><img src="assets/thumbs/miniatures.webp?v=4" alt="A paper model of Newark airport from above, with terminals, runways and the AirTrain" width="1120" height="700" loading="lazy" /><span class="media-live" aria-hidden="true">Live</span><small class="media-credit">Map data &copy; OpenStreetMap contributors</small></div>
             <div class="build-txt">
               <p class="lbl">Live airport maps</p>
               <h3><a class="stretch" href="https://liveminiatures.com" rel="noopener">Live Miniatures</a></h3>
@@ -169,8 +169,8 @@
             </div>
           </article>
           <article class="build">
-            <div class="build-media">
-              <img src="assets/thumbs/soulglobe.webp?v=4" alt="A steam train crossing a wooden trestle in Soulglobe as snow falls, with snowy mountains behind it" width="1440" height="900" loading="lazy" />
+            <div class="build-media" data-motion="train">
+              <img src="assets/thumbs/soulglobe-still.webp?v=1" alt="A steam train crossing a wooden trestle in Soulglobe as snow falls, with snowy mountains behind it" width="1344" height="840" loading="lazy" />
               <div class="frame f-inset"><img src="assets/thumbs/soulflake-radar.webp?v=3" alt="A Soulflake snowflake with its radar chart drawn over it, one spoke for each measure" width="240" height="240" loading="lazy" /></div>
             </div>
             <div class="build-txt">
@@ -181,7 +181,7 @@
             </div>
           </article>
           <article class="build">
-            <div class="build-media"><img src="assets/thumbs/midway.webp?v=4" alt="The Midway at dusk, with the whole Ferris Wheel rising over lamplit buildings" width="1280" height="800" loading="lazy" /></div>
+            <div class="build-media" data-motion="video" data-src="assets/thumbs/midway-loop.mp4?v=1"><img src="assets/thumbs/midway-still.webp?v=1" alt="The Midway at dusk, with the Ferris Wheel turning over lamplit buildings" width="1088" height="680" loading="lazy" /></div>
             <div class="build-txt">
               <p class="lbl">1893 World's Fair</p>
               <h3><a class="stretch" href="projects/midway/">The Midway</a></h3>
@@ -418,5 +418,6 @@
   <script src="ask.js?v=18" defer></script>
   <script src="script.js?v=10" defer></script>
   <script src="assets/hero-art.js?v=6" defer></script>
+  <script src="assets/tiles.js?v=1" defer></script>
 </body>
 </html>

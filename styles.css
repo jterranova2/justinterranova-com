@@ -1077,3 +1077,14 @@ h2 { font: 600 clamp(2rem, 1.5rem + 1.8vw, 3rem)/1.05 var(--serif); letter-spaci
   .hero-sub br { display: none; }
   .hz-art { top: auto; height: 300px; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 30%); mask-image: linear-gradient(180deg, transparent 0, #000 30%); }
 }
+
+/* Moving tiles (Dec 4): a canvas or a short video over each still (assets/tiles.js). */
+.build-media .tm-layer { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; transition: transform .7s cubic-bezier(.2, .8, .2, 1), opacity .7s ease; }
+.build-media video.tm-layer { object-fit: cover; }
+.build-media .tm-fade { opacity: 0; }
+.build-media .tm-fade.on { opacity: 1; }
+.build:hover .build-media .tm-layer { transform: scale(1.035); }
+@media (prefers-reduced-motion: reduce) {
+  .build-media .tm-layer { transition: none; }
+  .build:hover .build-media .tm-layer { transform: none; }
+}
