@@ -695,6 +695,7 @@ h2 { font: 600 clamp(2rem, 1.5rem + 1.8vw, 3rem)/1.05 var(--serif); letter-spaci
 .tw-head { max-width: 760px; }
 .tw-lede { margin-top: 18px; color: var(--ink-2); font-size: 17px; line-height: 1.6; }
 .tw-note { margin-top: 16px; display: inline-block; padding: 6px 10px; border-radius: 7px; border: 1px dashed var(--line-2); color: var(--muted); font: 400 12px/1.5 var(--mono); }
+.tw-note b { color: var(--ink-2); font-weight: 600; }
 .tw-jump { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; }
 .tw-jump a { padding: 8px 12px; min-height: 36px; display: inline-flex; align-items: center; border: 1px solid var(--line-2); border-radius: 8px; color: var(--ink-2); text-decoration: none; font: 400 12.5px/1 var(--mono); transition: border-color .15s, color .15s; }
 .tw-jump a:hover { border-color: var(--accent); color: var(--ink); }

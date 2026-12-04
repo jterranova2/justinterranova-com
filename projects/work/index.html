@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../styles.css?v=42" />
+  <link rel="stylesheet" href="../../styles.css?v=43" />
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
   <link rel="canonical" href="https://www.justinterranova.com/projects/work/" />
@@ -95,7 +95,7 @@
           <p class="sec-num">The tools</p>
           <h2 id="tools-h">The tools behind the results</h2>
           <p class="tw-lede">Nobody assigned me most of these. I was running warehouses, crews and programs, and whenever I couldn't see the work clearly enough to lead it, I built the thing that showed it: clean data at the source, the logic in the middle, and a screen people actually wanted to look at. I started in spreadsheets and taught myself VBA, data modeling and BI along the way, years before I held a technical title. The skill came from the work, and the teams kept using what I built.</p>
-          <p class="tw-note">Created by Justin Terranova. Shown as recreations with made-up names and numbers; the originals stay with the companies.</p>
+          <p class="tw-note"><b>Confidentiality.</b> Every screen on this page is a recreation I built for this portfolio. All data, names, people and places are changed, no real company or client data is shown, and the originals stay with the companies. Created by Justin Terranova.</p>
           <nav class="tw-jump" aria-label="Tools by employer"><a href="#tools-peaxy">Peaxy</a><a href="#tools-stuart">Stuart Event Rentals</a><a href="#tools-ceva">CEVA Logistics</a><a href="#tools-msc">MSC</a></nav>
         </header>
       <div class="tw-group" id="tools-peaxy">
@@ -394,7 +394,7 @@
                 <li style="--v:47"><span class="c-name">Vendor C</span><span class="c-val"><b>47%</b> spent</span><span class="c-bar" aria-hidden="true"><i></i></span></li>
                 <li style="--v:23"><span class="c-name">Vendor D</span><span class="c-val"><b>23%</b> spent</span><span class="c-bar" aria-hidden="true"><i></i></span></li>
               </ul>
-              <figcaption id="dash-cap">Sample data. A rebuild of the kind of dashboard I make, with made-up numbers. The real ones stay at work.</figcaption>
+              <figcaption id="dash-cap">Sample data. A rebuild of the kind of dashboard I make. Every number, name and place is made up; no real work data is shown.</figcaption>
             </figure>
 
             <figure class="model" aria-labelledby="model-cap">
@@ -474,7 +474,7 @@
         var b = btns[at], f = b.closest('figure');
         img.src = b.getAttribute('data-full');
         img.alt = b.querySelector('img').alt;
-        cap.textContent = f.querySelector('.tw-cap b').textContent.replace(/\.$/, '') + ' \u00b7 ' + f.closest('.tw-group').querySelector('h3').textContent;
+        cap.textContent = f.querySelector('.tw-cap b').textContent.replace(/\.$/, '') + ' \u00b7 ' + f.closest('.tw-group').querySelector('h3').textContent + ' \u00b7 Recreation, all data changed';
       }
       btns.forEach(function (b, i) { b.addEventListener('click', function () { show(i); lb.showModal(); }); });
       lb.addEventListener('click', function (e) {
