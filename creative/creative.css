@@ -54,12 +54,13 @@
 .t-meta { margin-top: 2px; font: 400 12px/1.4 var(--mono); color: var(--muted); }
 
 .t-embed { grid-column: 1 / -1; display: block; width: 100%; height: 166px; border: 0; border-radius: 8px; background: #0f1314; }
-.is-loaded .t-play { visibility: hidden; }
+.is-loaded { grid-template-columns: minmax(0, 1fr); }
+.is-loaded .t-play { display: none; }
 
 /* Viewing a painting larger */
 .lb { padding: 0; border: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; overflow: hidden; }
 .lb[open] { display: grid; place-items: center; }
-.lb::backdrop { background: rgba(4, 6, 7, .92); }
+.lb::backdrop { background: rgba(4, 6, 7, .96); }
 .lb figure { margin: 0; padding: 56px 16px 20px; display: flex; flex-direction: column; align-items: center; gap: 14px; cursor: zoom-out; }
 .lb img { display: block; max-width: min(92vw, 1400px); max-height: calc(100vh - 140px); width: auto; height: auto; border-radius: 2px; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .9); }
 .lb figcaption { font: 500 14px/1.4 var(--sans); color: var(--ink); text-align: center; }
