@@ -165,7 +165,7 @@
     }
 
     // A one-row text area wraps long questions on narrow phones; grow it to fit.
-    function fit() { if (input.tagName !== "TEXTAREA") return; input.style.height = "auto"; input.style.height = input.scrollHeight + "px"; }
+    function fit() { if (input.tagName !== "TEXTAREA") return; if (input.getAttribute("wrap") === "off") { input.style.height = ""; return; } input.style.height = "auto"; input.style.height = input.scrollHeight + "px"; }
     function ask(q) { input.value = q; fit(); render(q); }
     form.addEventListener("submit", function (e) { e.preventDefault(); var q = input.value.trim(); if (!q && showing()) { ask(showing()); return; } if (q) render(q); });
     input.addEventListener("input", fit);
@@ -178,8 +178,24 @@
     });
     // Example questions type themselves into the empty box, one at a time, until the visitor
     // starts typing. Nothing is answered until someone asks; Ask on an empty box asks the one shown.
-    var ex = (root.getAttribute("data-examples") || "").split("|").filter(Boolean);
-    var base = input.getAttribute("placeholder") || "", ei = 0, ek = 0, dir = 1, tick = null, seen = !("IntersectionObserver" in window);
+    // On phones the box is one line: short placeholder, short examples, and typed text stays on that line.
+    function list(a) { return (root.getAttribute(a) || "").split("|").filter(Boolean); }
+    var exLong = list("data-examples"), exShort = list("data-examples-short");
+    var baseLong = input.getAttribute("placeholder") || "", baseShort = input.getAttribute("data-placeholder-short") || baseLong;
+    var narrow = window.matchMedia ? window.matchMedia("(max-width: 560px)") : null;
+    var ex = exLong, base = baseLong, ei = 0, ek = 0, dir = 1, tick = null, seen = !("IntersectionObserver" in window);
+    function size() {
+      var small = !!(narrow && narrow.matches);
+      ex = small && exShort.length ? exShort : exLong;
+      base = small ? baseShort : baseLong;
+      if (input.tagName === "TEXTAREA") input.setAttribute("wrap", small ? "off" : "soft");
+      ei = ei % (ex.length || 1); ek = 0; dir = 1;
+      input.setAttribute("placeholder", reduce && ex.length ? ex[ei] : base);
+      if (reduce && ex.length) ek = ex[ei].length;
+      fit();
+    }
+    size();
+    if (narrow) { if (narrow.addEventListener) narrow.addEventListener("change", size); else if (narrow.addListener) narrow.addListener(size); }
     function showing() { return ex.length && ek > 0 ? ex[ei] : ""; }
     function step() {
       var busy = document.activeElement === input || input.value || !seen;
@@ -195,8 +211,7 @@
         tick = setTimeout(step, 18);
       }
     }
-    if (ex.length && reduce) { input.setAttribute("placeholder", ex[0]); ek = ex[0].length; }
-    else if (ex.length) {
+    if (ex.length && !reduce) {
       if (!seen) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }).observe(root);
       tick = setTimeout(step, 1200);
     }
