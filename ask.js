@@ -5,8 +5,8 @@
 
   // The record. Every fact is copied from the site and the resume, nothing else.
   var RECORD = [
-    { id: "pge", src: "Experience · PG&E", tags: "pge power bi dashboard kpi data model architect bi developer copilot ai layer current now today job role invoice reconciliation self serve weekly report construction utility purchase order",
-      say: "At PG&E he is Project Manager IV, Lead BI Developer and Data Model Architect. He built the organization-wide KPI dashboard and the purchase-order tracking dashboard, designed the data model behind the reporting, and replaced manual weekly reports with self-serve dashboards." },
+    { id: "pge", src: "Experience · PG&E", tags: "pge power bi dashboard kpi data model architect bi developer copilot ai layer current now today job role invoice reconciliation self serve weekly report construction utility purchase order dataflow dataflows salesforce pipeline source",
+      say: "At PG&E he is Project Manager IV, Lead BI Developer and Data Model Architect. He built the organization-wide KPI dashboard and the purchase-order tracking dashboard, designed the data model behind the reporting, fed by Power BI dataflows from Salesforce and other source systems, and replaced manual weekly reports with self-serve dashboards." },
     { id: "pge-ai", src: "Resume · PG&E", tags: "ai copilot power bi model layer llm build",
       say: "He builds advanced Power BI models with AI data layers on top, using Microsoft Copilot as a build tool." },
     { id: "ceva", src: "Results · CEVA Logistics", tags: "ceva tesla inventory accuracy variance logistics warehouse automotive cost lead team associates kaizen line down",
@@ -37,10 +37,10 @@
       say: "He also created SJC Miniature, a small paper model of San Jos\u00e9 airport with the real planes moving on it, the runways in use and the weather, on the same engine as EWR Miniature." },
     { id: "ewr", src: "Projects · EWR Miniature", tags: "ewr miniature newark airport ewr live map planes aircraft runway airtrain data personal project",
       say: "He created EWR Miniature, a personal project: a small paper model of Newark airport with real planes, the runways in use, the weather and the AirTrain." },
-    { id: "skills", src: "Skills", tags: "skills power bi dax sql power query modeling dimensional semantic tableau excel automate vba tools stack data architect architecture",
-      say: "His data toolkit: Power BI semantic models, DAX, SQL, Power Query and dimensional modeling, plus Tableau, Excel, Power Automate and VBA." },
-    { id: "ai-skills", src: "Skills", tags: "ai agents coding mcp copilot prompt llm",
-      say: "On AI he works with AI coding agents, MCP, Microsoft Copilot and prompt design, with LLM features running in production." },
+    { id: "skills", src: "Skills", tags: "skills power bi dax sql power query dataflow dataflows modeling relational dimensional semantic looker excel automate vba tools stack data architect architecture full stack",
+      say: "His data toolkit: Power BI dataflows and semantic models, DAX, SQL, Power Query and relational and dimensional modeling, plus Looker Studio, Excel, Power Automate and VBA." },
+    { id: "ai-skills", src: "Skills", tags: "ai agents coding mcp copilot prompt llm multi agent orchestration",
+      say: "On AI he works with AI coding agents, including several running at once on one project, MCP tool integrations, Microsoft Copilot and prompt design, with LLM features running in production." },
     { id: "offer", src: "Summary · Home and resume", tags: "offer bring value hire company summary overview strengths best",
       say: "He builds the data foundation a business runs on, and the tools on top of it: the data model, dashboards people trust, automation that removes manual work, and AI that answers from the data. He has done it inside the operations he ran for twenty years, in logistics, manufacturing, events, software and construction services, and today he is Lead BI Developer and Data Model Architect at PG&E." },
     { id: "proof", src: "Results", tags: "results proof impact numbers savings achievements",
