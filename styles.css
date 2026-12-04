@@ -1032,3 +1032,33 @@ h2 { font: 600 clamp(2rem, 1.5rem + 1.8vw, 3rem)/1.05 var(--serif); letter-spaci
 /* ---------- Creative tile: real paintings in the hanging frames (Dec 4) ---------- */
 .crt-frame img { position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); object-fit: cover; border-radius: 1px; opacity: .92; transition: opacity .3s ease; }
 .crt-tile:hover .crt-frame img { opacity: 1; }
+
+/* ---------- Design pass (Dec 4): thumbnails and banner ---------- */
+/* Thumbnails show at full color; the bottom shade alone keeps them in one family. */
+.build-media img { filter: none; }
+.build-media::after { background: linear-gradient(to top, rgba(8, 12, 12, .28), transparent 40%); }
+.build-media .f-inset { width: 92px; }
+.media-credit { left: auto; top: auto; right: 6px; bottom: 5px; padding: 1px 4px; font-size: 9px; color: rgba(255, 255, 255, .62); background: rgba(10, 12, 13, .45); }
+.media-live { position: absolute; z-index: 2; left: 10px; top: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px 4px 7px; border-radius: 999px;
+  background: rgba(8, 12, 12, .62); border: 1px solid rgba(143, 245, 207, .28); font: 500 10.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.media-live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); animation: live-dot 2.4s ease-in-out infinite; }
+@keyframes live-dot { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@media (max-width: 760px) { .build-media .f-inset { width: 100px; } }
+
+/* Banner: the name gets a soft light-to-mist finish, the copy settles in, and the towers carry warning lights. */
+.hero h1 { background: linear-gradient(180deg, #ffffff 0%, #eef2f1 48%, #b9c8c3 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em; }
+.hero-copy > * { animation: hero-in .9s cubic-bezier(.2, .8, .2, 1) both; }
+.hero-copy > .hero-role { animation-delay: .12s; }
+.hero-copy > .hero-sub { animation-delay: .22s; }
+.hero-copy > .hero-act { animation-delay: .34s; }
+@keyframes hero-in { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: none; } }
+.hz-lights circle { fill: #ff6b5e; filter: drop-shadow(0 0 4px rgba(255, 107, 94, .9)); animation: hz-blink 3.2s ease-in-out infinite; }
+.hz-lights .l2 { animation-delay: -1.1s; }
+.hz-lights .l3 { animation-delay: -2.2s; animation-duration: 3.6s; }
+.hz-lights .l4 { animation-delay: -.5s; animation-duration: 3.6s; }
+@keyframes hz-blink { 0%, 100% { opacity: .25; } 45%, 55% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy > *, .media-live::before, .hz-lights circle { animation: none; }
+  .hz-lights circle { opacity: .8; }
+}
