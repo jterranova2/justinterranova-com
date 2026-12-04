@@ -2,26 +2,41 @@
 <html><head><meta charset="utf-8"><meta name="robots" content="noindex">
 <title>qa frame</title>
 <style>
-html,body{margin:0;background:#333;color:#ddd;font:12px/1.3 sans-serif}
-iframe{display:block;border:0;background:transparent}
-#lab{position:fixed;right:4px;top:4px;width:150px;word-break:break-all}
+html,body{margin:0;background:#444;color:#eee;font:11px/14px sans-serif;overflow:hidden}
+#lab{height:14px;padding-left:4px;white-space:nowrap}
+#row{display:flex;gap:8px}
+.col{position:relative;overflow:hidden;flex:none;background:#000}
+.col iframe{position:absolute;left:0;border:0;transform-origin:0 0;background:transparent}
 </style></head>
-<body><iframe id="f" scrolling="no"></iframe><div id="lab"></div>
+<body><div id="lab"></div><div id="row"></div>
 <script>
 var q=new URLSearchParams(location.search);
 var site=q.get('site')||'https://www.justinterranova.com', v=q.get('v')||String(Date.now());
-var f=document.getElementById('f'), lab=document.getElementById('lab');
-var W={p:390,d:1440}, mode=q.get('m')||'p', H=+(q.get('h')||12000);
 var pages=(q.get('pages')||'/|/resume.html|/projects/work/|/projects/soulflake/|/projects/soulglobe/|/projects/midway/|/projects/tinker/|/projects/ewr/|/sjc/|/ewr/|/creative/').split('|');
-var i=+(q.get('i')||-1);
-function size(){f.width=W[mode];f.height=H;}
-function go(){var p=pages[i],k=p.indexOf('#'),path=k<0?p:p.slice(0,k),h=k<0?'':p.slice(k);f.src=site+path+(path.indexOf('?')<0?'?':'&')+'v='+v+h;window.scrollTo(0,0);lab.textContent=i+' '+mode+' '+p;}
-size();
+var i=+(q.get('i')||-1), mode=q.get('m')||'p', base=0, H=12000, VH=+(q.get('vh')||900);
+var M={p:{w:390,cols:4,s:1},d:{w:1440,cols:2,s:0.5}};
+var row=document.getElementById('row'), lab=document.getElementById('lab');
+function url(){var p=pages[i],k=p.indexOf('#'),path=k<0?p:p.slice(0,k),h=k<0?'':p.slice(k);return site+path+(path.indexOf('?')<0?'?':'&')+'v='+v+h;}
+function build(){
+  row.innerHTML='';var c=M[mode],seg=VH/c.s;
+  for(var k=0;k<c.cols;k++){
+    var d=document.createElement('div');d.className='col';d.style.width=(c.w*c.s)+'px';d.style.height=VH+'px';
+    var f=document.createElement('iframe');f.width=c.w;f.height=H;f.setAttribute('scrolling','no');
+    f.style.transform='scale('+c.s+')';f.style.top=(-(base+k)*seg*c.s)+'px';
+    f.src=url();d.appendChild(f);row.appendChild(d);
+  }
+  lab.textContent='#'+i+' '+pages[i]+' mode '+mode+' segs '+base+'-'+(base+c.cols-1)+' (each '+seg+'px) H '+H;
+}
+function shift(){var c=M[mode],seg=VH/c.s;Array.prototype.forEach.call(row.querySelectorAll('iframe'),function(f,k){f.style.top=(-(base+k)*seg*c.s)+'px';});lab.textContent='#'+i+' '+pages[i]+' mode '+mode+' segs '+base+'-'+(base+c.cols-1)+' (each '+seg+'px) H '+H;}
 document.addEventListener('keydown',function(e){
-  if(e.key==='n'){i=(i+1)%pages.length;go();}
-  else if(e.key==='b'){i=(i-1+pages.length)%pages.length;go();}
-  else if(e.key==='m'){mode=mode==='p'?'d':'p';size();go();}
-  else if(e.key==='t'){H=H===12000?900:12000;size();}
+  var c=M[mode];
+  if(e.key==='n'){i=(i+1)%pages.length;base=0;build();}
+  else if(e.key==='b'){i=(i-1+pages.length)%pages.length;base=0;build();}
+  else if(e.key==='j'){base+=c.cols;shift();}
+  else if(e.key==='k'){base=Math.max(0,base-c.cols);shift();}
+  else if(e.key==='m'){mode=mode==='p'?'d':'p';base=0;build();}
+  else if(e.key==='t'){H=H===12000?VH/c.s:12000;base=0;build();}
+  else if(e.key==='r'){build();}
 });
-if(i>=0)go();
+if(i>=0)build();
 </script></body></html>
