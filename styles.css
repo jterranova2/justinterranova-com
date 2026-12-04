@@ -1063,5 +1063,16 @@ h2 { font: 600 clamp(2rem, 1.5rem + 1.8vw, 3rem)/1.05 var(--serif); letter-spaci
   .hz-lights circle { opacity: .8; }
 }
 
-/* Dec 4: line-art banner pulled while a better one is made. */
-.hero .hz { display: none; }
+/* Hero art (Dec 4): a night port drawn in light on a canvas (assets/hero-art.js). */
+.hz-art { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.hz-art canvas { display: block; }
+@media (min-width: 761px) {
+  .hz-art { -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000 60%); mask-image: linear-gradient(90deg, transparent 30%, #000 60%); }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .hz-art { -webkit-mask-image: linear-gradient(90deg, transparent 40%, #000 72%); mask-image: linear-gradient(90deg, transparent 40%, #000 72%); }
+}
+@media (max-width: 760px) {
+  .hero-stage { padding-bottom: 250px; }
+  .hz-art { top: auto; height: 300px; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 30%); mask-image: linear-gradient(180deg, transparent 0, #000 30%); }
+}
