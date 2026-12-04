@@ -1014,3 +1014,18 @@ h2 { font: 600 clamp(2rem, 1.5rem + 1.8vw, 3rem)/1.05 var(--serif); letter-spaci
   .ask textarea::placeholder { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ask button[type=submit] { padding: 0 15px; }
 }
+
+/* ---------- Phone and computer pass (Dec 4) ---------- */
+/* Tap-target links are inline-flex, which drops the space before the arrow, so the arrow gets a margin instead. */
+.more a::after { content: "\2192"; margin-left: .45em; }
+/* Project pages: room between the hero's numbers and the next section. */
+.proj .p-hero { padding-bottom: clamp(48px, 6vw, 80px); }
+@media screen and (max-width: 560px) {
+  /* Resume: the dates always sit on their own line under the job title. */
+  .cv-job-head { flex-direction: column; align-items: flex-start; gap: 2px; }
+  /* "Result" and "You get" labels always sit above their line, never beside it. */
+  .s-out { flex-direction: column; align-items: flex-start; gap: 6px; }
+  /* Spreadsheet footer: each part stays on one line; the legend drops below when there's no room. */
+  .con-foot { flex-wrap: wrap; gap: 4px 12px; }
+  .con-foot > span { white-space: nowrap; }
+}
