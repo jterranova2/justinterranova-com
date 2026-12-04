@@ -1,6 +1,7 @@
 /* Homepage build tiles, gently moving.
    Live Miniatures: a jet rolls down runway 4L at Newark and lifts off.
    Soulglobe: the train eases off across the trestle while snow falls and the engine steams.
+   The Midway: the camera drifts in as the wheel turns, then settles (a short video that plays once).
    Everything runs only while its tile is on screen; reduced motion keeps the stills. */
 (() => {
   const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -167,11 +168,13 @@
   function wheel(host, img, src) {
     const t = { host, video: true };
     let v = null;
-    t.show = (on) => {
+    // Plays once, forward, easing to a stop, then holds its last frame.
+    // It rewinds only while off screen, so the next visit starts from the still.
+    t.show = (on, away) => {
       if (on && !v) {
         v = document.createElement('video');
         v.className = 'tm-layer tm-fade';
-        v.muted = true; v.loop = true; v.playsInline = true;
+        v.muted = true; v.loop = false; v.playsInline = true;
         v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
         v.preload = 'auto';
         v.poster = img.currentSrc || img.src;
@@ -180,7 +183,13 @@
         host.insertBefore(v, img.nextSibling);
       }
       if (!v) return;
-      if (on) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
+      if (on) {
+        if (v.ended) return;
+        const p = v.play(); if (p && p.catch) p.catch(() => {});
+      } else {
+        v.pause();
+        if (away && v.currentTime > 0) v.currentTime = 0;
+      }
     };
     return t;
   }
@@ -231,7 +240,7 @@
       if (!t) continue;
       t.seen = e.isIntersecting;
       if (t.seen && t.init) { t.init(); t.init = null; }
-      if (t.video) { t.show(t.seen && !still.matches); continue; }
+      if (t.video) { t.show(t.seen && !still.matches, !t.seen); continue; }
       if (still.matches) stillFrame(t);
       else if (t.seen && t.t0 != null && t.time != null) t.t0 = performance.now() - t.time * 1000; // resume where it left off
     }
