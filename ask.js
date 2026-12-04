@@ -5,8 +5,10 @@
 
   // The record. Every fact is copied from the site and the resume, nothing else.
   var RECORD = [
-    { id: "pge", src: "Experience · PG&E", tags: "pge power bi dashboard kpi data model architect bi developer copilot ai layer current now today job role invoice reconciliation self serve weekly report construction utility purchase order dataflow dataflows salesforce pipeline source",
-      say: "At PG&E he is Project Manager IV, Lead BI Developer and Data Model Architect. He built the organization-wide KPI dashboard and the purchase-order tracking dashboard, designed the data model behind the reporting, fed by Power BI dataflows from Salesforce and other source systems, and replaced manual weekly reports with self-serve dashboards." },
+    { id: "pge", src: "Experience · PG&E", tags: "pge power bi dashboard kpi data model architect bi developer copilot ai layer current now today job role invoice reconciliation self serve weekly report construction utility purchase order dataflow dataflows salesforce pipeline source insight global evergreen contract contractor consultant staffing",
+      say: "At PG&E, on contract via Insight Global, he is Project Manager IV, Lead BI Developer and Data Model Architect. He built the organization-wide KPI dashboard and the purchase-order tracking dashboard, designed the data model behind the reporting, fed by Power BI dataflows from Salesforce and other source systems, and replaced manual weekly reports with self-serve dashboards." },
+    { id: "msc-roles", src: "Experience · MSC", tags: "msc mediterranean shipping roles role title titles job jobs national manager vessel reconciliation equipment operations new york promoted",
+      say: "At MSC in New York he held two national roles: National Vessel Reconciliation Manager from 2008 to 2012, then National Equipment Operations Manager from 2012 to 2017." },
     { id: "pge-ai", src: "Resume · PG&E", tags: "ai copilot power bi model layer llm build",
       say: "He builds advanced Power BI models with AI data layers on top, using Microsoft Copilot as a build tool." },
     { id: "ceva", src: "Results · CEVA Logistics", tags: "ceva tesla inventory accuracy variance logistics warehouse automotive cost lead team associates kaizen line down",
@@ -54,7 +56,7 @@
   ];
 
   // Questions people ask most, answered in a sentence that leads with the answer.
-  var TOPIC = /(snow ?globe|soul ?globe|\bsjc\b|san jos|miniature|snow ?valley|metaverse|\bvr\b|newark|\bewr\b|airport|robot|tinker|soulflake|midway|world.?s fair|1893|power ?bi|\bdax\b|\bsql\b|dashboard|peaxy|stuart|\bmsc\b|ceva|united site|pg ?& ?e|\bpge\b|budget|forecast|education|degree|college)/;
+  var TOPIC = /(snow ?globe|soul ?globe|\bsjc\b|san jos|miniature|snow ?valley|metaverse|\bvr\b|newark|\bewr\b|airport|robot|tinker|soulflake|midway|world.?s fair|1893|power ?bi|\bdax\b|\bsql\b|dashboard|peaxy|stuart|\bmsc\b|ceva|united site|pg ?& ?e|\bpge\b|insight global|evergreen|budget|forecast|education|degree|college)/;
   var BROAD = [
     { test: /(\brole|\bposition|\btitle|job (fit|for)|\bfit\b|suited|kind of (job|work|role)|where (would|does|could) he fit|what (job|jobs))/, lead: "He fits roles where data has to drive the business.", ids: ["fit", "offer", "proof"] },
     { test: /(different|unique|stand ?out|special|sets? (him )?apart|edge|compared|than other|over other|vs\.? other|candidates?|why (justin|him))/, lead: "He has run operations and built the systems behind them, which is rare.", ids: ["edge", "proof", "offer"] },
