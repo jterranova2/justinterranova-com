@@ -1062,3 +1062,6 @@ h2 { font: 600 clamp(2rem, 1.5rem + 1.8vw, 3rem)/1.05 var(--serif); letter-spaci
   .hero-copy > *, .media-live::before, .hz-lights circle { animation: none; }
   .hz-lights circle { opacity: .8; }
 }
+
+/* Dec 4: line-art banner pulled while a better one is made. */
+.hero .hz { display: none; }
