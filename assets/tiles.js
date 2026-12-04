@@ -179,7 +179,9 @@
         v.preload = 'auto';
         v.poster = img.currentSrc || img.src;
         v.addEventListener('playing', () => v.classList.add('on'), { once: true });
-        v.src = src;
+        // Small screens at 1x get a smaller file: the fine spokes shimmer when a big video is shrunk a lot.
+        const small = host.dataset.srcSmall;
+        v.src = small && host.clientWidth * (window.devicePixelRatio || 1) <= 600 ? small : src;
         host.insertBefore(v, img.nextSibling);
       }
       if (!v) return;
@@ -240,7 +242,7 @@
       if (!t) continue;
       t.seen = e.isIntersecting;
       if (t.seen && t.init) { t.init(); t.init = null; }
-      if (t.video) { t.show(t.seen && !still.matches, !t.seen); continue; }
+      if (t.video) { t.show(t.seen && !still.matches && !document.hidden, !t.seen); continue; }
       if (still.matches) stillFrame(t);
       else if (t.seen && t.t0 != null && t.time != null) t.t0 = performance.now() - t.time * 1000; // resume where it left off
     }
