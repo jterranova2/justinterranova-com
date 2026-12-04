@@ -7,7 +7,7 @@
   var p = document.querySelector("[data-print]");
   if (p) p.addEventListener("click", function () { window.print(); });
 
-  // Home hero: a messy export of his results cleans itself into one sourced board.
+  // Home page: a messy export of his results cleans itself into one sourced board.
   // Add ?hold=mess, ?hold=fix or ?hold=clean to the address to freeze a state.
   var con = document.getElementById("con");
   if (con) {
@@ -26,6 +26,14 @@
     };
     var replay = con.querySelector(".con-replay");
     if (replay) replay.addEventListener("click", function () { hold = null; still = false; run(); });
-    run();
+    // It sits under "How I work", so play it once it scrolls into view.
+    if (hold || still || !("IntersectionObserver" in window)) run();
+    else {
+      set("mess");
+      var io = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { io.disconnect(); run(); }
+      }, { threshold: 0.4 });
+      io.observe(con);
+    }
   }
 })();
