@@ -53,7 +53,7 @@
           a1: t * (120 + k * 26) * u + (rnd() - 0.5) * 14 * u, // fanned wide where they fade
           ph: rnd() * Math.PI * 2,
           sp: 0.18 + rnd() * 0.22,
-          al: 0.07 + rnd() * 0.12,
+          al: 0.11 + rnd() * 0.17,
         });
       }
       return {
@@ -256,9 +256,9 @@
       ctx.strokeStyle = g;
       for (const s of b.strands) {
         const p = strandPts(b, s, time);
-        ctx.globalAlpha = s.al;
-        ctx.lineWidth = Math.max(0.6, 0.85 * u);
-        ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.bezierCurveTo(p[2], p[3], p[4], p[5], p[6], p[7]); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.bezierCurveTo(p[2], p[3], p[4], p[5], p[6], p[7]);
+        ctx.globalAlpha = s.al * 0.16; ctx.lineWidth = 5 * u; ctx.stroke(); // soft bloom
+        ctx.globalAlpha = s.al; ctx.lineWidth = Math.max(0.7, 0.95 * u); ctx.stroke();
       }
     }
     ctx.globalAlpha = 1;
