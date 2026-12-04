@@ -1088,3 +1088,24 @@ h2 { font: 600 clamp(2rem, 1.5rem + 1.8vw, 3rem)/1.05 var(--serif); letter-spaci
   .build-media .tm-layer { transition: none; }
   .build:hover .build-media .tm-layer { transform: none; }
 }
+
+/* ---------- Then and now (Midway: how it's built, Dec 4) ---------- */
+.then-now { margin: clamp(36px, 5vw, 56px) 0 0; }
+.then-now + .then-now { margin-top: clamp(44px, 6vw, 72px); }
+.tn-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; margin-bottom: 14px; }
+.tn-head h3 { font: 600 clamp(1.2rem, 1.05rem + .5vw, 1.45rem)/1.2 var(--serif); letter-spacing: -0.02em; }
+.tn-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.tn-cell { position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--rule); background: #070b14; }
+.tn-cell img { display: block; width: 100%; height: auto; aspect-ratio: 900 / 760; object-fit: cover; }
+.tn-tag { position: absolute; left: 10px; top: 10px; padding: 6px 8px; border-radius: 6px; background: rgba(10, 12, 13, .78); font: 500 11.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
+.tn-old .tn-tag { color: #f0dcae; }
+.tn-now .tn-tag { color: var(--accent); }
+.then-now figcaption { margin-top: 16px; max-width: 74ch; color: var(--muted); font-size: 15.5px; line-height: 1.55; }
+.then-now figcaption b { color: var(--ink); font-weight: 600; }
+.tn-credit { margin-top: 28px; font: 400 12px/1.5 var(--mono); color: var(--muted); }
+.tn-after { margin-top: clamp(48px, 6vw, 80px); }
+@media (max-width: 640px) {
+  .tn-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .tn-old { grid-column: 1 / -1; }
+  .tn-head { margin-bottom: 12px; }
+}

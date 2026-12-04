@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../styles.css?v=40" />
+  <link rel="stylesheet" href="../../styles.css?v=41" />
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
   <link rel="canonical" href="https://www.justinterranova.com/projects/midway/" />
@@ -110,15 +110,45 @@
       <div class="wrap sec-grid">
         <header class="sec-head">
           <h2 id="built-h">How it's built</h2>
-          <p class="sec-lede">A real-time 3D world, built from period sources.</p>
+          <p class="sec-lede">Rebuilt from photographs taken at the fair, and checked against them one view at a time.</p>
         </header>
         <div class="sec-body">
-          <dl class="skills stack">
-            <div><dt>Engine</dt><dd>A modern game engine with real-time lighting, on a desktop or in a VR headset.</dd></div>
-            <div><dt>World</dt><dd>The ground, buildings, lamps, crowd and sound are generated, so any part of the fair can be rebuilt and refined.</dd></div>
-            <div><dt>People</dt><dd>A crowd in period dress, with talkers and fairgoers you can hear.</dd></div>
-            <div><dt>Headset</dt><dd>PC VR, and the same experience with mouse and keyboard.</dd></div>
-            <div><dt>Sources</dt><dd>Period guidebooks, maps and photographs.</dd></div>
+          <p class="p-lead">It starts from the record: 15 photographs of the fair, a watercolour, the Midway's ground plan, and the Rand McNally map and handbook of 1893. Each one is logged with where it came from and its rights. When a render and a photograph disagree, the photograph wins.</p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <figure class="then-now">
+          <div class="tn-head"><h3>The Wheel's station</h3><p class="lbl">1893 photo, before, now</p></div>
+          <div class="tn-row">
+            <div class="tn-cell tn-old"><img src="../../assets/midway/station-1893.webp" srcset="../../assets/midway/station-1893-sm.webp 600w, ../../assets/midway/station-1893.webp 900w" sizes="(max-width: 640px) 92vw, 32vw" alt="1893 photograph: the Ferris Wheel's cars and iron tower above a small clapboard station with a gabled roof, a board fence lettered The Ferris Wheel, and fairgoers with umbrellas" width="900" height="760" loading="lazy" /><span class="tn-tag">1893</span></div>
+            <div class="tn-cell"><img src="../../assets/midway/station-first.webp" srcset="../../assets/midway/station-first-sm.webp 600w, ../../assets/midway/station-first.webp 900w" sizes="(max-width: 640px) 46vw, 32vw" alt="The rebuild before the fix: open ground under the Wheel's tower, with no station" width="900" height="760" loading="lazy" /><span class="tn-tag">Before</span></div>
+            <div class="tn-cell tn-now"><img src="../../assets/midway/station-now.webp" srcset="../../assets/midway/station-now-sm.webp 600w, ../../assets/midway/station-now.webp 900w" sizes="(max-width: 640px) 46vw, 32vw" alt="The rebuild now: a lit clapboard station with a gabled roof and a board fence lettered The Ferris Wheel under the tower" width="900" height="760" loading="lazy" /><span class="tn-tag">Now</span></div>
+          </div>
+          <figcaption>B. W. Kilburn photographed the foot of the Wheel in 1893. The first build had open ground there. Now it has <b>the station in the photo's place and size</b>, the fence lettered THE FERRIS WHEEL, the arched covered way and bare, packed ground. Inside, the station is a plausible design.</figcaption>
+        </figure>
+
+        <figure class="then-now">
+          <div class="tn-head"><h3>The Ice Railway</h3><p class="lbl">1893 photo, before, now</p></div>
+          <div class="tn-row">
+            <div class="tn-cell tn-old"><img src="../../assets/midway/ice-1893.webp" srcset="../../assets/midway/ice-1893-sm.webp 600w, ../../assets/midway/ice-1893.webp 900w" sizes="(max-width: 640px) 92vw, 32vw" alt="1893 photograph, detail: an open sled track on a braced timber trestle, curving and rising in front of the Moorish Palace and its lattice dome" width="900" height="760" loading="lazy" /><span class="tn-tag">1893</span></div>
+            <div class="tn-cell"><img src="../../assets/midway/ice-first.webp" srcset="../../assets/midway/ice-first-sm.webp 600w, ../../assets/midway/ice-first.webp 900w" sizes="(max-width: 640px) 46vw, 32vw" alt="The rebuild before the fix: a closed gabled hall with arched windows and a street lamp" width="900" height="760" loading="lazy" /><span class="tn-tag">Before</span></div>
+            <div class="tn-cell tn-now"><img src="../../assets/midway/ice-now.webp" srcset="../../assets/midway/ice-now-sm.webp 600w, ../../assets/midway/ice-now.webp 900w" sizes="(max-width: 640px) 46vw, 32vw" alt="The rebuild now: an open track on a braced timber trestle, rising toward the evening sky" width="900" height="760" loading="lazy" /><span class="tn-tag">Now</span></div>
+          </div>
+          <figcaption>C. D. Arnold's official view shows the Ice Railway as <b>an open sled track on a timber trestle</b>, where the first build had a closed hall. The hall came down. The track now runs along the boundary where the ground plan puts it, with the one 25-foot rise that an account of the ride describes. The station's shape and the sleds are a plausible design.</figcaption>
+        </figure>
+        <p class="tn-credit">Photographs: B. W. Kilburn and C. D. Arnold, 1893. Public domain, via Wikimedia Commons. Cropped, never retouched.</p>
+      </div>
+
+      <div class="wrap sec-grid tn-after">
+        <div class="sec-head"><p class="lbl">From photo to scene</p></div>
+        <div class="sec-body">
+          <dl class="skills">
+            <div><dt>Lay it out</dt><dd>Every building is placed at real scale from the 1893 Rand McNally map.</dd></div>
+            <div><dt>Check each view</dt><dd>After each change, the same camera spots are rendered and set beside the photographs. A blind critic, an AI reviewer shown the old and new versions in random order, scores them, and accuracy outranks looks.</dd></div>
+            <div><dt>Fix what they prove</dt><dd>Five photographs drove a rebuild of the Wheel's ironwork: laced, riveted tower columns, latticed girders and tie rods with turnbuckles. A hall by the Wheel was relettered "Glass Spinning", as the ground plan names it.</dd></div>
+            <div><dt>Mark the guesses</dt><dd>Nine buildings have no photograph of their fronts yet, so they're plausible designs, and logged as guesses until one turns up.</dd></div>
+            <div><dt>Engine</dt><dd>A game engine with real-time lighting, the same world on a desktop or in a PC VR headset. Everything is built by script, so any part can be torn down and rebuilt when a photograph proves it wrong.</dd></div>
           </dl>
         </div>
       </div>
