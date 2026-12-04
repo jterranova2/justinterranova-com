@@ -1,12 +1,11 @@
 /* Homepage build tiles, gently moving.
    Live Miniatures: a jet rolls down runway 4L at Newark and lifts off.
    Soulglobe: the train eases off across the trestle while snow falls and the engine steams.
-   The Midway: the wheel turning at dusk (a short looping video).
    Everything runs only while its tile is on screen; reduced motion keeps the stills. */
 (() => {
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const tiles = [];
-  let raf = 0, last = 0, now0 = performance.now();
+  let raf = 0;
 
   const ease = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : 0.5 - 0.5 * Math.cos(Math.PI * t));
   const load = (src) => new Promise((ok, no) => { const i = new Image(); i.decoding = 'async'; i.onload = () => ok(i); i.onerror = no; i.src = src; });
@@ -32,7 +31,7 @@
   /* ---------- Newark: a departure on 4L ---------- */
   // Map pixels of assets/thumbs/miniatures.webp (1120 x 700). Runway 4L centre line runs up and to the right.
   const RW = { x0: 426, y0: 760, dx: 0.524, dy: -0.852 };
-  const LIFT = 520, CYCLE = 11, V0 = 50, ACC = 40, LEN = 62;
+  const LIFT = 520, CYCLE = 11, V0 = 50, ACC = 40, LEN = 42;
   const HALF = [[.5, 0], [.46, .03], [.38, .05], [.1, .055], [-.1, .46], [-.17, .47], [-.07, .06], [-.3, .05], [-.37, .045], [-.45, .19], [-.5, .19], [-.47, .035], [-.52, 0]];
   function planePath(ctx) {
     ctx.beginPath();
@@ -41,7 +40,7 @@
     ctx.closePath();
   }
   function plane(host) {
-    const t = { host, cv: addCanvas(host), ready: true, stillTime: 1.75 };
+    const t = { host, cv: addCanvas(host), ready: true, stillTime: 1.75, step: 0 };
     const ctx = t.cv.getContext('2d');
     const ang = Math.atan2(RW.dy, RW.dx);
     t.draw = (time) => {
@@ -86,7 +85,7 @@
   // View pixels of assets/thumbs/soulglobe-still.webp (1344 x 840).
   const VP = [1373, 482], STACK = [691, 294], K_END = 0.94, ROLL_START = 1.2, ROLL = 9;
   function train(host, img) {
-    const t = { host, cv: addCanvas(host), stillTime: 0 };
+    const t = { host, cv: addCanvas(host), stillTime: 0, step: 28 };
     t.cv.classList.add('tm-fade');
     const ctx = t.cv.getContext('2d');
     let base, patch, body, flakes = [], puffs = [], nextPuff = 0, prev = 0;
@@ -193,9 +192,9 @@
     const live = tiles.filter((t) => t.seen && t.ready && t.draw);
     if (!live.length) return;
     raf = requestAnimationFrame(frame);
-    if (ts - last < 32) return;
-    last = ts;
     for (const t of live) {
+      if (t.step && t.last != null && ts - t.last < t.step) continue;
+      t.last = ts;
       if (t.t0 == null) t.t0 = ts;
       t.time = (ts - t.t0) / 1000;
       t.moving = true;
