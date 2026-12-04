@@ -118,7 +118,7 @@
     if (c.raised) {
       // boom folded up at rest: a long slender girder pointing at the sky
       const lean = 0.27; // radians off vertical, leaning out over the water
-      const L = 236 * s, hx = X - 2 * s, hy = boomY - 6 * s;
+      const L = (phone ? 170 : 236) * s, hx = X - 2 * s, hy = boomY - 6 * s;
       const tip = [hx - Math.sin(lean) * L, hy - Math.cos(lean) * L];
       shapes.push(['poly', [[hx + 5 * s, hy + 4 * s], [hx - 6 * s, hy - 4 * s], [tip[0] - 2.4 * s, tip[1]], [tip[0] + 2.4 * s, tip[1] + 1 * s]]]);
       shapes.push(['line', [[ax, apexY], [lerp(hx, tip[0], 0.62), lerp(hy, tip[1], 0.62)]], 1.3 * s]);
