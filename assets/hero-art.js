@@ -42,7 +42,7 @@
     ];
 
     // Three power-line bundles: they enter high on the right and sag toward the left.
-    const n = phone ? 9 : 15;
+    const n = phone ? 12 : 22;
     bundles = [0, 1, 2].map(k => {
       const strands = [];
       for (let i = 0; i < n; i++) {
@@ -50,16 +50,16 @@
         strands.push({
           t,
           a0: (rnd() - 0.5) * 3 * u,            // tight where the lines leave the tower
-          a1: t * (46 + k * 10) * u + (rnd() - 0.5) * 8 * u, // fanned where they fade
+          a1: t * (120 + k * 26) * u + (rnd() - 0.5) * 14 * u, // fanned wide where they fade
           ph: rnd() * Math.PI * 2,
           sp: 0.18 + rnd() * 0.22,
-          al: 0.10 + rnd() * 0.14,
+          al: 0.07 + rnd() * 0.12,
         });
       }
       return {
         k,
         x0: W + 30 * u, y0: y0 - (phone ? 300 : 352) * u + k * 22 * u,
-        x1: W - (phone ? W / u + 60 : 1000) * u, y1: y0 - (phone ? 150 : 190) * u + k * 26 * u,
+        x1: W - (phone ? W / u + 60 : 1000) * u, y1: y0 - (phone ? 170 : 210) * u + (1 - k) * 40 * u,
         sag: (86 + k * 14) * u,
         col: k === 0 ? MINT : k === 1 ? TEAL : VIOLET,
         strands,
@@ -76,11 +76,11 @@
 
   // cubic bezier for one strand at time `time`
   function strandPts(b, s, time) {
-    const w1 = Math.sin(time * s.sp + s.ph) * 7 * u;
-    const w2 = Math.cos(time * s.sp * 0.8 + s.ph * 1.3) * 9 * u;
+    const w1 = Math.sin(time * s.sp + s.ph) * 16 * u;
+    const w2 = Math.cos(time * s.sp * 0.8 + s.ph * 1.3) * 22 * u;
     const ax = b.x0, ay = b.y0 + s.a0;
     const bx = b.x1, by = b.y1 + s.a1;
-    const sag = b.sag + s.t * 18 * u;
+    const sag = b.sag + s.t * 40 * u;
     return [ax, ay,
       lerp(ax, bx, 0.33), lerp(ay, by, 0.33) + sag + w1,
       lerp(ax, bx, 0.70), lerp(ay, by, 0.70) + sag * 0.9 + w2,
@@ -102,7 +102,7 @@
     const ax = X + span * 0.45;
     const shapes = [];
     // legs and portal
-    const leg = (x) => shapes.push(['poly', [[x - 3.2 * s, Y], [x + 3.2 * s, Y], [x + 2.4 * s, Y - legH], [x - 2.4 * s, Y - legH]]]);
+    const leg = (x) => shapes.push(['poly', [[x - 4.6 * s, Y], [x + 4.6 * s, Y], [x + 3.4 * s, Y - legH], [x - 3.4 * s, Y - legH]]]);
     leg(X); leg(X + span);
     shapes.push(['poly', [[X - 8 * s, Y - legH], [X + span + 8 * s, Y - legH], [X + span + 8 * s, Y - legH - 8 * s], [X - 8 * s, Y - legH - 8 * s]]]);
     shapes.push(['line', [[X, Y - 46 * s], [X + span, Y - 46 * s]], 2.2 * s]);
@@ -143,7 +143,10 @@
       ctx.moveTo(pts[0][0], pts[0][1]);
       for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
       if (k === 'poly') { ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); if (rim) { ctx.strokeStyle = rim; ctx.lineWidth = 1; ctx.stroke(); } }
-      else { ctx.strokeStyle = fill; ctx.lineWidth = w; ctx.stroke(); }
+      else {
+        if (rim) { ctx.strokeStyle = rim; ctx.lineWidth = w + 1.4; ctx.stroke(); }
+        ctx.strokeStyle = fill; ctx.lineWidth = w; ctx.stroke();
+      }
     }
   }
 
@@ -165,6 +168,44 @@
       ctx.fillStyle = g; ctx.fillRect(c.x - 300 * u, y0 - 420 * u, 600 * u, 440 * u);
       drawShapes(fore, 'rgba(5,7,8,0.94)', 'rgba(143,245,207,0.16)');
     }
+  }
+
+  // a container ship moored under the working crane: one dark mass, a few warm windows
+  function drawShip() {
+    const c = cranes[0], s = c.s * u, X = c.x;
+    const bow = X - 330 * s, stern = X + 30 * s, deck = y0 - 20 * s;
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(bow, deck - 4 * s);
+    ctx.lineTo(bow + 26 * s, y0 + 1);
+    ctx.lineTo(stern - 6 * s, y0 + 1);
+    ctx.lineTo(stern, deck);
+    // container skyline, uneven like a real load
+    const bays = [16, 22, 22, 16, 22, 28, 22, 22, 16, 22];
+    let x = stern - 18 * s;
+    ctx.lineTo(x, deck);
+    const bw = 25 * s;
+    bays.forEach((h, i) => {
+      if (i === 7) { // bridge block toward the stern
+        ctx.lineTo(x, deck - 62 * s); ctx.lineTo(x - 22 * s, deck - 62 * s); ctx.lineTo(x - 22 * s, deck - 18 * s); x -= 22 * s;
+        return;
+      }
+      ctx.lineTo(x, deck - h * s); ctx.lineTo(x - bw, deck - h * s); x -= bw + 2 * s;
+      ctx.lineTo(x, deck - h * s);
+    });
+    ctx.lineTo(x, deck); ctx.lineTo(bow + 12 * s, deck); ctx.lineTo(bow, deck - 4 * s);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(5,7,8,0.95)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(143,245,207,0.10)'; ctx.lineWidth = 1; ctx.stroke();
+    // warm bridge windows
+    const bx = stern - 18 * s - 7 * (bw + 2 * s);
+    ctx.globalCompositeOperation = 'lighter';
+    for (let r = 0; r < 3; r++) for (let w = 0; w < 3; w++) {
+      if ((r + w) % 3 === 1) continue;
+      ctx.fillStyle = 'rgba(242,198,109,0.55)';
+      ctx.fillRect(bx - 18 * s + w * 6 * s, deck - 56 * s + r * 9 * s, 3 * s, 3 * s);
+    }
+    ctx.restore();
   }
 
   function drawReflection(time) {
@@ -266,9 +307,10 @@
   function frame(time) {
     ctx.clearRect(0, 0, W, H);
     drawHorizon();
-    drawReflection(time);
-    drawCranes(time);
     drawLines(time);
+    drawReflection(time);
+    drawShip();
+    drawCranes(time);
     drawBeacons(time);
   }
 
