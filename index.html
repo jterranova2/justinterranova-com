@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=24" />
+  <link rel="stylesheet" href="styles.css?v=25" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="canonical" href="https://www.justinterranova.com/" />
@@ -76,7 +76,7 @@
       <div class="wrap">
         <div class="askbar">
           <div class="askbar-h"><h2 id="ask-h">Ask Justin's data</h2><p>Answers only from his record on this site, with a source for every line.</p></div>
-          <div class="ask" data-autoplay="What has he built with AI?">
+          <div class="ask" data-autoplay="Has he built real things with AI?">
             <form><textarea aria-label="Your question" autocomplete="off" rows="1" enterkeyhint="send" placeholder="has he led big teams?"></textarea><button type="submit">Ask</button></form>
             <div class="ask-chips"><button type="button" data-q="Has he cut costs in logistics?">cut costs in logistics?</button><button type="button" data-q="Has he led big teams?">led big teams?</button><button type="button" data-q="How deep is his Power BI?">how deep is his Power BI?</button></div>
             <div class="ask-out" aria-live="polite" hidden></div>
@@ -161,18 +161,18 @@
         </header>
         <div class="builds">
           <article class="build">
-            <div class="build-media"><img src="assets/thumbs/miniatures.webp" alt="A paper model of Newark airport from above, with terminals, runways and the AirTrain" width="960" height="600" loading="lazy" /></div>
+            <div class="build-media"><img src="assets/thumbs/miniatures.webp" alt="A paper model of Newark airport from above, with terminals, runways and the AirTrain" width="960" height="600" loading="lazy" /><small class="media-credit">Map data &copy; OpenStreetMap contributors</small></div>
             <div class="build-txt">
               <p class="lbl">Live airport maps</p>
               <h3><a class="stretch" href="https://liveminiatures.com" rel="noopener">Live Miniatures</a></h3>
               <p>A set of live airport miniatures. Each is a small paper model, with the real planes moving on it.</p>
-              <p class="build-foot"><span>liveminiatures.com</span><small>Map data &copy; OpenStreetMap contributors</small></p>
+              <p class="build-foot"><span>liveminiatures.com</span></p>
             </div>
           </article>
           <article class="build">
             <div class="build-media">
               <img src="assets/thumbs/soulglobe.webp" alt="A steam train crossing a wooden trestle in Soul Globe, with snowy mountains behind it" width="960" height="600" loading="lazy" />
-              <div class="frame f-inset"><img src="assets/thumbs/soulflake-radar.webp" alt="A Soulflake snowflake with its radar chart drawn over it, one spoke for each measure" width="480" height="480" loading="lazy" /></div>
+              <div class="frame f-inset"><img src="assets/thumbs/soulflake-radar.webp?v=2" alt="A Soulflake snowflake with its radar chart drawn over it, one spoke for each measure" width="240" height="240" loading="lazy" /></div>
             </div>
             <div class="build-txt">
               <p class="lbl">AI app and shared 3D world</p>
@@ -232,6 +232,7 @@
           </li>
         </ol>
         <figure class="con-fig">
+          <figcaption class="con-cap">Before and after: one messy export, cleaned into a sourced board.</figcaption>
           <div class="con" data-s="clean" id="con">
           <div class="con-bar"><span class="con-tab t1">results_FINAL_v3 (2).xlsx</span><span class="con-tab t2">One board</span><button class="con-replay" type="button" aria-label="Replay the cleanup">Replay</button></div>
           <div class="con-stage" role="img" aria-label="A messy spreadsheet of his results, with errors and a duplicate row, cleans itself into six results, each with a source: load-list errors down 88% at MSC, inventory accuracy from 75% to 99% at CEVA, monthly labor cost down 35% at Stuart Event Rentals, route compliance from 92% to 98% at United Site Services, fleet maintenance down 16% at MSC, and labor cost down 15% at Peaxy.">
@@ -396,6 +397,6 @@
   </footer>
   <script src="tinker.js?v=2" defer></script>
   <script src="ask.js?v=16" defer></script>
-  <script src="script.js?v=9" defer></script>
+  <script src="script.js?v=10" defer></script>
 </body>
 </html>

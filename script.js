@@ -32,7 +32,7 @@
       set("mess");
       var io = new IntersectionObserver(function (es) {
         if (es[0].isIntersecting) { io.disconnect(); run(); }
-      }, { threshold: 0.4 });
+      }, { threshold: 0.55 });
       io.observe(con);
     }
   }
