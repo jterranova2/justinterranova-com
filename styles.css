@@ -963,3 +963,7 @@ h2 { font: 600 clamp(2rem, 1.5rem + 1.8vw, 3rem)/1.05 var(--serif); letter-spaci
   .crt-art { order: -1; aspect-ratio: 16 / 9; border-left: 0; border-bottom: 1px solid var(--rule); }
 }
 @media (prefers-reduced-motion: reduce) { .crt-fog { animation: none; } .crt-tile, .crt-tile:hover { transition: none; transform: none; } }
+
+/* Contact glow fades out before the Creative tile, so there's no seam */
+.contact { padding-bottom: clamp(56px, 7vw, 96px); background: radial-gradient(55% 70% at 22% 42%, rgba(143, 245, 207, .07), transparent 72%), var(--bg); }
+.crt { padding-top: 8px; }
