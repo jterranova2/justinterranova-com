@@ -1,38 +1,38 @@
-// One player for the whole listening room. A track with no data-src stays disabled.
+// Creative work page: a larger view for each painting, and SoundCloud players that load only when pressed.
 (function () {
+  var lb = document.getElementById("lb");
+  if (lb && lb.showModal) {
+    var big = lb.querySelector("img"), cap = lb.querySelector("figcaption");
+    Array.prototype.forEach.call(document.querySelectorAll(".frame-w[data-full]"), function (btn) {
+      btn.addEventListener("click", function () {
+        var thumb = btn.querySelector("img"), title = btn.parentNode.querySelector(".cap b");
+        big.src = btn.getAttribute("data-full");
+        big.alt = thumb ? thumb.alt : "";
+        cap.textContent = title ? title.textContent : "";
+        lb.showModal();
+      });
+    });
+    lb.addEventListener("click", function () { lb.close(); });
+    lb.addEventListener("close", function () { big.removeAttribute("src"); });
+  }
+
   var list = document.getElementById("tracks");
   if (!list) return;
-  var audio = new Audio();
-  audio.preload = "none";
-  var current = null;
-  function fmt(s) { if (!isFinite(s)) return "0:00"; var m = Math.floor(s / 60), r = Math.floor(s % 60); return m + ":" + (r < 10 ? "0" : "") + r; }
-  function setState(li, playing) {
-    li.classList.toggle("is-playing", playing);
-    var b = li.querySelector(".t-play");
-    var name = li.querySelector(".t-title").textContent;
-    b.setAttribute("aria-label", (playing ? "Pause " : "Play ") + name);
-  }
-  Array.prototype.forEach.call(list.querySelectorAll(".track"), function (li) {
-    var src = li.getAttribute("data-src");
+  Array.prototype.forEach.call(list.querySelectorAll(".track[data-sc]"), function (li) {
     var btn = li.querySelector(".t-play");
-    if (!src) return;
-    btn.disabled = false;
     btn.addEventListener("click", function () {
-      if (current === li) {
-        if (audio.paused) { audio.play(); setState(li, true); } else { audio.pause(); setState(li, false); }
-        return;
-      }
-      if (current) { setState(current, false); current.querySelector(".t-bar i").style.width = "0"; }
-      current = li;
-      audio.src = src;
-      audio.play();
-      setState(li, true);
+      if (li.classList.contains("is-loaded")) return;
+      var f = document.createElement("iframe");
+      f.className = "t-embed";
+      f.title = li.querySelector(".t-title").textContent + " on SoundCloud";
+      f.allow = "autoplay";
+      f.src = "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/" + li.getAttribute("data-sc") +
+        "&color=%238ff5cf&auto_play=true&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=true";
+      li.appendChild(f);
+      li.classList.add("is-loaded");
+      btn.setAttribute("aria-hidden", "true");
+      btn.tabIndex = -1;
+      f.focus();
     });
   });
-  audio.addEventListener("timeupdate", function () {
-    if (!current) return;
-    current.querySelector(".t-bar i").style.width = (audio.duration ? audio.currentTime / audio.duration * 100 : 0) + "%";
-    current.querySelector(".t-time").textContent = fmt(audio.currentTime);
-  });
-  audio.addEventListener("ended", function () { if (current) setState(current, false); });
 })();
