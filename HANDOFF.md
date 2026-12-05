@@ -44,9 +44,9 @@ The work page's first tools group, `#tools-now` ("Current role"), shows sample b
 2. Bing Webmaster Tools: import the site from Search Console.
 3. LinkedIn: put `https://www.justinterranova.com/` in Contact info and Featured.
 
-## Newark visit counter (Dec 5, 2026, branch `newark-counter`, not live)
+## Newark visit counter (Dec 5, 2026, LIVE)
 
 - `ewr/index.html` gets one line: `<script src="https://liveminiatures.com/t.js" defer></script>`, the anonymous counter that feeds the creator menu at liveminiatures.com/admin/ (no cookies; city and network only, never the IP).
-- Goes live on Justin's yes, after `lm_creator.sql` has run (see liveminiatures.com HANDOFF, "Creator menu").
+- Live since Dec 5 ~1:10 AM PT on Justin's yes (merge 2af9ff7), after `lm_creator.sql` ran. The footer also links "Privacy" to liveminiatures.com/about/#visits; keep both when the build is replaced.
 - The Newark page is a build from the EWR source. Whoever copies a new build into `ewr/` keeps that line.
 - Only `/ewr/` is counted on this site. t.js does nothing on other pages here.
