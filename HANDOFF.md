@@ -28,6 +28,14 @@ When you add a page: give it a title with "Justin Terranova", a description unde
 
 Tool and report names on the work page, resume and home are generic: Load List Recon, Fleet M&R system, job status lookup report, paving activity map. The crew analytics and trip calculator screens carry no company name, and the crew table uses Crew 01 to Crew 34. Keep it that way in any new screen.
 
+## Painting photos (Dec 5, 2026, branch `painting-cleanup-preview`, not on main)
+
+- The eight gallery photos in `creative/art/` (lg and sm) are cleaned up: denoise, even lighting and white balance, levels, light sharpening. No repainting; brushwork and composition are his. Same sizes and names; page refs carry `?v=2` to bust caches.
+- Source was the site's own images. His full-size originals live in his Google Photos album and could not be downloaded from the cloud session, so no upscaling yet. A sharper pass needs those originals.
+- `creative/art/scarf-options/` holds the self-portrait with the unfinished scarf filled in by code (cream, charcoal, rust). Not his brushwork, not linked from any page. If one goes on the site, its caption must say the scarf was finished digitally, and the original stays shown too.
+- Before/after sheets: `/mnt/project-files/portfolio/paintings/`.
+- To publish: Justin's yes in his own words plus a fresh-context risk review, then merge to `main`.
+
 ## Waiting on Justin's accounts
 
 1. Google Search Console: add a Domain property for justinterranova.com, verify with a DNS TXT record at his registrar, submit `https://www.justinterranova.com/sitemap.xml`, request indexing for `/`, `/projects/work/` and `/resume.html`.
