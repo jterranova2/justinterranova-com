@@ -43,3 +43,10 @@ The work page's first tools group, `#tools-now` ("Current role"), shows sample b
 1. Google Search Console: add a Domain property for justinterranova.com, verify with a DNS TXT record at his registrar, submit `https://www.justinterranova.com/sitemap.xml`, request indexing for `/`, `/projects/work/` and `/resume.html`.
 2. Bing Webmaster Tools: import the site from Search Console.
 3. LinkedIn: put `https://www.justinterranova.com/` in Contact info and Featured.
+
+## Newark visit counter (Dec 5, 2026, branch `newark-counter`, not live)
+
+- `ewr/index.html` gets one line: `<script src="https://liveminiatures.com/t.js" defer></script>`, the anonymous counter that feeds the creator menu at liveminiatures.com/admin/ (no cookies; city and network only, never the IP).
+- Goes live on Justin's yes, after `lm_creator.sql` has run (see liveminiatures.com HANDOFF, "Creator menu").
+- The Newark page is a build from the EWR source. Whoever copies a new build into `ewr/` keeps that line.
+- Only `/ewr/` is counted on this site. t.js does nothing on other pages here.
