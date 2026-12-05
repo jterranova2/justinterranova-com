@@ -84,9 +84,9 @@
   }
 
   /* ---------- Live Miniatures: the collection, one model at a time ---------- */
-  // Newark holds long enough for the whole departure; the other models come from data-tour.
+  // Newark holds long enough for the jet to start its roll; the other models come from data-tour.
   // Later pictures sit above earlier ones, so each fades in over the last and Newark shows again when the top one fades out.
-  const HOLD0 = 7, HOLD = 4.2;
+  const HOLD0 = 4.5, HOLD = 3.2;
   function tour(host) {
     const t = plane(host);
     const jet = t.draw;
