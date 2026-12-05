@@ -8,7 +8,8 @@
         var thumb = btn.querySelector("img"), title = btn.parentNode.querySelector(".cap b");
         big.src = btn.getAttribute("data-full");
         big.alt = thumb ? thumb.alt : "";
-        cap.textContent = title ? title.textContent : "";
+        var note = btn.getAttribute("data-note");
+        cap.textContent = (title ? title.textContent : "") + (note ? " \u00b7 " + note : "");
         lb.showModal();
       });
     });
