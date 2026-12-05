@@ -32,6 +32,14 @@ Tool and report names on the work page, resume and home are generic: Load List R
 
 The work page's first tools group, `#tools-now` ("Current role"), shows sample builds of the kinds of reports Justin makes at his current job, made from scratch with invented data, names and places. They are not copies of company reports, and the heading stays generic (no employer name). Live: ops scorecard, invoice check (Excel + VBA), accrual review, cost drivers, PO pace check, field activity map, field jobs model, accrual model (`assets/work/sample-*.webp`, plates 2400x1500, thumbs 1100 and 2200). Sources and generators are private in the project folder (`work-visuals/current-job-private/v3/`; the map, its model and the PO page are the v4 scripts, rebuilt after a first risk review held them). Keep crews as codes, never people's names. Any new sample needs a fresh risk review against the private v2 recreations before it goes live. The lightbox caption for this group comes from `data-lb` on the group.
 
+## Field jobs map (Dec 5, 2026)
+
+- `/field-jobs/`: a sample field-jobs map on the 3D San Francisco model from Live Miniatures. Six crews, one week of made-up construction jobs (IDs FJ-41xx to FJ-47xx), pins by status or crew, a route per crew, a detail card per job. "Created by Justin Terranova" and the OpenStreetMap credit are on the page.
+- The board follows Pacific time; outside 6:30 AM to 5:30 PM on weekdays it shows a sample Wednesday at 10:30 AM. Only each crew's first unstarted job is "Up next", the rest are "Later". Crew colors stay clear of the status colors.
+- Linked from the work page under "On my own time" as a personal project, never under "Current role". Sitemap and share card (`assets/share/field-jobs.jpg`) added.
+- Passed a fresh design review against Newark and a fresh risk review before going live.
+- Built from private source in the project folder (`portfolio/field-jobs/`); rebuild there and copy `out/field-jobs`. Don't edit the bundle by hand. Never load real work data into it.
+
 ## Painting photos (Dec 5, 2026)
 
 - The eight gallery photos in `creative/art/` (lg and sm) are cleaned up: denoise, even lighting and white balance, levels, light sharpening. No repainting; brushwork and composition are his. Same sizes and names; page refs carry `?v=2` to bust caches.

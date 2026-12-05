@@ -1,0 +1,101 @@
+/* Field jobs layer: panel, pins, route and detail card. Matches the dark caption card. */
+.fj{position:fixed;z-index:5;top:16px;right:16px;width:360px;max-height:calc(100vh - 96px);display:flex;flex-direction:column;
+  background:var(--card);color:var(--card-ink);border:1px solid var(--card-rule);border-radius:16px;box-shadow:0 10px 32px #00000059;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:14px 14px 10px;font:400 13px/1.35 var(--sans)}
+.fj button{font:inherit;color:inherit;cursor:pointer}
+.fj-head{display:flex;align-items:flex-start;gap:10px;padding:0 2px}
+.fj-head>div{flex:1}
+.fj h2{margin:0;font:700 17px/1.15 var(--sans);letter-spacing:-.01em}
+.fj-sub{margin:3px 0 0;color:var(--card-3);font-size:12px}
+.fj-tog{display:none;width:34px;height:34px;flex:none;place-items:center;padding:0;background:none;border:1px solid #2a3337;border-radius:10px;color:var(--card-2)}
+.fj-tog svg{transition:transform .2s}
+.fj-days{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:12px 0 0;padding:3px;background:#0a0d0e;border:1px solid var(--card-rule);border-radius:11px}
+.fj-days button{position:relative;border:0;background:none;border-radius:8px;padding:7px 0 6px;font-weight:600;font-size:12.5px;color:var(--card-2)}
+.fj-days button i{display:block;font:500 9.5px/1 var(--sans);font-style:normal;color:var(--accent);margin-top:2px;letter-spacing:.02em}
+.fj-days button[aria-selected=true]{background:#1d2527;color:var(--card-ink);box-shadow:0 1px 0 #ffffff12 inset}
+.fj-days button:hover{color:var(--card-ink)}
+.fj-kpis{display:flex;flex-wrap:wrap;gap:6px 0;margin:12px 2px 2px}
+.fj-kpis .fj-day{flex:0 0 100%;margin:0 0 2px;color:var(--card-3);font-size:11.5px;font-weight:500;text-transform:uppercase;letter-spacing:.06em}
+.fj-kpis div{flex:1;min-width:0;border-left:1px solid var(--card-rule);padding:0 7px}
+.fj-kpis div:nth-child(2){border-left:0;padding-left:0}
+.fj-kpis b{display:block;font:650 20px/1.1 var(--sans);font-variant-numeric:tabular-nums}
+.fj-kpis span{display:block;color:var(--card-3);font-size:11.5px;line-height:1.2;white-space:nowrap}
+.fj-body{display:flex;flex-direction:column;min-height:0;flex:1}
+.fj-row{display:flex;align-items:center;gap:10px;margin:10px 2px 0}
+.fj-lab{width:38px;flex:none;color:var(--card-3);font-size:11.5px}
+.fj-crews{display:flex;flex-wrap:nowrap;gap:3px}
+.fj-crews button,.fj-seg button{border:1px solid #2a3337;background:none;border-radius:999px;padding:3px 7px;font-size:12px;font-weight:500;color:var(--card-2);font-variant-numeric:tabular-nums}
+.fj-crews button{padding:3px 6px;white-space:nowrap}
+.fj-crews button i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:4px;vertical-align:0}
+.fj-crews button[aria-pressed=true],.fj-seg button[aria-pressed=true]{background:#e9efed;border-color:#e9efed;color:#0f1314}
+.fj-seg{display:flex;gap:4px}
+.fj-list{list-style:none;margin:10px 0 0;padding:0;overflow:auto;min-height:0;flex:1;border-top:1px solid var(--card-rule);scrollbar-width:thin}
+.fj-list li{border-bottom:1px solid #182022}
+.fj-list li.fj-gh{border:0;padding:10px 4px 3px;color:var(--card-3);font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.fj-list li.fj-gh i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:0}
+.fj-now{display:none}
+.fj-list button{display:grid;grid-template-columns:62px 1fr auto;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;padding:8px 4px;border-radius:8px}
+.fj-list button:hover,.fj-list button[aria-current=true]{background:#182022}
+.fj-t{color:var(--card-2);font-size:12px;font-variant-numeric:tabular-nums}
+.fj-w b{display:block;font-weight:600;font-size:13px}
+.fj-w small{color:var(--card-3);font-size:11.5px}
+.fj-s{font-size:11px;font-weight:600;color:var(--card-ink);white-space:nowrap}
+.fj-s:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:5px;vertical-align:0}
+.fj-legend{display:flex;flex-wrap:wrap;gap:4px 12px;padding:9px 2px 2px;color:var(--card-3);font-size:11.5px}
+.fj-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:5px;vertical-align:0}
+.fj :focus-visible,#fj-card :focus-visible,.fj-pin:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+#fj-pins{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+#fj-routes{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#fj-routes path{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:7 6;opacity:.95}
+#fj-routes path.cas{stroke:#fff;stroke-width:6;stroke-dasharray:none;opacity:.7}
+.fj-pin{position:absolute;left:0;top:0;width:26px;height:26px;margin:-33px 0 0 -13px;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer;
+  filter:drop-shadow(0 2px 3px #0000006b)}
+.fj-pin:before{content:"";position:absolute;inset:0;background:var(--c);border:2px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+.fj-pin:after{content:"";position:absolute;left:10px;top:29px;width:6px;height:3px;border-radius:50%;background:#0000004d}
+.fj-pin span{position:relative;display:block;font:700 11.5px/22px var(--sans);color:#fff;text-align:center;margin-top:1px}
+.fj-pin.done:before{background:#9aa39f}
+.fj-pin.hold:before{box-shadow:0 0 0 3px #d1503b55}
+.fj-pin.sel{z-index:2;transform-origin:13px 33px}
+.fj-pin.sel:before{border-color:#0f1314;box-shadow:0 0 0 3px #fff}
+.fj-pin:hover{z-index:3}
+#fj-card{position:fixed;left:0;top:0;z-index:6;width:232px;padding:11px 13px 10px;background:var(--card);color:var(--card-ink);border:1px solid var(--card-rule);
+  border-radius:13px;box-shadow:0 10px 28px #00000066;font:400 12.5px/1.4 var(--sans)}
+#fj-card[hidden]{display:none}
+#fj-card h3{margin:2px 0 4px;font:650 14.5px/1.2 var(--sans)}
+#fj-card p{margin:0;color:var(--card-2)}
+#fj-card .fj-ct{display:flex;gap:8px;align-items:center;color:var(--card-3);font-size:11.5px;font-variant-numeric:tabular-nums}
+#fj-card .fj-ct span{color:var(--card-ink);font-weight:600}
+#fj-card .fj-ct span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:5px;vertical-align:0}
+#fj-card .fj-hold{margin-top:6px;color:#f2a99c;font-weight:500}
+#fj-card .fj-note{margin-top:6px;color:var(--card-3)}
+.fj-x{position:absolute;top:6px;right:6px;width:26px;height:26px;border:0;background:none;color:var(--card-3);font:400 18px/1 var(--sans);cursor:pointer;border-radius:8px}
+.fj-x:hover{color:var(--card-ink);background:#182022}
+html.fallback .fj,html.fallback #fj-pins,html.fallback #fj-routes,html.fallback #fj-card{display:none}
+
+@media (max-width:640px){
+  .fj{top:auto;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));width:auto;max-height:calc(100vh - 150px);padding:11px 11px 8px;border-radius:14px}
+  .fj-sub{display:none}
+  .fj h2{font-size:15px;line-height:1.2}
+  .fj-now{display:block;margin:2px 0 0;color:var(--card-2);font-size:12px}
+  .fj-list{padding-bottom:14px}
+  .caption.folded #intro,.caption.folded #summary,.caption.folded #wxnote{display:none!important}
+  .fj-tog{display:grid}
+  .fj.open .fj-tog svg{transform:rotate(180deg)}
+  .fj-days{margin-top:6px}
+  .fj-kpis{margin-top:8px}
+  .fj-kpis .fj-day{display:none}
+  .fj-kpis b{font-size:17px}
+  .fj-body{display:none}
+  .fj.open .fj-body{display:flex;max-height:46vh}
+  .fj-list button{padding:9px 4px}
+  #fj-card{width:min(260px,calc(100vw - 20px))}
+}
+.fj h2{text-transform:none;letter-spacing:-.01em;color:var(--card-ink)}
+.fj-pin.done{width:14px;height:14px;margin:-7px 0 0 -7px;filter:none}
+.fj-pin.done:before{border-radius:50%;transform:none;border-width:2px;background:#8f9894;box-shadow:0 1px 2px #0005}
+.fj-pin.done:after,.fj-pin.done span{display:none}
+
+.fj:not(.bycrew) .fj-crews button i,.fj:not(.bycrew) .fj-list li.fj-gh i{display:none}
+.labels .tag.fj-under{opacity:0!important}
+@media (min-width:641px){.fj-list{-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent);padding-bottom:22px}}

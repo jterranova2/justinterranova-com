@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0c0d" />
+    <title>Field Jobs Map, San Francisco · Justin Terranova</title>
+    <!-- fallback:start -->
+    <meta name="description" content="A sample map for a field team: made-up construction jobs, crews and routes on an interactive 3D model of San Francisco. Created by Justin Terranova." />
+    <meta name="author" content="Justin Terranova" />
+    <link rel="canonical" href="https://www.justinterranova.com/field-jobs/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Justin Terranova" />
+    <meta property="og:url" content="https://www.justinterranova.com/field-jobs/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Field Jobs Map, San Francisco · Justin Terranova" />
+    <meta property="og:description" content="Made-up construction jobs for six crews on an interactive 3D model of San Francisco: where each crew is today, what's next and what's on hold." />
+    <meta property="og:image" content="https://www.justinterranova.com/assets/share/field-jobs.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="3D model of San Francisco with field job pins, a crew route and a job list. Sample data." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Field Jobs Map, San Francisco · Justin Terranova" />
+    <meta name="twitter:description" content="Made-up construction jobs for six crews on an interactive 3D model of San Francisco." />
+    <meta name="twitter:image" content="https://www.justinterranova.com/assets/share/field-jobs.jpg" />
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "CreativeWork", "@id": "https://www.justinterranova.com/field-jobs/#work", "name": "Field Jobs Map, San Francisco", "url": "https://www.justinterranova.com/field-jobs/", "description": "A sample map for a field team with made-up construction jobs on an interactive 3D model of San Francisco.", "creator": {"@id": "https://www.justinterranova.com/#person"}, "isPartOf": {"@type": "WebSite", "url": "https://www.justinterranova.com/"}}
+    </script>
+    <style>
+      /* Fallback: a still of the model when WebGL 2 is missing, or the model fails or stalls (script below).
+         The caption keeps the title and credit; a note adds one line and the way home. The stage is only
+         made invisible, never display:none, because the scene sizes itself from it. */
+      #fb-still,.fb-note{display:none}
+      html.fallback #stage{visibility:hidden}
+      html.fallback #home,html.fallback #gesture,html.fallback #mode,html.fallback #more,
+      html.fallback #summary,html.fallback #wxnote,html.fallback #details{display:none}
+      html.fallback #fb-still{display:block;position:fixed;inset:0;z-index:1}
+      #fb-still img{display:block;width:100%;height:100%;object-fit:cover}
+      @media (max-aspect-ratio:4/5){#fb-still img{object-fit:contain}}
+      html.fallback .fb-note{display:block;position:fixed;z-index:4;left:16px;bottom:16px;width:330px;margin:0;padding:12px 16px;
+        background:var(--card,#fbf6ec);color:var(--card-ink,#221e18);border:1px solid #3c32231f;border-radius:16px;box-shadow:0 10px 32px #00000059;
+        font:500 13.5px/1.4 var(--sans,"Geist",ui-sans-serif,system-ui,sans-serif)}
+      html.night .fb-note{border-color:#ffffff14}
+      .fb-note p{margin:0}
+      .fb-note a{display:inline-flex;align-items:center;min-height:32px;margin-top:4px;color:inherit;font-weight:600;text-decoration:none}
+      .fb-note a:hover{text-decoration:underline;text-underline-offset:2px}
+      .fb-note a:focus-visible{outline:2px solid #3d7f8f;outline-offset:2px;border-radius:4px}
+      @media (max-width:640px){html.fallback .fb-note{left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));width:auto;border-radius:14px;padding:10px 14px}}
+    </style>
+    <script>
+      /* Never leave San Francisco on an empty stage. Before the bundle runs, check for WebGL 2 (this three.js build
+         needs it); then show a still of the model if the bundle fails to load or throws before the scene has drawn
+         a few frames, or after 10 s of visible waiting with no scene. A scene that turns up after that wait takes
+         over again. Add ?nowebgl to the address to see the still. */
+      (function () {
+        var html = document.documentElement, why = '', broke = false, done = false, wait = false, t = 0,
+          line = {
+            nowebgl: 'This 3D model needs WebGL to run. Here\u2019s a still of it.',
+            error: 'The 3D model couldn\u2019t start in this browser. Here\u2019s a still of it.',
+            slow: 'The 3D model is slow to start. Here\u2019s a still of it.'
+          };
+        if (/[?&]nowebgl(?:[=&]|$)/.test(location.search)) {
+          var gc = HTMLCanvasElement.prototype.getContext;
+          HTMLCanvasElement.prototype.getContext = function (k) { return /webgl/i.test(k) ? null : gc.apply(this, arguments); };
+        }
+        function up() { var s = document.getElementById('stage'); return !!(s && s.querySelector('canvas')); }
+        function paint() {
+          var box = document.getElementById('fb-still'), p = document.getElementById('fb-line');
+          if (!why || !box || !p) return;
+          if (!box.firstChild) {
+            var img = new Image();
+            img.alt = 'A still of the San Francisco field jobs map';
+            img.decoding = 'async';
+            
+            img.src = 'still.jpg';
+            box.appendChild(img);
+          }
+          p.textContent = line[why];
+        }
+        function fail(w) {
+          if (done || why === 'nowebgl') return;
+          why = w; clearTimeout(t);
+          html.classList.add('fallback'); html.setAttribute('data-fallback', w);
+          paint();
+        }
+        function settle() {
+          done = true; clearTimeout(t); clearInterval(poll);
+          document.removeEventListener('visibilitychange', arm);
+          if (why) { why = ''; html.classList.remove('fallback'); html.removeAttribute('data-fallback'); }
+        }
+        /* The scene counts as up once its canvas is in #stage and three frames have passed with no error. */
+        function check() {
+          if (done || broke || wait || !up()) return;
+          wait = true;
+          var n = 0;
+          (function frame() {
+            if (broke) return;
+            if (++n < 4) { requestAnimationFrame(frame); return; }
+            settle();
+          })();
+        }
+        function arm() {
+          clearTimeout(t);
+          if (!why && !done && !document.hidden) t = setTimeout(function () { check(); if (!wait) fail('slow'); }, 10000);
+        }
+        addEventListener('error', function (e) {
+          if (done) return;
+          var s = e.target;
+          if (s && s.tagName === 'SCRIPT' || s === window && (!e.filename || e.filename.indexOf(location.origin + '/') === 0)) {
+            broke = true; fail('error');
+          }
+        }, true);
+        document.addEventListener('visibilitychange', arm);
+        document.addEventListener('DOMContentLoaded', paint);
+        var poll = setInterval(check, 500), gl = null;
+        try { gl = window.WebGL2RenderingContext ? document.createElement('canvas').getContext('webgl2') : null; } catch (e) {}
+        if (gl) { var lose = gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext(); arm(); }
+        else { clearInterval(poll); fail('nowebgl'); }
+      })();
+    </script>
+    <!-- fallback:end -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+    <script type="module" crossorigin src="./assets/sf-fj-207b27ab.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/scene-fj-02f30289.js">
+    <link rel="stylesheet" crossorigin href="./assets/scene-CUqk97n4.css">
+    <link rel="stylesheet" href="./assets/jobs-3fe0e965.css">
+    <script type="module" src="./assets/jobs-d5088fd3.js"></script>
+    <style>
+      /* Intro line: says what is live. Hidden in preview links (?time, ?cloud, ?wx), where the sky is fixed. */
+      .caption .intro{font:500 12.5px/1.4 var(--sans);color:var(--card-2);margin:8px 0 0}
+      .caption .intro[hidden]{display:none}
+    </style>
+    <style>#mode[hidden]{display:none}.caption .fj-pill:before{background:#d39a2c}@media (max-width:640px){#home,#gesture{display:none!important}}</style>
+    <style>body.exhibit .caption,body.exhibit #home,body.exhibit #gesture{box-shadow:0 0 0 1px #ffffff47,0 10px 32px #00000059}</style>
+  </head>
+  <body class="exhibit">
+    <div id="stage"></div>
+
+    <aside class="caption folded" id="caption" aria-label="About this view">
+      <header class="bar">
+        <div class="titles">
+          <h1>Field jobs map</h1>
+          <p class="by">Created by <a href="https://www.justinterranova.com/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><b>Justin Terranova</b></a></p>
+        </div>
+        <p id="mode" class="pill" hidden>Live</p><p class="pill fj-pill">Sample jobs</p>
+        <button id="more" class="chev" aria-expanded="false" aria-controls="details" title="Show or hide details">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+      </header>
+      <p class="intro" id="intro">A sample field team map: made-up construction jobs on a 3D model of San Francisco.</p>
+      <p class="summary" id="summary" role="status">&nbsp;</p>
+      <p class="wxnote" id="wxnote" hidden></p>
+      <p class="disclose">Illustrative model · heights exaggerated · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit">© OpenStreetMap</a></p>
+      <div id="details" class="details">
+        <p class="fine" id="sunline">&nbsp;</p>
+        <p class="fine" id="wxsrc">&nbsp;</p>
+        <p class="mode"><span>Illustrative model</span> Building positions and heights are approximate, drawn about four times true height.</p>
+        <p class="mode"><span>Sample data</span> Every job, crew, time and job number on this map is made up. No real work orders.</p>
+        <p class="mode" id="livenote">Live: the sun's position over San Francisco now, and the current weather, which dims the light under cloud. Nothing else on the model is live.</p>
+        <p class="hint">Drag to move · right-drag or Shift-drag to tilt and turn · scroll or pinch to zoom</p>
+        <p class="fine">An interactive 3D map of San Francisco from OpenStreetMap: the Golden Gate Bridge, the Presidio, the Financial District, Alcatraz, the Bay Bridge and Treasure Island. <a href="https://liveminiatures.com/about/" style="color:inherit">How the models are made</a></p>
+      </div>
+    </aside>
+    <button id="home" class="fab" title="Back to the opening view">Reset view</button>
+    <p id="gesture" class="gesture" aria-hidden="true">Drag · tilt · zoom</p>
+
+    <!-- fallback:start -->
+    <div id="fb-still"></div>
+    <div id="fb-note" class="fb-note"><p id="fb-line"></p><a href="../">← justinterranova.com</a></div>
+    <!-- fallback:end -->
+
+
+  </body>
+</html>
