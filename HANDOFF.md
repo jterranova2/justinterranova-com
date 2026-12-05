@@ -28,6 +28,10 @@ When you add a page: give it a title with "Justin Terranova", a description unde
 
 Tool and report names on the work page, resume and home are generic: Load List Recon, Fleet M&R system, job status lookup report, paving activity map. The crew analytics and trip calculator screens carry no company name, and the crew table uses Crew 01 to Crew 34. Keep it that way in any new screen.
 
+## Current role samples (Dec 5, 2026)
+
+The work page's first tools group, `#tools-now` ("Current role"), shows sample builds of the kinds of reports Justin makes at his current job, made from scratch with invented data, names and places. They are not copies of company reports, and the heading stays generic (no employer name). Live: ops scorecard, invoice check (Excel + VBA), accrual review, cost drivers, accrual model (`assets/work/sample-*.webp`, plates 2400x1500, thumbs 1100 and 2200). Sources and generators are private in the project folder (`work-visuals/current-job-private/v3/`). Held back after the risk review because they were too close to the originals: field activity map, its data model, PO spend health. Any new sample needs a fresh risk review against the private v2 recreations before it goes live. The lightbox caption for this group comes from `data-lb` on the group.
+
 ## Waiting on Justin's accounts
 
 1. Google Search Console: add a Domain property for justinterranova.com, verify with a DNS TXT record at his registrar, submit `https://www.justinterranova.com/sitemap.xml`, request indexing for `/`, `/projects/work/` and `/resume.html`.
