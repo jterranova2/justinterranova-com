@@ -1,5 +1,6 @@
 /* Homepage build tiles, gently moving.
-   Live Miniatures: a jet rolls down runway 4L at Newark and lifts off.
+   Live Miniatures: the collection, one model at a time. Newark comes first, where a jet rolls down
+   runway 4L and lifts off, then San Francisco, San José and the Port.
    Soulglobe: the train eases off across the trestle while snow falls and the engine steams.
    The Midway: the camera drifts in as the wheel turns, then settles (a short video that plays once).
    Everything runs only while its tile is on screen; reduced motion keeps the stills. */
@@ -78,6 +79,61 @@
       ctx.lineWidth = 0.05; ctx.strokeStyle = 'rgba(38, 70, 120, .85)';
       ctx.stroke();
       ctx.restore();
+    };
+    return t;
+  }
+
+  /* ---------- Live Miniatures: the collection, one model at a time ---------- */
+  // Newark holds long enough for the whole departure; the other models come from data-tour.
+  // Later pictures sit above earlier ones, so each fades in over the last and Newark shows again when the top one fades out.
+  const HOLD0 = 7, HOLD = 4.2;
+  function tour(host) {
+    const t = plane(host);
+    const jet = t.draw;
+    const ctx = t.cv.getContext('2d');
+    const clear = () => { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, t.cv.width, t.cv.height); };
+    const badge = host.querySelector('.media-live');
+    const dots = host.querySelectorAll('.tour-dots i');
+    let list = [];
+    try { list = JSON.parse(host.dataset.tour || '[]'); } catch (e) { list = []; }
+    const slides = [{ el: null, label: badge ? badge.textContent : '', sim: false, ok: true }]
+      .concat(list.map((x) => ({ el: null, src: x.src, label: x.label, sim: !!x.sim, ok: false })));
+    const cyc = HOLD0 + HOLD * (slides.length - 1);
+    let cur = 0, tid = 0;
+    t.init = () => {
+      if (still.matches) return;
+      slides.forEach((x) => {
+        if (!x.src) return;
+        const el = new Image();
+        el.className = 'tm-layer tm-fade tour-slide';
+        el.alt = '';
+        el.setAttribute('aria-hidden', 'true');
+        el.decoding = 'async';
+        el.onload = () => { x.ok = true; };
+        el.src = x.src;
+        host.insertBefore(el, t.cv);
+        x.el = el;
+      });
+    };
+    const show = (i) => {
+      if (i === cur) return;
+      cur = i;
+      clearTimeout(tid);
+      if (i === 0) slides.forEach((x) => x.el && x.el.classList.remove('on'));
+      else {
+        slides[i].el.classList.add('on');
+        tid = setTimeout(() => slides.forEach((x, k) => { if (x.el && k !== i) x.el.classList.remove('on'); }), 800);
+      }
+      if (badge) { badge.textContent = slides[i].label; badge.classList.toggle('sim', slides[i].sim); }
+      dots.forEach((d, k) => d.classList.toggle('on', k === i));
+    };
+    t.draw = (time) => {
+      const T = time % cyc;
+      let i = 0;
+      if (T >= HOLD0) i = Math.min(slides.length - 1, 1 + Math.floor((T - HOLD0) / HOLD));
+      if (!slides[i].ok) i = 0;
+      show(i);
+      if (i === 0 && T < HOLD0) jet(T); else clear();
     };
     return t;
   }
@@ -228,6 +284,7 @@
     if (!img) return;
     let t = null;
     if (kind === 'plane') t = plane(host);
+    else if (kind === 'tour') t = tour(host);
     else if (kind === 'train') t = train(host, img);
     else if (kind === 'video' && host.dataset.src) t = wheel(host, img, host.dataset.src);
     if (!t) return;
