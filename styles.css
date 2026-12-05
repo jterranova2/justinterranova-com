@@ -1113,7 +1113,7 @@ h2 { font: 600 clamp(2rem, 1.5rem + 1.8vw, 3rem)/1.05 var(--serif); letter-spaci
 }
 
 /* Live Miniatures card: the collection tours one model at a time (assets/tiles.js, kind "tour"). */
-.tour-dots { position: absolute; z-index: 2; left: 10px; bottom: 10px; display: flex; gap: 5px; pointer-events: none; }
+.tour-dots { position: absolute; z-index: 2; right: 11px; top: 18px; display: flex; gap: 5px; pointer-events: none; }
 .tour-dots i { width: 5px; height: 5px; border-radius: 50%; background: rgba(255, 255, 255, .5); box-shadow: 0 0 0 1px rgba(8, 12, 12, .3); transition: background .4s, transform .4s; }
 .tour-dots i.on { background: var(--accent); transform: scale(1.3); }
 .media-live.sim { color: #ecd9a4; border-color: rgba(236, 217, 164, .32); }
