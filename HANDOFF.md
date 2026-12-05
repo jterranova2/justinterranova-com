@@ -28,13 +28,15 @@ When you add a page: give it a title with "Justin Terranova", a description unde
 
 Tool and report names on the work page, resume and home are generic: Load List Recon, Fleet M&R system, job status lookup report, paving activity map. The crew analytics and trip calculator screens carry no company name, and the crew table uses Crew 01 to Crew 34. Keep it that way in any new screen.
 
-## Painting photos (Dec 5, 2026, branch `painting-cleanup-preview`, not on main)
+## Current role samples (Dec 5, 2026)
+
+The work page's first tools group, `#tools-now` ("Current role"), shows sample builds of the kinds of reports Justin makes at his current job, made from scratch with invented data, names and places. They are not copies of company reports, and the heading stays generic (no employer name). Live: ops scorecard, invoice check (Excel + VBA), accrual review, cost drivers, accrual model (`assets/work/sample-*.webp`, plates 2400x1500, thumbs 1100 and 2200). Sources and generators are private in the project folder (`work-visuals/current-job-private/v3/`). Held back after the risk review because they were too close to the originals: field activity map, its data model, PO spend health. Any new sample needs a fresh risk review against the private v2 recreations before it goes live. The lightbox caption for this group comes from `data-lb` on the group.
+
+## Painting photos (Dec 5, 2026)
 
 - The eight gallery photos in `creative/art/` (lg and sm) are cleaned up: denoise, even lighting and white balance, levels, light sharpening. No repainting; brushwork and composition are his. Same sizes and names; page refs carry `?v=2` to bust caches.
 - Source was the site's own images. His full-size originals live in his Google Photos album and could not be downloaded from the cloud session, so no upscaling yet. A sharper pass needs those originals.
-- `creative/art/scarf-options/` holds the self-portrait with the unfinished scarf filled in by code (cream, charcoal, rust). Not his brushwork, not linked from any page. If one goes on the site, its caption must say the scarf was finished digitally, and the original stays shown too.
-- Before/after sheets: `/mnt/project-files/portfolio/paintings/`.
-- To publish: Justin's yes in his own words plus a fresh-context risk review, then merge to `main`.
+- Self-portrait: the gallery shows `art/08-self-scarf-*.jpg`, where the unfinished scarf was filled in by code in charcoal gray (Justin's pick), following his pencil folds. Not his brushwork, so the caption and the lightbox note (`data-note`) say "Scarf finished digitally". Keep that label wherever this version appears. The original unfinished photo stays in the repo as `art/08-self-*.jpg`. Cream and rust options and before/after sheets are in `/mnt/project-files/portfolio/paintings/`.
 
 ## Waiting on Justin's accounts
 
