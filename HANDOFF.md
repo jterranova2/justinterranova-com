@@ -11,7 +11,7 @@ Justin Terranova's portfolio: Data and AI Architect. Plain HTML, CSS and a littl
 - Facts only from the site, the resume and Justin's own words. Resume, LinkedIn and this site stay in sync.
 - No confidential or internal data from any employer, including internal tool, report or system names. Work screens are recreations with made-up data and generic names.
 - No "hire me" or services wording.
-- Anything going public gets a fresh-context risk review first, and Justin's yes before it goes live.
+- Anything going public gets a fresh-context risk review first. Since Dec 5, 2026 (Justin's call), a change that passes that review goes live without a separate yes.
 
 ## SEO (Dec 5, 2026)
 
@@ -23,6 +23,18 @@ Justin Terranova's portfolio: Data and AI Architect. Plain HTML, CSS and a littl
 - Sitemap: adds `/projects/work/`, drops `/sjc/`. Redirect stubs (`about.html`, `skills.html`, `portfolio.html`) canonical to `/`. `ufo/`, `ask/`, `names/`, `captive/` are noindex.
 
 When you add a page: give it a title with "Justin Terranova", a description under 160 characters, a canonical, Open Graph tags, JSON-LD pointing at the Person `@id`, and add it to `sitemap.xml`.
+
+## Experience line (Dec 5, 2026)
+
+Justin asked for his 20+ years across industries to come through, so visitors see someone who has run operations, not a beginner. His first role on the resume starts in 2006, so "over 20 years" holds. Where it shows:
+
+- Home hero: "Over 20 years inside operations, from shipping to utilities. Now I build the data and AI systems they run on, designed with an artist's eye, so the numbers tell a story people can act on." The artist's-eye line is Justin's own wording; keep it.
+- Home: meta description, Person description, results lede, and the Experience paragraph under the headshot ("Over 20 years in, I know how an operation actually runs before I touch its data, so what I build fixes the real problem").
+- Resume summary: "In over 20 years across five industries, the pattern has always been the same" and "I've run operations myself, so I build for the problem the business actually has, not just the report it asked for."
+- Work page: hero line, share description and timeline title.
+- Ask Justin's data: a `years` record and an intent for "how many years", "how experienced", "is he senior" questions (not AI-only or employer-specific ones).
+
+Write it as "over 20 years" in sentences and "20+ years" only where space is tight. Don't call it 20 years in AI or in BI.
 
 ## Work screens (Dec 5, 2026)
 

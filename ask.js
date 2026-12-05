@@ -44,13 +44,15 @@
     { id: "ai-skills", src: "Skills", tags: "ai agents coding mcp copilot prompt llm multi agent orchestration",
       say: "On AI he works with AI coding agents, including several running at once on one project, MCP tool integrations, Microsoft Copilot and prompt design, with LLM features running in production." },
     { id: "offer", src: "Summary · Home and resume", tags: "offer bring value hire company summary overview strengths best",
-      say: "He builds the data foundation a business runs on, and the tools on top of it: the data model, dashboards people trust, automation that removes manual work, and AI that answers from the data. He has done it inside the operations he ran for twenty years, in logistics, manufacturing, events, software and construction services, and today he is Lead BI Developer and Data Model Architect at PG&E." },
+      say: "He builds the data foundation a business runs on, and the tools on top of it: the data model, dashboards people trust, automation that removes manual work, and AI that answers from the data. He has spent over 20 years inside operations, in logistics, manufacturing, events, software and construction services, building his own tools along the way, and today he is Lead BI Developer and Data Model Architect at PG&E." },
     { id: "proof", src: "Results", tags: "results proof impact numbers savings achievements",
       say: "The results are measured: load-list errors down 88% at MSC, saving about $2.3M a year; inventory accuracy from 75% to 99% at CEVA; monthly labor cost down 35% at Stuart Event Rentals; fleet maintenance down 16%, over $3M; and route compliance from 92% to 98% at United Site Services." },
     { id: "edge", src: "Experience and projects", tags: "different unique stand out edge strengths why",
       say: "What sets him apart: he has run the operations himself, leading teams of up to 250+ people, so he builds for the people who use the numbers. He works across the whole path, from messy source data to the reports and AI on top, and on his own time he builds AI apps, a live airport map and a shared 3D world." },
     { id: "fit", src: "Experience · titles held", tags: "roles fit job position title suited",
       say: "Roles that match his record: Data and AI Architect, lead BI developer and data model architect (his role at PG&E now), analytics and reporting lead, and operations or program leadership where data is the lever. He has held operations manager, director of operations and senior program manager roles." },
+    { id: "years", src: "Experience · 2006 to now", tags: "years experience long career decades senior seniority seasoned since 2006 background industries",
+      say: "He has over 20 years of experience, since 2006, across logistics and shipping, manufacturing, events, software and utility construction services. He has run operations himself, as an operations manager, director of operations and branch manager, so he builds for the problem the business actually has." },
     { id: "edu", src: "Skills · Education", tags: "education degree college school certification certificate course",
       say: "He has a Bachelor of Arts from Washington College, plus Power BI Desktop for Business Intelligence (Udemy, 2024), Dale Carnegie, OSHA 10 and Vistage." }
   ];
@@ -66,6 +68,7 @@
   ];
 
   var INTENTS = [
+    { test: { test: function (t) { return /(how many years|years of experience|years in (the )?(industry|operations)|how long (has|have) (he|you) (been working|worked|been in)|\bdecades?\b|how experienced|experience level|level of experience|is he (a )?(senior|junior|seasoned)\b|how senior|seniority|entry.level)/.test(t) && !TOPIC.test(t) && !/(\bai\b|llm|copilot|agent|artificial|\bbi\b|data|analytic|report|model|architect|develop|cod(e|ing)|program|software|manag|team|lead|\bled\b|executive)/.test(t); } }, lead: "Over 20 years, since 2006.", ids: ["years", "proof"] },
     { test: /(snow ?globe|snow ?valley|soul ?globe|metaverse|webxr|multiplayer)/, lead: "Yes. It's called Soulglobe.", ids: ["snowvalley"] },
     { test: /(\bquest\b|\bvr\b|virtual reality|headset|3d world|virtual world|three\.?js)/, lead: "Yes, two of them: Soulglobe and The Midway.", ids: ["snowvalley", "midway"] },
     { test: /(midway|world.?s fair|1893|ferris|historical sim)/, lead: "Yes. It's called The Midway.", ids: ["midway"] },
