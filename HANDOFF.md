@@ -44,6 +44,7 @@ Justin picked the tile grid sketch to condense "Selected results", mostly for ph
 - Each result is a tile: big number, title, source. Tapping it opens the story in place (`<details name="results">`, one open at a time) and the open tile spans the full row. Text, figures and sources are word for word what the cards had; only the order changed (source above the story) plus one hint line under the lede.
 - Grid: 3 columns above 640px (CEVA lead and route compliance span 2), 2 columns on phones (lead spans 2). `grid-auto-flow: dense` keeps the gap at the end of the grid when a tile opens, at the cost of a neighbor moving up while it's open. Removing `dense` leaves a hole mid-grid instead.
 - Numbers count up when they scroll in (`data-count`, `data-from` in `script.js`). A figure is reset only just before it enters the screen, screen readers get a hidden copy of the real value, print settles every figure and opens every story, and reduced motion skips it. No JavaScript means static numbers and working tiles.
+- The count-up runs on `setTimeout` (not `requestAnimationFrame`) and its observers are named `seenIO` and `nearIO`. Don't name new top-level vars in `script.js` `run`: the How I work block's `var run = function` shares the same function scope and once overwrote the observer, which left figures stuck at their start value.
 - Passed a fresh risk review (`/mnt/project-files/portfolio/review/results-tiles-risk-review.md`); its count-up fix is applied. Before/after shots: `results-tiles-*` in the same folder.
 
 ## Work screens (Dec 5, 2026)
