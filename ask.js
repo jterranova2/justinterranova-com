@@ -72,7 +72,7 @@
     { test: /(\bsjc\b|san jos)/, lead: "Yes, a live model of San Jos\u00e9 airport.", ids: ["sjc", "ewr"] },
     { test: /(newark|\bewr\b|airport|airplane|\bplanes?\b)/, lead: "Yes, a live model of Newark airport.", ids: ["ewr"] },
     { test: /(cost|sav|cut|money|\$|budget|expens)/, lead: "Yes, more than once, and by a lot.", ids: ["msc-load", "msc-fleet", "ceva", "stuart"] },
-    { test: /(audio|mastering|mixing|scoring|music|sound)/, lead: "Yes, it's in his skills.", ids: ["skills"] },
+    { test: /(audio|mastering|mixing|music|scoring (music|films?|games?)|film scor)/, lead: "Yes, it's in his skills.", ids: ["skills"] },
     { test: /(graphic|web ?design|web ?app|website)/, lead: "Yes, it's in his skills.", ids: ["skills", "soulflake"] },
     { test: /(\bai\b|llm|copilot|gpt|machine|agent|artificial)/, lead: "Yes. He builds with AI at work and in his own projects.", ids: ["pge-ai", "soulflake", "tinker"] },
     { test: /(team|lead|led|manage|people|staff|report)/, lead: "Yes, from warehouse floors to developer teams.", ids: ["ceva-team", "uss", "peaxy"] },
