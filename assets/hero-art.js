@@ -17,7 +17,7 @@
   const FILL = 'rgba(5,7,8,0.94)', RIM = 'rgba(143,245,207,0.18)';
   let W = 0, H = 0, u = 1, k = 1, y0 = 0, dpr = 1, phone = false;
   let stops = {}, knots = [], strands = [], comets = [], running = false, seen = true, raf = 0, lastDraw = 0;
-  let lite = false, cost = 0, frames = 0, ready = false, glow = 0;
+  let lite = false, gaveUp = false, cost = 0, frames = 0, ready = false, glow = 0;
 
   const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -138,7 +138,12 @@
     poly([P('tent', 0, 0), P('tent', 6, 26), P('tent', 30, 64), P('tent', 60, 44), P('tent', 90, 64), P('tent', 114, 26), P('tent', 120, 0)]);
     line('tent', [[30, 64], [30, 76]], 1.2 * k + 0.4);
     line('tent', [[90, 64], [90, 76]], 1.2 * k + 0.4);
-    line('tent', [[22, 0], [22, 22], [98, 22], [98, 0]], 1, 'rgba(143,245,207,0.10)');
+    // scalloped valance along the eave and a doorway, so it reads as a tent
+    const sc = [];
+    for (let i = 0; i <= 12; i++) sc.push([6 + i * 9, i % 2 ? 22 : 26]);
+    line('tent', sc, 1, 'rgba(143,245,207,0.28)');
+    line('tent', [[48, 0], [60, 20], [72, 0]], 1, 'rgba(143,245,207,0.22)');
+    for (const px of [30, 90]) poly([P('tent', px, 76), P('tent', px + 9, 73), P('tent', px, 70)], 'rgba(143,245,207,0.45)', null);
   }
   function drawTruck() {
     poly([P('truck', 0, 8), P('truck', 0, 54), P('truck', 74, 54), P('truck', 74, 8)]);
@@ -153,7 +158,8 @@
   function drawTower(time) {
     const w = Math.max(1.2, 3.2 * k);
     line('tower', [[2, 0], [31, 204]], w, FILL); line('tower', [[68, 0], [39, 204]], w, FILL);
-    line('tower', [[2, 0], [31, 204]], 1, RIM); line('tower', [[68, 0], [39, 204]], 1, RIM);
+    const TR = phone ? 'rgba(143,245,207,0.42)' : 'rgba(143,245,207,0.26)';
+    line('tower', [[2, 0], [31, 204]], phone ? 1.2 : 1, TR); line('tower', [[68, 0], [39, 204]], phone ? 1.2 : 1, TR);
     line('tower', [[31, 204], [35, 236], [39, 204]], Math.max(1, 2 * k), FILL);
     // lattice between the legs
     const zig = [];
@@ -161,12 +167,12 @@
       const f = i / 12, y = f * 204, xl = lerp(2, 31, f), xr = lerp(68, 39, f);
       zig.push(i % 2 ? [xl, y] : [xr, y]);
     }
-    line('tower', zig, 0.8, 'rgba(143,245,207,0.13)');
+    line('tower', zig, phone ? 1 : 0.8, phone ? 'rgba(143,245,207,0.3)' : 'rgba(143,245,207,0.16)');
     // cross arms, with insulators hanging at the tips
     line('tower', [[-26, 170], [96, 170]], Math.max(1.2, 2.6 * k), FILL);
-    line('tower', [[-26, 170], [96, 170]], 0.8, RIM);
+    line('tower', [[-26, 170], [96, 170]], phone ? 1.1 : 0.8, TR);
     line('tower', [[-10, 200], [80, 200]], Math.max(1, 2 * k), FILL);
-    line('tower', [[-10, 200], [80, 200]], 0.8, RIM);
+    line('tower', [[-10, 200], [80, 200]], phone ? 1.1 : 0.8, TR);
     for (const ix of [-24, 94]) line('tower', [[ix, 170], [ix, 160]], Math.max(1, 1.6 * k), 'rgba(143,245,207,0.3)');
     // red beacon on top
     const a = 0.35 + 0.55 * Math.max(0, Math.sin(time * 1.7));
@@ -275,7 +281,7 @@
       cost = cost * 0.9 + (performance.now() - t0) * 0.1; frames++;
       if (frames > 24 && cost > 14) {
         if (!lite) { lite = true; frames = 0; cost = 0; layout(); }
-        else { stop(); frame(t); return; }
+        else { gaveUp = true; stop(); frame(t); return; }
       }
     }
     raf = requestAnimationFrame(tick);
@@ -283,7 +289,7 @@
 
   function start() {
     if (still.matches) { running = false; comets.forEach((c, i) => { c.p = [1.6, 3.4, 4.6, 2.5][i] || 2; }); glow = 0.5; frame(12); return; }
-    if (running || !ready || !seen || document.hidden) return;
+    if (running || gaveUp || !ready || !seen || document.hidden) return;
     running = true; lastDraw = 0;
     raf = requestAnimationFrame(tick);
   }
