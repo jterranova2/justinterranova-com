@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=44" />
+  <link rel="stylesheet" href="styles.css?v=45" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="canonical" href="https://www.justinterranova.com/" />
@@ -237,49 +237,85 @@
           <p class="sec-num">01</p>
           <h2 id="results-h">Selected results</h2>
           <p class="sec-lede">Seven results from over 20 years in operations. The starting point was always the same: messy data, a weekly report built by hand, and numbers nobody trusted.</p>
+          <p class="sec-hint">Open any tile for the story behind the number.</p>
         </header>
         <ol class="results">
           <li class="r-lead">
-            <p class="r-fig">75% <span class="r-arrow" aria-hidden="true">&rarr;</span><span class="sr"> to </span> 99%</p>
-            <h3>Inventory accuracy</h3>
-            <p>On the Tesla Model 3 contract. Monthly variance went from over $300k to under $5k, with no line-down events.</p>
-            <p class="r-src">CEVA Logistics</p>
+            <details name="results">
+              <summary>
+                <span class="r-fig">75% <span class="r-arrow" aria-hidden="true">&rarr;</span><span class="sr"> to </span> <span data-count="99" data-from="75">99</span>%</span>
+                <h3>Inventory accuracy</h3>
+                <span class="r-src">CEVA Logistics</span>
+                <span class="r-more" aria-hidden="true"></span>
+              </summary>
+              <p class="r-story">On the Tesla Model 3 contract. Monthly variance went from over $300k to under $5k, with no line-down events.</p>
+            </details>
           </li>
           <li>
-            <p class="r-fig"><span class="r-sign">&minus;</span>43%</p>
-            <h3>Invoice processing time</h3>
-            <p>For a three-person team, with an invoice reconciliation tool I built in Excel and VBA that also captures more vendor discounts.</p>
-            <p class="r-src">Utility, construction services</p>
+            <details name="results">
+              <summary>
+                <span class="r-fig"><span class="r-sign">&minus;</span><span data-count="43">43</span>%</span>
+                <h3>Invoice processing time</h3>
+                <span class="r-src">Utility, construction services</span>
+                <span class="r-more" aria-hidden="true"></span>
+              </summary>
+              <p class="r-story">For a three-person team, with an invoice reconciliation tool I built in Excel and VBA that also captures more vendor discounts.</p>
+            </details>
           </li>
           <li>
-            <p class="r-fig"><span class="r-sign">&minus;</span>15%</p>
-            <h3>Labor cost</h3>
-            <p>Dashboards I built with the executive team showed where the hours were going.</p>
-            <p class="r-src">Peaxy, Inc.</p>
+            <details name="results">
+              <summary>
+                <span class="r-fig"><span class="r-sign">&minus;</span><span data-count="15">15</span>%</span>
+                <h3>Labor cost</h3>
+                <span class="r-src">Peaxy, Inc.</span>
+                <span class="r-more" aria-hidden="true"></span>
+              </summary>
+              <p class="r-story">Dashboards I built with the executive team showed where the hours were going.</p>
+            </details>
           </li>
           <li>
-            <p class="r-fig"><span class="r-sign">&minus;</span>35%</p>
-            <h3>Monthly labor cost</h3>
-            <p>From a weekly planning system, an automated labor forecast and a load-list calculator I built.</p>
-            <p class="r-src">Stuart Event Rentals</p>
+            <details name="results">
+              <summary>
+                <span class="r-fig"><span class="r-sign">&minus;</span><span data-count="35">35</span>%</span>
+                <h3>Monthly labor cost</h3>
+                <span class="r-src">Stuart Event Rentals</span>
+                <span class="r-more" aria-hidden="true"></span>
+              </summary>
+              <p class="r-story">From a weekly planning system, an automated labor forecast and a load-list calculator I built.</p>
+            </details>
           </li>
           <li>
-            <p class="r-fig"><span class="r-sign">&minus;</span>88%</p>
-            <h3>Load-list errors</h3>
-            <p>About $2.3M a year saved, with a reconciliation automation I designed and built.</p>
-            <p class="r-src">MSC, vessel reconciliation</p>
+            <details name="results">
+              <summary>
+                <span class="r-fig"><span class="r-sign">&minus;</span><span data-count="88">88</span>%</span>
+                <h3>Load-list errors</h3>
+                <span class="r-src">MSC, vessel reconciliation</span>
+                <span class="r-more" aria-hidden="true"></span>
+              </summary>
+              <p class="r-story">About $2.3M a year saved, with a reconciliation automation I designed and built.</p>
+            </details>
           </li>
           <li>
-            <p class="r-fig"><span class="r-sign">&minus;</span>16%</p>
-            <h3>Fleet maintenance cost</h3>
-            <p>Over $3M saved across a national equipment operation, through data automation and new procedures.</p>
-            <p class="r-src">MSC, equipment operations</p>
+            <details name="results">
+              <summary>
+                <span class="r-fig"><span class="r-sign">&minus;</span><span data-count="16">16</span>%</span>
+                <h3>Fleet maintenance cost</h3>
+                <span class="r-src">MSC, equipment operations</span>
+                <span class="r-more" aria-hidden="true"></span>
+              </summary>
+              <p class="r-story">Over $3M saved across a national equipment operation, through data automation and new procedures.</p>
+            </details>
           </li>
-          <li>
-            <p class="r-fig">92% <span class="r-arrow" aria-hidden="true">&rarr;</span><span class="sr"> to </span> 98%</p>
-            <h3>Route compliance</h3>
-            <p>Across 10,000+ services a week, with seven months and zero safety incidents.</p>
-            <p class="r-src">United Site Services</p>
+          <li class="r-wide">
+            <details name="results">
+              <summary>
+                <span class="r-fig">92% <span class="r-arrow" aria-hidden="true">&rarr;</span><span class="sr"> to </span> <span data-count="98" data-from="92">98</span>%</span>
+                <h3>Route compliance</h3>
+                <span class="r-src">United Site Services</span>
+                <span class="r-more" aria-hidden="true"></span>
+              </summary>
+              <p class="r-story">Across 10,000+ services a week, with seven months and zero safety incidents.</p>
+            </details>
           </li>
         </ol>
         <article class="wk-strip">
@@ -570,7 +606,7 @@
   </footer>
   <script src="tinker.js?v=2" defer></script>
   <script src="ask.js?v=23" defer></script>
-  <script src="script.js?v=10" defer></script>
+  <script src="script.js?v=11" defer></script>
   <script src="assets/hero-art.js?v=6" defer></script>
   <script src="assets/tiles.js?v=4" defer></script>
 </body>
