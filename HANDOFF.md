@@ -19,6 +19,7 @@ Justin Terranova's portfolio: Data and AI Architect. Plain HTML, CSS and a littl
 - Work page (`projects/work/`): title "Reconciliation tools and data systems · Justin Terranova", CollectionPage JSON-LD, alt text that starts with each tool's generic name.
 - Resume: ProfilePage JSON-LD. Project pages: CreativeWork JSON-LD with Justin as creator.
 - Creative: canonical, Open Graph, share card `assets/share/creative.jpg`.
+- Creative is paintings only since Dec 6, 2026 (Justin: "Leave paintings only"). The music list, its nav link and music wording on the page and the homepage tile are gone. No audio files were ever in the repo (the players were SoundCloud embeds); the unused player code stays in `creative.js`.
 - `sjc/`: canonical and og:url point to `https://liveminiatures.com/sjc/` (Live Miniatures owns SJC). EWR stays canonical here at `/ewr/`.
 - Sitemap: adds `/projects/work/`, drops `/sjc/`. Redirect stubs (`about.html`, `skills.html`, `portfolio.html`) canonical to `/`. `ufo/`, `ask/`, `names/`, `captive/` are noindex.
 

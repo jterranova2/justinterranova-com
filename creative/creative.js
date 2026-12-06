@@ -1,4 +1,4 @@
-// Creative work page: a larger view for each painting, and SoundCloud players that load only when pressed.
+// Creative work page: a larger view for each painting. (The music list was taken off the page on Dec 6, 2026 at Justin's ask; the player code below stays unused until tracks come back.)
 (function () {
   var lb = document.getElementById("lb");
   if (lb && lb.showModal) {
