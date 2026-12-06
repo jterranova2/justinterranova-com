@@ -1133,3 +1133,15 @@ h2 { font: 600 clamp(2rem, 1.5rem + 1.8vw, 3rem)/1.05 var(--serif); letter-spaci
   .tn-old { grid-column: 1 / -1; }
   .tn-head { margin-bottom: 12px; }
 }
+
+/* Tinker card: the camera head looks around (left, center, right, rest) with a dashed view cone */
+.rig-look .rig-head { animation: rig-look 8s ease-in-out infinite; transform-origin: 50% 118%; }
+.rig-cone { position: absolute; left: 50%; bottom: 97%; width: 120%; height: auto; transform: translateX(-50%); overflow: visible; pointer-events: none; }
+.rig-cone .fan { fill: rgba(143, 245, 207, .07); stroke: none; }
+.rig-cone .edge { fill: none; stroke: var(--face); stroke-width: 3; stroke-dasharray: 7 7; stroke-linecap: round; opacity: .8; animation: rig-scan 1.2s linear infinite; }
+.rig-lens { position: absolute; z-index: 3; left: 50%; top: 0; width: 9%; aspect-ratio: 1; transform: translate(-50%, -45%); border-radius: 50%; background: #04080a; box-shadow: 0 0 0 2px var(--face), 0 0 10px rgba(143, 245, 207, .45); }
+@keyframes rig-look { 0%, 10% { transform: rotate(0deg); } 22%, 34% { transform: rotate(-24deg); } 46%, 52% { transform: rotate(0deg); } 64%, 76% { transform: rotate(24deg); } 88%, 100% { transform: rotate(0deg); } }
+@keyframes rig-scan { to { stroke-dashoffset: -14; } }
+.build .card-pic:has(.rig-look) { padding: 12px; place-items: end center; }
+.build .card-pic .rig-look { width: 34%; max-width: 140px; margin-bottom: 1%; }
+@media (prefers-reduced-motion: reduce) { .rig-look .rig-head, .rig-cone .edge { animation: none; } }

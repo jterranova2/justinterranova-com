@@ -8,6 +8,9 @@
   var FACE = '<div class="tk-phone"><div class="tk-screen m-talk"><i class="tk-brow l"></i><i class="tk-brow r"></i>' +
     '<i class="tk-eye l"><b></b></i><i class="tk-eye r"><b></b></i><span class="tk-mouth">' + bars + "</span></div></div>";
 
+  // data-look: a lens and a dashed view cone ride on the head, so the turn reads as a camera looking around.
+  var CONE = '<svg class="rig-cone" viewBox="0 0 200 64" aria-hidden="true" focusable="false"><path class="fan" d="M100 64 L22 4 Q100 -8 178 4 Z"/><path class="edge" d="M100 64 L22 4 M100 64 L178 4"/></svg><i class="rig-lens" aria-hidden="true"></i>';
+
   function body(ghost) {
     var h = ghost ? 372 : 284;
     return '<svg class="rig-body" viewBox="0 0 400 ' + h + '" aria-hidden="true" focusable="false">' +
@@ -25,11 +28,12 @@
   }
 
   document.querySelectorAll("[data-rig]").forEach(function (el, k) {
-    var ghost = el.hasAttribute("data-ghost"), pick = el.hasAttribute("data-moods");
+    var ghost = el.hasAttribute("data-ghost"), pick = el.hasAttribute("data-moods"), look = el.hasAttribute("data-look");
     el.classList.add("rig");
+    if (look) el.classList.add("rig-look");
     el.setAttribute("role", "img");
-    el.setAttribute("aria-label", "Tinker, drawn in the browser: an iPhone showing its bold-brows face with mint pill eyes and a bouncing bar mouth, held by a motorized gimbal on a small tripod" + (ghost ? ", with a dashed outline of a wheeled base" : ""));
-    el.innerHTML = '<div class="rig-head">' + FACE + "</div>" + body(ghost) +
+    el.setAttribute("aria-label", "Tinker, drawn in the browser: an iPhone showing its bold-brows face with mint pill eyes and a bouncing bar mouth, held by a motorized gimbal on a small tripod" + (ghost ? ", with a dashed outline of a wheeled base" : "") + (look ? ". Its camera head turns on the gimbal to look left and right, with a dashed cone showing what it sees" : ""));
+    el.innerHTML = '<div class="rig-head">' + (look ? CONE : "") + FACE + "</div>" + body(ghost) +
       (pick ? '<ul class="rig-moods" aria-label="Pick a mood">' + MOODS.map(function (m) { return '<li><button type="button" data-m="' + m[0] + '" aria-pressed="false">' + m[1] + "</button></li>"; }).join("") + "</ul>" : "");
     var screen = el.querySelector(".tk-screen"), i = k % MOODS.length, auto = true, timer;
     var label = el.parentNode.querySelector("[data-mood-label]");
