@@ -1145,3 +1145,16 @@ h2 { font: 600 clamp(2rem, 1.5rem + 1.8vw, 3rem)/1.05 var(--serif); letter-spaci
 .build .card-pic:has(.rig-look) { padding: 12px; place-items: end center; }
 .build .card-pic .rig-look { width: 34%; max-width: 140px; margin-bottom: 1%; }
 @media (prefers-reduced-motion: reduce) { .rig-look .rig-head, .rig-cone .edge { animation: none; } }
+
+/* Banner pass (Dec 6): less dead space, a clear first action, calmer strips */
+.hero-stage { padding-block: clamp(56px, 7vw, 104px) clamp(72px, 8vw, 120px); }
+.hero .sectors { padding: 13px 0; font-size: 12px; letter-spacing: .05em; color: var(--muted); column-gap: 26px; }
+.hero .sectors li:not(.k) { color: var(--ink-2); }
+.hero .sectors .k { color: var(--accent); }
+@media (max-width: 760px) {
+  .hero-stage { padding-block: 40px 196px; }
+  .hz-art { height: 228px; }
+  .hero .hero-act { gap: 12px; }
+  .hero .hero-act a { flex: 1 1 auto; justify-content: center; }
+  .hero .sectors { font-size: 11.5px; letter-spacing: .04em; column-gap: 16px; row-gap: 2px; padding: 12px 0; }
+}
