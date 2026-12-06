@@ -71,3 +71,11 @@ The work page's first tools group, `#tools-now` ("Current role"), shows sample b
 - Live since Dec 5 ~1:10 AM PT on Justin's yes (merge 2af9ff7), after `lm_creator.sql` ran. The footer also links "Privacy" to liveminiatures.com/about/#visits; keep both when the build is replaced.
 - The Newark page is a build from the EWR source. Whoever copies a new build into `ewr/` keeps that line.
 - Only `/ewr/` is counted on this site. t.js does nothing on other pages here.
+
+## Newark live map SEO (Dec 6, 2026)
+- Goal: the Newark map is easy to find in search and credits Justin.
+- Main page for those searches: `https://www.justinterranova.com/ewr/` (canonical to itself). `liveminiatures.com/ewr/` still names itself canonical, so the two compete until the Live Miniatures repo points its `/ewr/` canonical here. That repo is not edited from this one.
+- `ewr/index.html` head now has a marked SEO block: keyword title, description, og:site_name and image alt, JSON-LD (WebPage + WebApplication "EWR Miniature" about the Airport EWR/KEWR, creator `#person`). The card intro names the airport and says it's independent, the credit links to the homepage (`target="_top"`, it may sit in an iframe), and the noscript text links the case study.
+- Whoever copies a new Newark build into `ewr/` keeps that SEO block, intro, credit link and noscript text, along with the visit counter line.
+- Internal links: homepage Live Miniatures tile footer "Newark live map", case study button "Open the Newark live map", work page card.
+- Wording rules: say independent, not for navigation and not affiliated with the Port Authority or any airline; never "official"; no keyword stuffing.
