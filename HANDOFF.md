@@ -37,6 +37,15 @@ Justin asked for his 20+ years across industries to come through, so visitors se
 
 Write it as "over 20 years" in sentences and "20+ years" only where space is tight. Don't call it 20 years in AI or in BI.
 
+## Selected results tiles (Dec 6, 2026)
+
+Justin picked the tile grid sketch to condense "Selected results", mostly for phones. Sketches: `/mnt/project-files/portfolio/review/results-sketch-*.png`.
+
+- Each result is a tile: big number, title, source. Tapping it opens the story in place (`<details name="results">`, one open at a time) and the open tile spans the full row. Text, figures and sources are word for word what the cards had; only the order changed (source above the story) plus one hint line under the lede.
+- Grid: 3 columns above 640px (CEVA lead and route compliance span 2), 2 columns on phones (lead spans 2). `grid-auto-flow: dense` keeps the gap at the end of the grid when a tile opens, at the cost of a neighbor moving up while it's open. Removing `dense` leaves a hole mid-grid instead.
+- Numbers count up when they scroll in (`data-count`, `data-from` in `script.js`). A figure is reset only just before it enters the screen, screen readers get a hidden copy of the real value, print settles every figure and opens every story, and reduced motion skips it. No JavaScript means static numbers and working tiles.
+- Passed a fresh risk review (`/mnt/project-files/portfolio/review/results-tiles-risk-review.md`); its count-up fix is applied. Before/after shots: `results-tiles-*` in the same folder.
+
 ## Work screens (Dec 5, 2026)
 
 Tool and report names on the work page, resume and home are generic: Load List Recon, Fleet M&R system, job status lookup report, paving activity map. The crew analytics and trip calculator screens carry no company name, and the crew table uses Crew 01 to Crew 34. Keep it that way in any new screen.
