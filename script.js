@@ -24,31 +24,50 @@
     window.addEventListener("afterprint", function () {
       for (var k = 0; k < tiles.length; k++) { tiles[k].open = wasOpen[k] || false; tiles[k].setAttribute("name", "results"); }
     });
+    // Count-up: a figure is set back to its start only just before it scrolls into view, so print,
+    // readers and crawlers otherwise see the real number. Readers always get the real one.
     var nums = res.querySelectorAll("[data-count]");
     var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var settle = function (el) { el.setAttribute("data-done", "1"); el.textContent = el.getAttribute("data-count"); };
+    window.addEventListener("beforeprint", function () { for (var k = 0; k < nums.length; k++) settle(nums[k]); });
     if (nums.length && !calm && "IntersectionObserver" in window) {
       var count = function (el, delay) {
         var to = +el.getAttribute("data-count"), from = +(el.getAttribute("data-from") || 0), t0 = null, dur = 1100;
         var step = function (now) {
+          if (el.getAttribute("data-done")) return;
           if (t0 === null) t0 = now + delay;
           var p = Math.min(1, Math.max(0, (now - t0) / dur)), e = 1 - Math.pow(1 - p, 3);
           el.textContent = String(Math.round(from + (to - from) * e));
-          if (p < 1) requestAnimationFrame(step);
+          if (p < 1) requestAnimationFrame(step); else settle(el);
         };
         requestAnimationFrame(step);
       };
-      var seen = new IntersectionObserver(function (es) {
+      var run = new IntersectionObserver(function (es) {
         var n = 0;
         for (var k = 0; k < es.length; k++) {
           if (!es[k].isIntersecting) continue;
-          seen.unobserve(es[k].target);
-          count(es[k].target, 90 * n++);
+          run.unobserve(es[k].target);
+          if (es[k].target.getAttribute("data-primed")) count(es[k].target, 90 * n++);
         }
       }, { threshold: 0.6 });
-      for (var k = 0; k < nums.length; k++) {
-        nums[k].textContent = nums[k].getAttribute("data-from") || "0";
-        seen.observe(nums[k]);
-      }
+      var prime = new IntersectionObserver(function (es) {
+        for (var k = 0; k < es.length; k++) {
+          var el = es[k].target;
+          if (!es[k].isIntersecting) continue;
+          prime.unobserve(el);
+          // Only figures still below the screen get reset; anything already in view or above stays as it is.
+          if (es[k].boundingClientRect.top > window.innerHeight && !el.getAttribute("data-done")) {
+            var sr = document.createElement("span");
+            sr.className = "sr"; sr.textContent = el.getAttribute("data-count");
+            el.parentNode.insertBefore(sr, el);
+            el.setAttribute("aria-hidden", "true");
+            el.setAttribute("data-primed", "1");
+            el.textContent = el.getAttribute("data-from") || "0";
+          }
+          run.observe(el);
+        }
+      }, { rootMargin: "0px 0px 400px 0px" });
+      for (var k = 0; k < nums.length; k++) prime.observe(nums[k]);
     }
   }
 
