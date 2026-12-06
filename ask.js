@@ -49,8 +49,6 @@
       say: "The results are measured: load-list errors down 88% at MSC, saving about $2.3M a year; inventory accuracy from 75% to 99% at CEVA; monthly labor cost down 35% at Stuart Event Rentals; fleet maintenance down 16%, over $3M; and route compliance from 92% to 98% at United Site Services." },
     { id: "edge", src: "Experience and projects", tags: "different unique stand out edge strengths why",
       say: "What sets him apart: he has run the operations himself, leading teams of up to 250+ people, so he builds for the people who use the numbers. He works across the whole path, from messy source data to the reports and AI on top, and on his own time he builds AI apps, a live airport map and a shared 3D world." },
-    { id: "fit", src: "Experience · titles held", tags: "roles fit job position title suited",
-      say: "Roles that match his record: Data and AI Architect, lead BI developer and data model architect (his role at PG&E now), analytics and reporting lead, and operations or program leadership where data is the lever. He has held operations manager, director of operations and senior program manager roles." },
     { id: "years", src: "Experience · 2006 to now", tags: "years experience long career decades senior seniority seasoned since 2006 background industries",
       say: "He has over 20 years of experience, since 2006, across logistics and shipping, manufacturing, events, software and utility construction services. He has run operations himself, as an operations manager, director of operations and branch manager, so he builds for the problem the business actually has." },
     { id: "edu", src: "Skills · Education", tags: "education degree college school certification certificate course",
@@ -60,7 +58,6 @@
   // Questions people ask most, answered in a sentence that leads with the answer.
   var TOPIC = /(snow ?globe|soul ?globe|\bsjc\b|san jos|miniature|snow ?valley|metaverse|\bvr\b|newark|\bewr\b|airport|robot|tinker|soulflake|midway|world.?s fair|1893|power ?bi|\bdax\b|\bsql\b|dashboard|peaxy|stuart|\bmsc\b|ceva|united site|pg ?& ?e|\bpge\b|insight global|evergreen|budget|forecast|education|degree|college)/;
   var BROAD = [
-    { test: /(\brole|\bposition|\btitle|job (fit|for)|\bfit\b|suited|kind of (job|work|role)|where (would|does|could) he fit|what (job|jobs))/, lead: "He fits roles where data has to drive the business.", ids: ["fit", "offer", "proof"] },
     { test: /(different|unique|stand ?out|special|sets? (him )?apart|edge|compared|than other|over other|vs\.? other|candidates?|why (justin|him))/, lead: "He has run operations and built the systems behind them, which is rare.", ids: ["edge", "proof", "offer"] },
     { test: /(weakness|weak spot|downside|gaps?\b)/, lead: "His record lists results, not weaknesses. Here is where he is strongest.", ids: ["edge", "offer", "proof"] },
     { test: /(strength|strong|best at|good at|great at|excel|superpower|skill ?set|skills|talent)/, lead: "His strengths are clear in the record.", ids: ["edge", "offer", "proof"] },
