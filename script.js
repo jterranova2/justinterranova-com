@@ -42,19 +42,19 @@
         };
         tick();
       };
-      var run = new IntersectionObserver(function (es) {
+      var seenIO = new IntersectionObserver(function (es) {
         var n = 0;
         for (var k = 0; k < es.length; k++) {
           if (!es[k].isIntersecting) continue;
-          run.unobserve(es[k].target);
+          seenIO.unobserve(es[k].target);
           if (es[k].target.getAttribute("data-primed")) count(es[k].target, 90 * n++);
         }
       }, { threshold: 0.6 });
-      var prime = new IntersectionObserver(function (es) {
+      var nearIO = new IntersectionObserver(function (es) {
         for (var k = 0; k < es.length; k++) {
           var el = es[k].target;
           if (!es[k].isIntersecting) continue;
-          prime.unobserve(el);
+          nearIO.unobserve(el);
           // Only figures still below the screen get reset; anything already in view or above stays as it is.
           if (es[k].boundingClientRect.top > window.innerHeight && !el.getAttribute("data-done")) {
             var sr = document.createElement("span");
@@ -64,10 +64,10 @@
             el.setAttribute("data-primed", "1");
             el.textContent = el.getAttribute("data-from") || "0";
           }
-          run.observe(el);
+          seenIO.observe(el);
         }
       }, { rootMargin: "0px 0px 400px 0px" });
-      for (var k = 0; k < nums.length; k++) prime.observe(nums[k]);
+      for (var k = 0; k < nums.length; k++) nearIO.observe(nums[k]);
     }
   }
 
