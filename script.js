@@ -31,16 +31,16 @@
     var settle = function (el) { el.setAttribute("data-done", "1"); el.textContent = el.getAttribute("data-count"); };
     window.addEventListener("beforeprint", function () { for (var k = 0; k < nums.length; k++) settle(nums[k]); });
     if (nums.length && !calm && "IntersectionObserver" in window) {
+      // Timers, not animation frames: some renderers never run frames, and a figure must never stick at its start.
       var count = function (el, delay) {
-        var to = +el.getAttribute("data-count"), from = +(el.getAttribute("data-from") || 0), t0 = null, dur = 1100;
-        var step = function (now) {
+        var to = +el.getAttribute("data-count"), from = +(el.getAttribute("data-from") || 0), dur = 1100, t0 = Date.now() + delay;
+        var tick = function () {
           if (el.getAttribute("data-done")) return;
-          if (t0 === null) t0 = now + delay;
-          var p = Math.min(1, Math.max(0, (now - t0) / dur)), e = 1 - Math.pow(1 - p, 3);
+          var p = Math.min(1, Math.max(0, (Date.now() - t0) / dur)), e = 1 - Math.pow(1 - p, 3);
           el.textContent = String(Math.round(from + (to - from) * e));
-          if (p < 1) requestAnimationFrame(step); else settle(el);
+          if (p < 1) setTimeout(tick, 30); else settle(el);
         };
-        requestAnimationFrame(step);
+        tick();
       };
       var run = new IntersectionObserver(function (es) {
         var n = 0;
