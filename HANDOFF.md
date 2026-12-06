@@ -89,3 +89,11 @@ The work page's first tools group, `#tools-now` ("Current role"), shows sample b
 - Whoever copies a new Newark build into `ewr/` keeps that SEO block, intro, credit link and noscript text, along with the visit counter line.
 - Internal links: homepage Live Miniatures tile footer "Newark live map", case study button "Open the Newark live map", work page card.
 - Wording rules: say independent, not for navigation and not affiliated with the Port Authority or any airline; never "official"; no keyword stuffing.
+
+## Results tiles on phones (Dec 6, 2026)
+- On top of the live tile grid: at 640px and below, the "92% → 98%" figure sizes to its own tile (container query units, `min(2.1rem, 16.5cqi)`, 1.3rem fallback), so it never touches the tile edge at 320px. Source lines keep clear of the + button; "reconciliation" carries a soft hyphen (`&shy;`) so it breaks as "reconcil-iation" on narrow phones.
+- A separate local draft (branch `results-tiles`) showed every story inline; the live open-in-place tiles are shorter, so only the two phone fixes above came over. That branch is superseded; don't push it.
+
+## Tinker card animation (Dec 6, 2026, waiting on Justin's pick)
+- Goal: make clear the head is a camera on a gimbal, with the head visibly turning to look around. Three crude options were sketched (local only, not in the repo): A look around with a view cone, B follow a person with a viewfinder box, C name the parts (camera head, gimbal neck), then the head turns. Build only the one he picks, in `tinker.js` and the Tinker card.
+- Open fact: the site says the head is his old iPhone on a motorized gimbal; Justin mentioned an Insta360. Confirm the device before any wording names it.
