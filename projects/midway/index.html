@@ -47,6 +47,12 @@
     "inLanguage": "en"
   }
   </script>
+  <style>
+    .walk-sec { padding-block: clamp(40px, 6vw, 80px); }
+    .walk-video { max-width: 1120px; margin-inline: auto; }
+    .walk-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #070b14; }
+    .walk-demo { max-width: 1120px; margin: 14px auto 0; }
+  </style>
 </head>
 <body class="proj">
   <a class="skip" href="#main">Skip to content</a>
@@ -76,7 +82,6 @@
             <p class="hero-body">A recreation of the Midway Plaisance at the World's Columbian Exposition, on a desktop or in a VR headset. Join the line for the first Ferris Wheel, step into a car and ride it over the fair. Lamps are lit, talkers call from the doorways, and fairgoers in period dress talk about what they've seen.</p>
             <p class="status" aria-label="At a glance"><span>kind <b>personal project</b></span><span>made by <b>one person</b></span><span>runs on <b>desktop and VR</b></span></p>
             <div class="hero-act">
-              <span class="hero-where">PC demo and video walk coming soon</span>
               <a class="btn-ghost" href="#built">See how it's built</a>
             </div>
           </div>
@@ -93,6 +98,19 @@
           <li><b>20 min</b><span>for a full trip, as the 1893 handbook has it</span></li>
           <li><b>2</b><span>ways in: mouse and keyboard, or a VR headset</span></li>
         </ul>
+      </div>
+    </section>
+
+    <!-- Video walk -->
+    <section class="sec walk-sec" id="walk" aria-label="Video walk">
+      <div class="wrap">
+        <figure class="shot walk-video">
+          <video autoplay muted loop playsinline controls preload="metadata" poster="media/midway_walk_poster.jpg" width="1280" height="720" aria-label="A walk down the Midway, captured from the Unreal build">
+            <source src="media/midway_walk_web.mp4" type="video/mp4" />
+          </video>
+          <figcaption>A walk down the Midway, captured from the Unreal build.</figcaption>
+        </figure>
+        <p class="hero-where walk-demo">PC demo coming soon.</p>
       </div>
     </section>
 
@@ -228,7 +246,7 @@
   </footer>
   <script src="../../script.js?v=8" defer></script>
   <script>
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { var v = document.querySelector(".shot-video"); if (v) { v.removeAttribute("autoplay"); v.pause(); v.controls = true; } }
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { document.querySelectorAll(".shot-video, .walk-video video").forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); v.controls = true; }); }
   </script>
 </body>
 </html>
