@@ -4,36 +4,23 @@
 .hero-stage > .hero-harbor-veil { position:absolute; inset:0; pointer-events:none; z-index:-1; }
 .hero-stage > .hero-harbor { overflow:hidden; }
 .hero-harbor img, .hero-harbor svg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-.hero-harbor img { filter:brightness(.95) contrast(1.04) saturate(.91); }
+
 .hero-stage > .hero-harbor-veil {
   background: linear-gradient(90deg,#080d10 0%,#080d10e8 17%,#080d10a0 39%,#080d1033 63%,transparent 85%),
               linear-gradient(0deg,var(--bg) 0%,#080d1080 13%,transparent 38%);
 }
-.hero-harbor .mist { position:absolute; left:-12%; top:16%; width:115%; height:56%;
-  background:radial-gradient(ellipse at 35% 58%,#a5c9dd46 0,transparent 55%),radial-gradient(ellipse at 75% 40%,#a5c9dd33 0,transparent 60%);
-  filter:blur(18px); animation:hero-harbor-drift 26s ease-in-out infinite; opacity:.26;
-}
-.hero-harbor .mist.two { top:25%;height:43%;left:14%;animation-duration:34s;animation-delay:-9s;opacity:.18; }
 .hero-harbor .thread { fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke; }
 .hero-harbor .guide { stroke:#a8f7da;stroke-width:1;opacity:.34; }
 .hero-harbor .violet { stroke:#a896ef;stroke-width:.85;opacity:.32; }
 .hero-harbor .pulse { stroke:#c5ffeb;stroke-width:2.3;stroke-dasharray:7 93;animation:hero-harbor-pulse 12s linear infinite; }
 @keyframes hero-harbor-pulse { from { stroke-dashoffset:8; } to { stroke-dashoffset:-92; } }
-@keyframes hero-harbor-drift { 0%,100% { transform:translateX(-3%) scale(1); } 50% { transform:translateX(6%) scale(1.04); } }
 @media(max-width:760px) {
   .hero-stage > .hero-harbor { top:135px; }
+  .hero-harbor img { object-position:85% center; }
   .hero-stage > .hero-harbor-veil { background:linear-gradient(180deg,#071016fa 0%,#071016ed 26%,#071016a0 47%,transparent 75%,var(--bg) 100%); }
 }
 @media(prefers-reduced-motion:reduce) {
-  .hero-harbor .mist,.hero-harbor .pulse { animation:none; }
+  .hero-harbor .pulse { animation:none; }
   .hero-harbor .pulse { opacity:.6; }
 }
-
-/* Color the photograph beneath the animated threads and the text veil. */
-.hero-harbor::after {
-  content:""; position:absolute; inset:0; pointer-events:none;
-  background: radial-gradient(ellipse 35% 23% at 86% 52%, #ffd2a438, transparent),
-              linear-gradient(164deg, #6997bd38, #6688a61a 55%, transparent 78%);
-  mix-blend-mode:color;
-}
-.hero-harbor svg { z-index:1; }
+@media (max-width:360px) { .hero-stage > .hero-harbor { top:220px; } }
