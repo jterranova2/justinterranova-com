@@ -16,7 +16,7 @@
 @keyframes hero-harbor-pulse { from { stroke-dashoffset:8; } to { stroke-dashoffset:-100; } }
 @media(max-width:760px) {
   .hero-stage > .hero-harbor { top:135px; }
-  .hero-stage > .hero-harbor { --harbor-x:85%; }
+  .hero-stage > .hero-harbor { --harbor-x:100%; }
   .hero-stage > .hero-harbor-veil { background:linear-gradient(180deg,#071016fa 0%,#071016ed 26%,#071016a0 47%,transparent 75%,var(--bg) 100%); }
 }
 @media(prefers-reduced-motion:reduce) {
