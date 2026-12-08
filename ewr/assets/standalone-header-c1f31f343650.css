@@ -1,0 +1,14 @@
+/* Standalone Newark gets the site bar; Gallery frames already have it. */
+#ewr-site-head{display:none}
+html.ewr-standalone{--ewr-site-h:calc(40px + env(safe-area-inset-top))}
+.ewr-standalone #ewr-site-head{position:fixed;inset:0 0 auto;z-index:80;box-sizing:border-box;height:var(--ewr-site-h);padding:env(safe-area-inset-top) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;background:#0b0f10;color:#e7ded0;border-bottom:1px solid #1f2629;font:600 12px/1.25 system-ui,sans-serif}
+#ewr-site-head a{justify-self:start;min-height:40px;display:inline-flex;align-items:center;gap:7px;color:#f2c37b;text-decoration:none;white-space:nowrap}
+#ewr-site-head a:hover,#ewr-site-head a:focus-visible{text-decoration:underline}
+#ewr-site-head a:focus-visible{outline:2px solid #f2c37b;outline-offset:2px}
+#ewr-site-head .ewr-defined{white-space:nowrap;text-align:center}
+#ewr-site-head .ewr-mark{font-size:9px;line-height:1}
+#ewr-site-head .ewr-all{color:#bca986;font-size:10px;letter-spacing:.035em}
+html.ewr-standalone body #side,html.ewr-standalone body #side:has(#card:not(.open)){top:calc(var(--ewr-site-h) + 4px);max-height:calc(100dvh - var(--ewr-site-h) - 8px)}
+.ewr-standalone body:has(#tv:not([hidden])) #ewr-site-head{display:none}
+@media(max-width:620px){#ewr-site-head .ewr-all{display:none}}
+@media(max-width:419px){.ewr-standalone #ewr-site-head{grid-template-columns:auto minmax(0,1fr);font-size:11px}#ewr-site-head .ewr-defined{justify-self:end}}

@@ -1,3 +1,7 @@
+## Dec 7 PT - Standalone Newark navigation
+
+Opening Newark directly on this domain, including through the Gallery Full screen link, now shows the Live Miniatures header and an All Miniatures link. The local header is hidden inside an iframe to avoid duplicating the Gallery header. The existing map controls are offset below it on direct visits; map camera and Gallery wrapper are unchanged. Preserve the standalone stylesheet link, early frame detection and navigation markup when refreshing the deployed engine files.
+
 ## Dec 7 PT - Newark desktop runway framing
 
 The desktop default now faces the three terminals from the runway side with the paired runways prominent. The compass reset returns to this start. Mobile starts exactly as before. Camera source recipe bf4751f in the Newark runway-opening source worktree. Desktop loading art matches the new view; mobile loading art and live data are unchanged.
