@@ -1,0 +1,99 @@
+/* SF-style horizontal airport toolbars; the engine still owns every action and panel. */
+html body #side:has(#card:not(.open)) {
+  left:max(9px,env(safe-area-inset-left));right:max(9px,env(safe-area-inset-right));
+  top:calc(max(0px,env(safe-area-inset-top)) + 4px);width:auto;
+  grid-template-columns:minmax(0,1fr);gap:3px;align-items:start;pointer-events:none;zoom:1;
+}
+#side #card:not(.open) {
+  --paper:#152023;--raise:#1e292d;--ink:#f5f3e9;--soft:#bac9c5;
+  --hover:#304044;--press:#3c4a49;--line:#546668;--coral:#f4cb86;
+  grid-area:1/1;position:relative;display:grid;
+  grid-template-columns:auto auto minmax(0,1fr);
+  align-items:center;gap:4px 7px;padding:6px 8px;
+  border:1px solid #64727288;border-radius:12px;min-width:0;
+  background:#142023eb;color:var(--ink);backdrop-filter:blur(7px);
+  box-shadow:0 2px 10px #0713154d;pointer-events:auto;
+}
+.ready #side #card.fold:not(.open) {padding:6px 8px}
+#side #card:not(.open) header {
+  grid-column:1;grid-row:1;position:static;min-width:0;min-height:0;
+  display:flex;align-items:center;gap:5px;padding:0;
+}
+#side #card:not(.open) h1 {
+  flex:0 1 auto;min-width:0;margin:0 5px 0 1px;font-size:15px;
+  font-weight:750;line-height:20px;white-space:nowrap;
+}
+#side #card:not(.open) :is(#bar,#find,#pin,#ops,#menu button) {
+  min-width:0;width:auto;min-height:36px;height:auto;
+  box-sizing:border-box;margin:0;padding:0 9px;background:var(--raise);
+  color:var(--ink);border:1px solid var(--line);border-radius:7px;
+  font:650 12px/1.2 system-ui,sans-serif;white-space:nowrap;
+}
+#side #card:not(.open) :is(#bar,#ops) {display:flex;align-items:center;justify-content:center;gap:6px;flex:none}
+#side #card:not(.open) :is(#bar,#find,#pin,#ops,#menu button):is(:hover,:active){background:var(--hover)}
+#side #card:not(.open) :is(#bar,#find,#pin,#ops,#menu button):focus-visible {outline:2px solid var(--coral);outline-offset:1px}
+#side #card:not(.open) #bar::before,#side #card:not(.open) #menu button::after {content:none}
+#side #card:not(.open) #bar .menu-word{white-space:nowrap;font-size:12px}
+#side #card:not(.open) #bar .live {
+  position:static;visibility:visible;display:flex;align-items:center;gap:4px;
+  color:var(--soft);font-size:10.5px;font-weight:600;line-height:14px;
+}
+#side #card:not(.open) :is(#bar .live:empty,#bar .rw,#intro,#ops b,#ops span) {display:none}
+#side #card:not(.open) #bar i{flex:none;width:7px;height:7px;margin:-3px 1px 0;border-width:0 1.75px 1.75px 0;transform:rotate(45deg)}
+#side #card:not(.open):not(.fold) #bar i{transform:translateY(3px) rotate(-135deg)}
+#side #card:not(.open) #find {display:grid;order:2;width:36px;padding:0;place-items:center}
+#side #card:not(.open) #pin {display:grid;width:36px;padding:0;place-items:center}
+#side #card:not(.open) #pin[aria-pressed=true]{border-color:#e9c17b}
+#side #card:not(.open).fold #pin {display:none}
+#side #card:not(.open) #ops {grid-column:2;grid-row:1;justify-self:start}
+#side #card:not(.open) #ops::before {content:"Runways"}
+#side #card:not(.open) #ops::after {
+  content:attr(data-runways);max-width:148px;overflow:hidden;text-overflow:ellipsis;
+  margin-left:2px;color:var(--soft);font-size:10px;font-weight:500;
+}
+#side #card:not(.open) #ops[data-runways=""]::after {display:none}
+#side #card:not(.open) #menu {
+  grid-row:1;grid-column:3;min-width:0;min-height:0;padding:0;
+  display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:4px;
+}
+#side #card:not(.open) #menu button {min-width:0;flex:0 0 auto;justify-content:center}
+#side #card:not(.open) #menu button:disabled {opacity:.6}
+#side #card.fold:not(.open) #menu button:not([data-airport-main]) {display:none}
+#side #card:not(.open) #feed:not([hidden]) {
+  clip-path:inset(50%);position:absolute;overflow:hidden;width:1px;height:1px;
+  padding:0;border:0;white-space:nowrap;
+}
+#side #card:not(.open) + #credit {
+  grid-area:2/1;justify-self:end;align-self:start;display:block;position:static;
+  width:auto;max-width:none;margin:0;padding:3px 7px;border:0;border-radius:5px;
+  background:#142023df;color:#e4ebe7;box-shadow:none;pointer-events:none;
+}
+#side #card:not(.open) + #credit :is(p,.by,#flights) {font-size:10px;line-height:13px;color:#d0ded8;white-space:normal;margin:0}
+#side #card:not(.open) + #credit #flights:not([hidden]) {pointer-events:auto}
+#side #card:not(.open) + #credit p b{color:#fff;display:inline}
+#side #card:not(.open) + #credit a{color:inherit}
+#side #card.open #panel {max-height:min(65dvh,540px);overscroll-behavior:contain}
+@media(max-width:879px) {
+  #side #card:not(.open) {grid-template-columns:minmax(0,1fr) auto}
+  #side #card:not(.open) #menu {grid-row:2;grid-column:1/-1}
+  #side #card:not(.open) h1 {flex:1 1 auto}
+  #side #card:not(.open) header {padding:0}
+}
+@media(min-width:880px) and (max-width:1180px){
+  #side #card:not(.open) #ops::after {display:none}
+}
+@media(max-width:600px) {
+  #side #card:not(.open) #ops::after {display:none}
+  #side #card:not(.open) #bar .live {font-size:0;gap:0}
+  #side #card:not(.open) #bar .live::before {width:6px;height:6px}
+  #side #card:not(.open) #pin {display:none}
+  #side #card:not(.open) #menu {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  #side #card:not(.open) #menu button[data-airport-main] {width:100%}
+  #side #card:not(.open) #menu button {white-space:normal;padding:3px 4px}
+}
+@media(pointer:coarse) {
+  #side #card:not(.open) :is(#bar,#find,#pin,#ops,#menu button),#side #card #back {min-height:44px;min-width:44px}
+}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){
+   #side #card:not(.open) {background:var(--paper);backdrop-filter:none}
+}
