@@ -1,0 +1,4 @@
+/* Keeps the wide loading image projected like the opening WebGL camera. */
+@media (width >= 900px) and (aspect-ratio > 1) {
+ #poster { --ewr-poster-scale: min(100.5vw / 1447.20000, (100vh - 46px) / 587.75469); object-fit:fill; inset:auto; left:calc(55.7vw - var(--ewr-poster-scale) * 802.0800); top:calc(50vh + 45px - var(--ewr-poster-scale) * 453); width:calc(var(--ewr-poster-scale) * 1440); height:calc(var(--ewr-poster-scale) * 816); }
+}
