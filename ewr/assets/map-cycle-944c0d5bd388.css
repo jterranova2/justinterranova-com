@@ -1,0 +1,28 @@
+/* Shared map chrome: Home, previous/title/next, and an optional fullscreen control. */
+nav.lm-cycle-header,#ewr-site-head.lm-cycle-header{grid-template-columns:minmax(0,1fr) minmax(0,max-content) minmax(0,1fr);align-items:center;column-gap:6px}
+nav.lm-cycle-header:not(#ewr-site-head){display:grid}
+.lm-cycle-header .lm-cycle-home{display:inline-flex;justify-self:start;align-items:center;gap:7px;min-height:40px;color:#eac183;text-decoration:none;white-space:nowrap;font:650 11px/1 system-ui,sans-serif}
+.lm-cycle-header .lm-cycle-brand{letter-spacing:.035em}
+.lm-cycle-header .lm-cycle-home strong{font-weight:700}
+.lm-cycle-header .lm-cycle-brand+strong{border-inline-start:1px solid #977e56;padding-inline-start:7px}
+.lm-cycle-header .lm-cycle-icon{font:700 9px/1 system-ui,sans-serif}
+.lm-cycle-header .lm-cycle-middle{display:flex;align-items:center;justify-content:center;min-width:0}
+.lm-cycle-header .lm-cycle-middle .lm-cycle-title{margin:0;min-width:0;font:650 12px/1.15 system-ui,sans-serif;color:#e0e9e5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.lm-cycle-header .lm-cycle-step,.lm-cycle-header .lm-cycle-step:visited{width:36px;height:39px;min-height:39px;display:grid;flex:0 0 36px;place-items:center;border-radius:7px;color:#f1c780;text-decoration:none}
+.lm-cycle-header .lm-cycle-step:hover,.lm-cycle-header .lm-cycle-home:hover{background:#eac18314}
+.lm-cycle-header :is(a,button):focus-visible{outline:2px solid #f1c780;outline-offset:-2px}
+.lm-cycle-header .lm-cycle-full{justify-self:end;margin:0;white-space:nowrap;font-size:11px}
+.lm-cycle-header .lm-cycle-short{display:none}
+@media(max-width:650px){
+  nav.lm-cycle-header,#ewr-site-head.lm-cycle-header{grid-template-columns:61px minmax(0,1fr) 61px;column-gap:3px}
+  .lm-cycle-header .lm-cycle-brand{display:none}
+  .lm-cycle-header .lm-cycle-brand+strong{border:0;padding:0}
+  .lm-cycle-header .lm-cycle-middle .lm-cycle-title{font-size:11px}
+  .lm-cycle-header .lm-cycle-step,.lm-cycle-header .lm-cycle-step:visited{width:34px;flex-basis:34px}
+  .lm-cycle-header .lm-cycle-full{font-size:10px}
+  .lm-cycle-header .lm-cycle-long{display:none}
+  .lm-cycle-header .lm-cycle-short{display:inline}
+}
+@media(max-width:360px){
+  nav.lm-cycle-header,#ewr-site-head.lm-cycle-header{grid-template-columns:49px minmax(0,1fr) 54px;column-gap:1px}
+}

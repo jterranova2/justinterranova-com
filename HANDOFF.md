@@ -1,3 +1,7 @@
+## Dec 7 PT - Home and miniature arrows
+
+Standalone Newark shows Home and the same wrap-around miniature arrows as its Gallery header. Its previous and next links open on Live Miniatures. This header remains hidden in the Gallery iframe so only one header appears.
+
 ## Dec 7 PT - Click outside Newark detail cards
 
 Click or tap bare Newark map space to close the open detail card. A click on a different aircraft or landmark still opens its details. Map dragging leaves the card open. Uses the Newark source release-ewr-dismiss.cjs script; San Jose stays unchanged.
