@@ -1,3 +1,7 @@
+## Dec 7 PT - Newark desktop runway framing
+
+The desktop default now faces the three terminals from the runway side with the paired runways prominent. The compass reset returns to this start. Mobile starts exactly as before. Camera source recipe bf4751f in the Newark runway-opening source worktree. Desktop loading art matches the new view; mobile loading art and live data are unchanged.
+
 ## Dec 7 PT - Horizontal airport toolbar
 
 The /ewr/ and /sjc/ airport routes share a compact toolbar modeled on San Francisco. Controls stay in one band at desktop widths of 880px or more; narrower layouts wrap the primary selectors to a second row instead of chopping labels. Existing runway, search, flight, lighting and detail panels remain in the engine. Update with scripts/release-airport-horizontal.mjs from either airport's matching local source branch, then verify both maps through their Live Miniatures frames. This candidate does not change the Gallery wrappers, notably not the existing fullscreen link or attribution.
