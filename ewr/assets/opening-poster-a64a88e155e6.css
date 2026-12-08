@@ -1,0 +1,4 @@
+/* Match the desktop opening projection on the loading still. */
+@media (width >= 900px) and (aspect-ratio > 1) {
+ #poster { --ewr-poster-scale: min((100vw - 412px) / 977.85439, (100vh - 146px) / 670.00000); object-fit:fill; inset:auto; left:calc(50vw + 114px - var(--ewr-poster-scale) * 834); top:calc(50vh - 5px - var(--ewr-poster-scale) * 403); width:calc(var(--ewr-poster-scale) * 1440); height:calc(var(--ewr-poster-scale) * 816); }
+}

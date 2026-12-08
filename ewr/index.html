@@ -96,10 +96,12 @@
   </script>
   <style>#credit a{color:inherit;text-decoration:none;pointer-events:auto}#credit a:hover b,#credit a:focus-visible b{text-decoration:underline}</style>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e0603f'/%3E%3Cpath d='M16 5l3 10 9 5v3l-9-3-1 5 3 3H11l3-3-1-5-9 3v-3l9-5z' fill='%23fffaf0'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/index-Bp7VVbIa.js"></script>
+  <script type="module" crossorigin src="./assets/index-opening-bb58e7201d9b.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-Bwp9DrBE.css">
   <!-- Anonymous visit counter for the creator menu at liveminiatures.com/admin/ (no cookies; place and network only, never the IP). Keep this line when the Newark build is replaced. -->
   <script src="https://liveminiatures.com/t.js" defer></script>
+  <link rel="stylesheet" href="./assets/airport-menu-9d9b3b3e194c.css">
+  <link rel="stylesheet" href="./assets/opening-poster-a64a88e155e6.css">
 </head>
 <body>
   <script>
@@ -111,6 +113,7 @@
   </script>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="dusk" color-interpolation-filters="sRGB"><feColorMatrix values="0.4 -0.225 0.098 0 0.006 0.103 0.114 0.05 0 0.016 0.086 -0.204 0.472 0 0.051 0 0 0 1 0"/></filter></svg>
   <picture>
+    <source media="(width >= 900px) and (aspect-ratio > 1)" srcset="./poster-opening-a64a88e155e6.webp">
     <source media="(max-width: 640px)" srcset="./poster-tall.webp">
     <img id="poster" src="./poster.webp" alt="" fetchpriority="high">
   </picture>
@@ -118,7 +121,7 @@
   <div id="labels" aria-hidden="true"></div>
   <div id="side">
     <main id="card" class="sheet fold">
-      <header><button id="back" type="button" aria-label="Back">‹</button><h1>EWR Miniature</h1><button id="bar" type="button" aria-expanded="false" aria-controls="ops menu" aria-label="EWR Miniature menu" aria-labelledby="bar feedline ops"><span class="live"></span><span class="rw">Waiting for ATIS</span><i aria-hidden="true"></i></button><button id="pin" type="button" aria-pressed="false" aria-label="Keep the menu open" title="Keep the menu open"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M6.5 3h7M8 3.2v4.3l-2.4 3.7h8.8L12 7.5V3.2M10 11.5V17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="find" type="button" aria-label="Search"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.500" cy="8.500" r="5.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
+      <header><button id="back" type="button" aria-label="Back">‹</button><h1>EWR Miniature</h1><button id="bar" type="button" aria-expanded="false" aria-controls="ops menu" aria-label="Map menu"><span class="menu-word" aria-hidden="true">Menu</span><span class="live"></span><span class="rw">Waiting for ATIS</span><i aria-hidden="true"></i></button><button id="pin" type="button" aria-pressed="false" aria-label="Keep the menu open" title="Keep the menu open"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M6.5 3h7M8 3.2v4.3l-2.4 3.7h8.8L12 7.5V3.2M10 11.5V17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="find" type="button" aria-label="Search"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.500" cy="8.500" r="5.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
       <p id="intro">An independent, live paper model of Newark Liberty International Airport (EWR), with real flights from public ADS-B data. Not for navigation, and not affiliated with the Port Authority or any airline. Drag, pinch or scroll to explore.</p>
       <button id="ops" type="button" data-basis="none"><b>Runways in use</b> <span>Waiting for ATIS</span></button>
       <nav id="menu" aria-label="Panels"></nav>
