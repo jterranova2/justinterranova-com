@@ -1,3 +1,7 @@
+## Dec 7 PT - Newark dropdown and right-side panel
+
+Newark now uses one Map details dropdown, with Search still directly available. Selection opens the real engine panel at the upper right below the compact toolbar. On narrow screens the card can use nearly the whole width, without moving the toolbar. The standalone header, camera framing, real flight feed, search and collection link are preserved. Source and regeneration checks are in the local Newark dropdown lane. Do not copy this page-level change to San Jose without testing its own layout.
+
 ## Dec 7 PT - Standalone Newark navigation
 
 Opening Newark directly on this domain, including through the Gallery Full screen link, now shows the Live Miniatures header and an All Miniatures link. The local header is hidden inside an iframe to avoid duplicating the Gallery header. The existing map controls are offset below it on direct visits; map camera and Gallery wrapper are unchanged. Preserve the standalone stylesheet link, early frame detection and navigation markup when refreshing the deployed engine files.
