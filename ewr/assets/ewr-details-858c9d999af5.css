@@ -29,3 +29,9 @@ html.ewr-details body #side:has(#card:not(.open)) #lightchip:not([hidden]){posit
 /* Engine normally animates #side width; right-docked Back must be tappable immediately. */
 html.ewr-details body #side{transition:none}
 @media(max-width:640px){.ewr-details-bar :is(select,button),.ewr-details #side #back{min-height:44px;min-width:44px}}
+body.night .lm-zoom{background:#1b2036!important;color:#f4ead8!important;border:1px solid #3b4267!important;box-shadow:inset 0 1px #ffe2b41a,0 8px 26px #0204108c!important}
+body.night .lm-zoom button{color:#f4ead8!important}
+body.night .lm-zoom button+button{border-top-color:rgba(255,226,180,.14)!important}
+body:not(.night) .lm-zoom{background:#fffaf0!important;color:#3b332b!important;border:1px solid #e8dcc6!important;box-shadow:inset 0 1px #fff,0 6px 18px #5032142e!important}
+body:not(.night) .lm-zoom button{color:#3b332b!important}
+body:not(.night) .lm-zoom button+button{border-top-color:rgba(59,51,43,.14)!important}
