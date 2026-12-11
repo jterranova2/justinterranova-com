@@ -1,3 +1,12 @@
+## Dec 10 PT - Visual polish batch 3: EWR 390 open menu, EWR 1440 AirTrain spacing, SJC 390 Credits disclosure (local branch `gemini/polish-dec10`, owner: Gemini)
+
+Branched fresh from `origin/main` (`a604bc5`) in worktree `C:\Users\jterr\Projects\jt-gemini-polish-dec10`. Each fix is one small commit verified in Chrome at 1440×900 and 390×844 (screenshots kept outside the repo):
+
+- **`cf4c276` — (1) EWR 390px open Menu unclipped (`ewr/assets/ewr-details-858c9d999af5.css`):** Applied SJC's compact `≤419px` treatment when Menu is open (visually hiding status text behind the live dot so full `"Map details"` fits cleanly without clipping to `"Map detail"` or `"L..."`).
+- **`34ce804` — (7) EWR 1440px label crowding (`ewr/assets/index-radio-dec11.js`):** Added `.ewr-details-bar`, `#ewr-site-head`, and `.lm-zoom` to `Im()`'s obstacle rects and nudged colliding top-left labels (`AirTrain RailLink`) cleanly below the toolbar (`14px` gap) while increasing vertical label-vs-label padding (`AirTrain B` now sits `9px` above `B`).
+- **`fe8240e` — (5) SJC 390px `Credits` disclosure (`sjc/index.html`):** Matched Newark's compact `≤600px` attribution bar with a `Credits` `<details>` disclosure anchored cleanly inside the 390px viewport.
+- **Next step:** Claude review and push. **Blocker:** None.
+
 ## Dec 10 PT - SJC 1440px Landing 30L zoom-button avoidance (local branch `gemini/sjc-clip-dec10`, owner: Gemini)
 
 Branched fresh from `origin/main` (`59045cf`) in worktree `C:\Users\jterr\Projects\jt-gemini-sjc-clip-dec10`. Included `.lm-zoom` and `.ewr-details-bar` (observing dynamic `.lm-zoom` mount and `style` repositioning) in `hv()`'s obstacle rects and nudged right-side runway flow pills (`Landing 30L`) cleanly left of `.lm-zoom` when they would otherwise clip behind `+`/`−` (`a83d62c` in `sjc/assets/sjc-cinematic-arrival-91a3b6c77d50.js`). Verified in Chrome at 1440×900 standalone, 1440×816 Gallery iframe height, and 390×844 phone with zero overlap and zero page errors (screenshots kept outside the repo). **Next step:** Claude review and Justin approval to publish. **Blocker:** None (local only).
