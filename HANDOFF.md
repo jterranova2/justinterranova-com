@@ -6,6 +6,12 @@
 - No real Peaxy screenshots used. Real candidates if he wants them: Google Photos Mar 2022 "Hours Per User Per Week", May 2022 Data Studio 2021 dashboard photos, Jan 2022 board-deck slide email. Each needs censoring and his yes.
 - Next: redo whichever shots Justin flags. Blocker: none.
 
+## Dec 11 PT (9:20 AM) - Work page: "On my own time" grid consolidated (live on main, 3c307c9)
+- Per Justin (voice, 9:11 AM): the EWR Miniature card is now one Live Miniatures card (links liveminiatures.com, liveminiatures.com/sf/, ../ewr/, ../../field-jobs/). The separate Field jobs map card is folded into it. No services or hire-me wording; card carries "Created by Justin Terranova" plus DataSF and OpenStreetMap credits.
+- Visuals added to the grid (new `.own-img` rule in styles.css, v=54 on the work page): Live Miniatures = SF city with permitted construction (assets/thumbs/sf-construction.webp, a 16:10 crop of his sf-map-3d-926 shot with the credit pill kept) + newark-flights; The Midway = midway-still; Soulflake + Soulglobe = soulflake-over-soulglobe + soulglobe-still. Tinker has no image yet (none exists).
+- Risk review: SHIP. Live shots: /mnt/project-files/screenshots/page-2026-12-11T17-19-27-130Z.png and page-2026-12-11T17-19-29-058Z.png.
+- Next: a Tinker image if one is made; swap the SF shot for a fresh liveminiatures.com/sf/ capture if its construction layer gets its own view (remote browser has no WebGL).
+
 ## Dec 11 PT (9:15 AM) - Work page: USS case study visuals (live on main b30d13a, owner: Claude)
 - Justin's ask: camera in trucks, Azuga-style tracking, Field Service Lightning-style route with an exclamation flag. Kept the sample fleet sheet (his call).
 - Added in #cs-united: main = route-compliance (dispatch map, stop 5 flagged off route), inset = dash-cams-1049.webp (Wikimedia Commons File:Dashcams_P1210466.JPG, public domain by Fernost; car, not a USS truck, caption says so), then fleet sheet, then gps-tracking (narrow).
