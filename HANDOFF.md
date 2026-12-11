@@ -11,7 +11,7 @@
 - New layout piece: `.cs-col` wraps `.cs-media` plus a `.cs-more` figure (`.cs-narrow` = 62%), in styles.css after `.cs-inset figcaption`.
 - Risk review: header field names on the invoice shot and two pricing headers were blurred after review (private sources C9v2 and C7v4 in work-visuals/current-job-private/censored/). Pricing alt text kept generic.
 - Still open: the Data models "photo coming" slot.
-- Dec 11 7:45 AM: Justin sent a closer paving map photo with a hover card. Censored copy (logo, refresh time, tag count, legend names, hover values blurred; leak check PASS) is private at work-visuals/current-job-private/censored/C10-paving-map-close-censored.png, script in _scripts/thread-paving2/. It waits on his look; once he says yes it replaces paving-map-1200/2000.webp in the Maps story (keep the alt text accurate: add the hover card).
+- Dec 11 7:45 AM: Justin sent a closer paving map photo with a hover card. Censored copy (logo, refresh time, tag count, legend names, hover values blurred; leak check PASS) is private at work-visuals/current-job-private/censored/C10-paving-map-close-censored.png, script in _scripts/thread-paving2/. Justin said yes; live at fc9ff8b as paving-map-1200/2000.webp (1200x681), alt text and caption updated.
 
 ## Dec 11 PT (7:00 AM) - Work page: Justin's confirmed details added (live on main, owner: Claude)
 - Justin confirmed the held-back details on Dec 11 ("it was about 800 people across 4 shifts in a 600k sq foot warehouse"; "everything you have is right").
