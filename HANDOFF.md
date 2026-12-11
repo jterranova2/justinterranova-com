@@ -1,10 +1,10 @@
-## Dec 11 PT - Work page: missing projects for every role (PREVIEW ONLY, not merged, owner: Claude)
+## Dec 11 PT - Work page: missing projects for every role (live on main, owner: Claude)
 
-- Branch `work-missing-projects` (local, not pushed; bundle in /mnt/project-files/work-visuals/current-job-private/case-study-preview/work-missing-projects.bundle). Private preview: https://claude.ai/artifact/SJmcyvBv1Wj1z5eaMBf23a
+- Pushed to main Dec 11 on Justin's yes (voice, 6:51 AM PT). He is fine-tuning from the live page.
 - Text only, no new images. Added: PG&E (operational review reports, paving cost Pareto, process check report, vendor price comparison, vendor scorecard); new United Site Services group (route tracking reconciliation, fleet management system, in-cab camera rollout); Peaxy (VPP tracking system, budgeting and forecasting report, pitch decks, outreach campaign; 15% labor cut moved from Program Log to VPP per Justin Dec 11); Stuart (planner renamed Live operations board and planner, load-list go-backs line, crew analytics); CEVA (inventory reconciliation, warehouse camera system); MSC (Excel help desk).
 - Risk review 3: HOLD, all must-fix and should-fix wording applied (pay-equity story cut to "Crew analytics", sourcing/procurement detail removed, United route wording neutral, camera wording softened). Review file: case-study-preview/review3/risk-review-3.md.
 - Left out pending Justin: CEVA attendance tracker, CEVA warehouse size and headcount, United "top safety branch in the country", Stuart go-backs ~30% and labor-cut figure on the heatmap, Peaxy VPP dollar figures, MSC repair depots at 21 ports, outreach campaign reach.
-- Next step: Justin's yes, then merge to main. Resume still credits the 15% labor cut to the 2021-23 dashboards; sync it if he wants. Blocker: Justin's review.
+- Next step: fine-tune wording with Justin on the live page; add any of the left-out details he confirms (each through risk review). Resume still credits the 15% labor cut to the 2021-23 dashboards; sync it if he wants. Blocker: none.
 
 ## Dec 11 PT - Work page "Current role" case studies (live on main, owner: Claude)
 
