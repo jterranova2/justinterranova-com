@@ -1,3 +1,12 @@
+## Dec 11 PT (4:45 PM) - Fixes live; work photos redone, waiting on Justin (owner: Claude)
+- Live today: Midway tile and page now open with a plain summary (historical simulation of the 1893 Chicago World's Fair and the first Ferris Wheel); CEVA entries name the Tesla contract (work page heading, timeline, jump nav, results tile); landscape and geisha paintings moved to the end of the gallery (creative card now shows car, mother, apple); Soulglobe tile split between the night valley and the train on its trestle (assets/thumbs/soulflake-soulglobe-train.webp).
+- Not done here: the Drive resume and the career master record need the same "CEVA Logistics, Tesla contract" line. resume.html already has it.
+- Justin rejected the first three work photos (hazy, streaky). Branch pending-three-shots is obsolete; don't merge it.
+- Redo, waiting on his yes (private previews in /mnt/project-files/screenshots/redo/): Pareto is now one clean 2022 savings panel (money labels and axis ticks removed); Portfolio Health keeps titles, headers, categories and counts, with the table smeared and the totals, gauge values and refresh date replaced by gray blocks. Both passed fresh leak checks. Scripts: work-visuals/current-job-private/censored/_scripts/redo/ (clean2.py, pareto22.py, bpo3.py).
+- Data model photo can't reach the bar (moire, unreadable text). Needs a new square-on photo; placeholder stays.
+- Live Miniatures tile: Justin wants A) the liveminiatures.com dome table alone or B) the dome table beside an angled Newark shot with a plane info card. Blocked in the cloud (no WebGL; Chrome shots can't be saved). Needs the jterranova-com desktop session. Current tile stays live until he picks.
+- Work projects front door: three crude sketches (A thumbnail strip, B hover filmstrip, C split hero card) at screenshots/redo/front-door-sketches.png. Nothing changed live; waiting on his pick.
+
 ## Dec 11 PT (8:10 AM) - Work page: three more shots waiting on Justin's yes (owner: Claude)
 - Live: Enterprise reporting title now reads "One view of Construction Services and Paving" (d08d6ea). Justin: he started in paving, so paving can't drop out.
 - Waiting on his yes, committed on local branch pending-three-shots (not pushed), webps already in assets/work/current/:
