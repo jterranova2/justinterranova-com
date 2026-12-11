@@ -1,3 +1,10 @@
+## Dec 11 PT (7:00 AM) - Work page: Justin's confirmed details added (live on main, owner: Claude)
+- Justin confirmed the held-back details on Dec 11 ("it was about 800 people across 4 shifts in a 600k sq foot warehouse"; "everything you have is right").
+- Added: CEVA header now gives the 600,000 sq ft warehouse and about 800 people across four shifts; new CEVA card "Attendance and budget tracker"; United header adds "the company's top safety branch in the country"; Stuart load-list adds trips back for missing parts down about 30%; MSC Fleet M&R adds repair depots across 21 ports. Also added United Site Services to the tools jump nav earlier today.
+- Risk review 4: CEVA lines PASS; United ranking HOLD, fixed by making it the company's own ranking.
+- Still left out: Peaxy VPP dollar figures (only in old records, never in his words, and Peaxy financials) and outreach reach or leads (no figures exist).
+- Next: fine-tune wording with Justin on the live page. Blocker: none.
+
 ## Dec 11 PT - Work page: missing projects for every role (live on main, owner: Claude)
 
 - Pushed to main Dec 11 on Justin's yes (voice, 6:51 AM PT). He is fine-tuning from the live page.
