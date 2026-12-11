@@ -1175,3 +1175,6 @@ h2 { font: 600 clamp(2rem, 1.5rem + 1.8vw, 3rem)/1.05 var(--serif); letter-spaci
   #skills .skills > div { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
   #skills .skills > div:nth-child(2) { border-top: 0; padding-top: 0; }
 }
+
+/* Org footnote line under an employer name (e.g. MSC) */
+.org-note { display: block; margin-top: 2px; color: var(--muted); font-size: .9em; font-style: italic; }
