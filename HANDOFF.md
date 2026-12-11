@@ -1,3 +1,11 @@
+## Dec 11 PT (9:00 AM) - Work page: Peaxy as two case studies (live on main, b241100, owner: Claude)
+- Justin (voice, 8:55 AM): put up the best-matching visual for each project, remixed with made-up names and data where no real shot exists; he'll say which to redo.
+- Peaxy group now uses the .cs case-study layout: 01 Program Log (dashboard main, logbook inset, hours per person below) and 02 Programs and leadership (VPP tracking -15%, budgeting and forecasting report, Figma pitch decks, LinkedIn outreach; program metrics shot). Gline says Peaxy screens are recreations.
+- Images: the Dec 4 remixes already in assets/work (program-log-dashboard, program-logbook, hours-per-person, program-metrics), re-saved with a "Recreation · sample data" stamp; logbook name shortened to "Morgan E.", metrics "(-12.5%)" header renamed "BASE COST". Script: /mnt/project-files/.task-notes/cmsg_01P3gttvBHCTHkvD4Pf9B5muC68c1CZkk4LpKwuAszcLkD/fix.py.
+- Risk review: HOLD on two items, both fixed (name, margin header). Kept "Peaxy still uses the Program Log today" (Justin's own words, Dec 2).
+- No real Peaxy screenshots used. Real candidates if he wants them: Google Photos Mar 2022 "Hours Per User Per Week", May 2022 Data Studio 2021 dashboard photos, Jan 2022 board-deck slide email. Each needs censoring and his yes.
+- Next: redo whichever shots Justin flags. Blocker: none.
+
 ## Dec 11 PT (9:10 AM) - Work page: United Site Services case study (live on main, owner: Claude)
 - Justin (voice, Dec 11 8:50-8:55 AM): keep filling the work page before his 10:30 interview; "find the best match for each of the projects. And put it up", remixed visuals with changed names and data are OK, he'll say which to redo.
 - The United group (#tools-united) is now one `.cs` case study in the current-role format: route tracking reconciliation (98% fig), fleet management system, in-cab camera rollout, safety pull quote. Text reuses already-reviewed lines; group line now "10,000+ services a week, 80+ vehicles and 75+ staff across five departments" (resume facts).
