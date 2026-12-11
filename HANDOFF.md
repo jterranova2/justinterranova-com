@@ -1,3 +1,7 @@
+## Dec 11 PT - MSC "world's largest container shipping line" note (live on main, owner: Claude)
+
+Justin asked for a line under MSC saying it's now the world's largest container shipping line. Commit `c3f2069` adds `<span class="org-note">Now the world's largest container shipping line.</span>` once, under the top MSC entry on `index.html` (Experience) and `resume.html`, and under the MSC group head on `projects/work/index.html`; new `.org-note` rule at the end of `styles.css`; those three pages now load `styles.css?v=51`. Fresh-context risk review: PASS (public fact since 2022, no overclaim). Verified live on /resume.html and /projects/work/. Matching resume: Drive Career > Resumes > `2026-12-11 Base v10 - Justin Terranova` (.docx and .pdf), v9 plus this one line. **Next step:** none. **Blocker:** none.
+
 ## Dec 11 PT - Round 4 SJC & EWR fast first paint and true glowing night posters (local branch `gemini/round4-dec11`, owner: Gemini)
 
 Branched fresh from `origin/main` (`d199d89`) in worktree `C:\Users\jterr\Projects\jt-gemini-round4-dec11`. Verified at 1440×900 and 390×844 (cold-cache unthrottled & 4G `500 KB/s`, gzip, 0 console errors; screenshots kept outside repo):
