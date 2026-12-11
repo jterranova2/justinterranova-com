@@ -1,14 +1,14 @@
 /* Visit counter for justinterranova.com. Same anonymous, cookieless counter as Live Miniatures (liveminiatures.com/t.js),
-   and the counts go to the same creator menu, readable only by the site's owner. A random ID ('lm-vid') is kept in the
+   and the counts go to the same owner's view, readable only by the site's owner. A random ID ('lm-vid') is kept in the
    browser; no name or email is sent, and the IP address is never sent to or stored by this site. Sends 'view' when a page
    opens and 'leave' (seconds on screen) when it is hidden or closed. Place: once per tab session the browser asks GeoJS
    for the city and network owner of its connection; only those and a position rounded to about 10 km are kept.
    Skipped as in t.js: robots, Global Privacy Control, the owner's own browsers (?lm-count=off), no place lookup for
    Do Not Track or European time zones. /ewr/ is counted by liveminiatures.com/t.js, so it is skipped here.
    Tagged links: ?r=<tag> (letters, digits, - and _) is kept as the visit's campaign, with source 'tag', so a link made
-   for one person shows as that tag in the creator menu. */
+   for one person shows as that tag in the owner's view. */
 (function () {
-  try { if (location.hash === '#creator' || localStorage.getItem('jt-cr') === '1') { var s = document.createElement('script'); s.src = '/creator/creator.js?v=1'; s.defer = true; document.head.appendChild(s); } } catch (e) {}
+  try { if (location.hash === '#creator' || localStorage.getItem('jt-cr') === '1') { var s = document.createElement('script'); s.src = '/creator/creator.js?v=2'; s.defer = true; document.head.appendChild(s); } } catch (e) {}
 })();
 (function () {
   var SB = 'https://bbrznvcfsrkdcppsphfi.supabase.co', KEY = 'sb_publishable_VcvK39pFfjGDswffVIMQEw_xuq4jHgh';

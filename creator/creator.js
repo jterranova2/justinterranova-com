@@ -1,5 +1,4 @@
-/* Owner-only menu. Loaded only in a browser that opened #creator or already signed in as the site's admin.
-   Everything it shows comes from admin-only database functions, tables and a private bucket after sign-in. */
+/* Owner view. Everything here is fetched after sign-in and refused by the database to anyone else. */
 (function () {
   'use strict';
   var SB = 'https://bbrznvcfsrkdcppsphfi.supabase.co', KEY = 'sb_publishable_VcvK39pFfjGDswffVIMQEw_xuq4jHgh';
@@ -76,7 +75,7 @@
   function when(t) { return new Date(t).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); }
   function dur(s) { s = Math.round(+s || 0); if (s < 60) return s + ' s'; if (s < 3600) return Math.round(s / 60) + ' min'; return (s / 3600).toFixed(1) + ' h'; }
   function place(r) { return [r.city, r.region].filter(Boolean).join(', ') || 'Place unknown'; }
-  function net(r) { return r.org ? r.org + (CLOUD.test(r.org) ? ' (data center: likely a bot, preview or AI tool)' : '') : 'Network unknown'; }
+  function net(r) { return r.org ? r.org + (CLOUD.test(r.org) ? ' (data center: likely a bot)' : '') : 'Network unknown'; }
 
   function traffic(body) {
     return sb.rpc('jt_site_traffic', { p_days: 30 }).then(function (r) {
