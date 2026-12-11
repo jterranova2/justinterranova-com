@@ -6,7 +6,22 @@
   <meta name="theme-color" content="#141210">
   <meta name="author" content="Justin Terranova">
   <title>Newark Airport Live Map (EWR): Real Flights in 3D</title>
+  <script>
+    try {
+      var h = +new Date().toLocaleString('en-US', { hour: 'numeric', hourCycle: 'h23', timeZone: 'America/New_York' });
+      var n = (h >= 18 || h < 6);
+      var p = matchMedia('(max-width:640px) and (orientation:portrait)').matches;
+      var wide = matchMedia('(min-width:900px) and (aspect-ratio > 1)').matches;
+      var sm = matchMedia('(max-width:640px)').matches;
+      window.__ewrNight = n;
+      window.__ewrPoster = n ? (p ? './poster-phone-night.webp' : './poster-night.webp') : (wide ? './poster-runway-opening-5817ef601453.webp' : p ? './poster-portrait-reference-065dea67645a.webp' : sm ? './poster-tall.webp' : './poster.webp');
+      var l = document.createElement('link');
+      l.rel = 'preload'; l.as = 'image'; l.fetchPriority = 'high'; l.href = window.__ewrPoster;
+      document.head.appendChild(l);
+    } catch (e) {}
+  </script>
   <link rel="preload" href="./data/map.json" as="fetch" type="application/json" crossorigin>
+  <link rel="modulepreload" href="./assets/index-radio-dec11.js">
   <meta name="description" content="A live 3D map of Newark Liberty International Airport (EWR). Watch real flights land, taxi and take off, with runways in use and weather. By Justin Terranova.">
   <link rel="canonical" href="https://www.justinterranova.com/ewr/">
   <!-- SEO block (Dec 6, 2026): keep the title, description, canonical, social tags, JSON-LD, intro, credit link and noscript text when the Newark build is replaced. -->
@@ -107,7 +122,7 @@
   <script>if(window.self===window.top)document.documentElement.classList.add("ewr-standalone")</script>
   <link rel="stylesheet" href="./assets/standalone-header-c1f31f343650.css">
   <link rel="stylesheet" href="./assets/map-cycle-944c0d5bd388.css">
-  <style>@media(max-width:640px) and (orientation:portrait){#poster{inset:0;width:100%;height:100%;object-fit:cover}}</style>
+  <style>@media(max-width:640px) and (orientation:portrait){#poster{inset:0;width:100%;height:100%;object-fit:cover}}body.night-poster #poster{position:fixed!important;inset:0!important;left:0!important;top:0!important;width:100%!important;height:100%!important;object-fit:cover!important;filter:none!important}</style>
 <style>
 .ewr-credit-more { display: none; }
 @media (max-width: 600px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
@@ -150,20 +165,14 @@
 </head>
 <body>
   <script>
-    // After dark, tint the daytime loading picture and the page to the night edge, and turn the card to its night colors, so they do not flash. Rough hours; the 3D scene uses the real sun.
     try {
-      var h = +new Date().toLocaleString('en-US', { hour: 'numeric', hourCycle: 'h23', timeZone: 'America/New_York' });
-      if (h >= 18 || h < 6) { document.body.className = 'dim night'; document.documentElement.style.setProperty('--edge', '#070913'); document.querySelector('meta[name="theme-color"]').content = '#070913'; }
+      if (window.__ewrNight) { document.body.className = 'night night-poster'; document.documentElement.style.setProperty('--edge', '#070913'); document.querySelector('meta[name="theme-color"]').content = '#070913'; }
     } catch (e) {}
   </script>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="dusk" color-interpolation-filters="sRGB"><feColorMatrix values="0.4 -0.225 0.098 0 0.006 0.103 0.114 0.05 0 0.016 0.086 -0.204 0.472 0 0.051 0 0 0 1 0"/></filter></svg>
   <nav id="ewr-site-head" class="lm-cycle-header" aria-label="Live Miniatures site"><a class="lm-cycle-home" href="https://liveminiatures.com/" aria-label="Live Miniatures home"><span class="lm-cycle-icon" aria-hidden="true">◆</span><span class="lm-cycle-brand" aria-hidden="true">Live Miniatures</span><strong>Home</strong></a><div class="lm-cycle-middle"><a class="lm-cycle-step" href="https://liveminiatures.com/port/" aria-label="Previous miniature: New York Harbor" title="Previous: New York Harbor"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4 6 8l5 4"/></svg></a><p class="lm-cycle-title" aria-current="page" aria-label="Newark Liberty · EWR"><span class="lm-cycle-long" aria-hidden="true">Newark Liberty · EWR</span><span class="lm-cycle-short" aria-hidden="true">Newark · EWR</span></p><a class="lm-cycle-step" href="https://liveminiatures.com/sf/" aria-label="Next miniature: The City of San Francisco" title="Next: The City of San Francisco"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 5 4-5 4"/></svg></a></div></nav>
-  <picture>
-    <source media="(width >= 900px) and (aspect-ratio > 1)" srcset="./poster-runway-opening-5817ef601453.webp">
-    <source media="(max-width: 640px) and (orientation: portrait)" srcset="./poster-portrait-reference-065dea67645a.webp">
-    <source media="(max-width: 640px)" srcset="./poster-tall.webp">
-    <img id="poster" src="./poster.webp" alt="" fetchpriority="high">
-  </picture>
+  <img id="poster" alt="" fetchpriority="high" decoding="sync">
+  <script>try{document.getElementById('poster').src=window.__ewrPoster||'./poster.webp';}catch(e){}</script>
   <canvas id="scene" role="application" aria-label="Map of Newark Liberty International Airport. Drag to move, scroll or pinch to zoom. On a keyboard, arrow keys move it and plus and minus zoom."></canvas>
   <div id="labels" aria-hidden="true"></div>
   <div class="ewr-details-bar" role="group" aria-label="Newark map controls">
