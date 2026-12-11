@@ -1,0 +1,49 @@
+.jtc, .jtc-card { --c-bg: #0d1112; --c-ink: #eef2f1; --c-mut: #8e9a97; --c-line: rgba(255,255,255,.1); --c-acc: #8ff5cf;
+  font: 400 13px/1.45 Geist, system-ui, sans-serif; color: var(--c-ink); }
+.jtc-dot { position: fixed; top: 70px; right: 10px; z-index: 1000; width: 30px; height: 30px; border-radius: 50%;
+  border: 1px solid var(--c-line); background: rgba(13,17,18,.9); display: grid; place-items: center; cursor: pointer; padding: 0; }
+.jtc-dot span { width: 9px; height: 9px; border-radius: 50%; background: var(--c-acc); box-shadow: 0 0 10px var(--c-acc); }
+.jtc-dot:focus-visible, .jtc button:focus-visible, .jtc-mini:focus-within { outline: 2px solid var(--c-acc); outline-offset: 2px; }
+.jtc-panel { position: fixed; top: 106px; right: 10px; z-index: 1000; width: min(460px, calc(100vw - 20px)); max-height: calc(100vh - 120px);
+  overflow: auto; background: var(--c-bg); border: 1px solid var(--c-line); border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+.jtc-tabs { display: flex; gap: 4px; padding: 8px; border-bottom: 1px solid var(--c-line); position: sticky; top: 0; background: var(--c-bg); }
+.jtc-tabs button { font: 500 12px/1 'Geist Mono', ui-monospace, monospace; color: var(--c-mut); background: none; border: 1px solid transparent;
+  border-radius: 8px; padding: 8px 10px; cursor: pointer; }
+.jtc-tabs button[aria-selected="true"] { color: var(--c-ink); border-color: var(--c-line); background: rgba(255,255,255,.04); }
+.jtc-tabs .jtc-out { margin-left: auto; }
+.jtc-body { padding: 12px 14px 16px; }
+.jtc-body section + section { margin-top: 18px; }
+.jtc-h { margin: 0 0 6px; font-weight: 600; font-size: 14px; }
+.jtc-ans { margin: 0 0 8px; font-size: 15px; color: var(--c-acc); }
+.jtc-q { padding: 10px 12px; border: 1px solid var(--c-line); border-radius: 10px; background: rgba(143,245,207,.04); }
+.jtc-muted { color: var(--c-mut); }
+.jtc-small { font-size: 12px; margin: 6px 0 0; }
+.jtc-err { color: #ff9a8a; }
+.jtc-list { list-style: none; margin: 0; padding: 0; }
+.jtc-list li { padding: 8px 0; border-top: 1px solid var(--c-line); overflow-wrap: anywhere; }
+.jtc-mini { display: inline-block; margin-top: 6px; font: 500 11px/1 'Geist Mono', ui-monospace, monospace; color: var(--c-ink);
+  background: rgba(255,255,255,.05); border: 1px solid var(--c-line); border-radius: 6px; padding: 6px 8px; cursor: pointer; }
+.jtc-list .jtc-mini { float: right; margin: 0 0 0 8px; }
+.jtc-t { width: 100%; border-collapse: collapse; font-size: 12px; }
+.jtc-t th, .jtc-t td { text-align: left; padding: 5px 6px; border-top: 1px solid var(--c-line); overflow-wrap: anywhere; }
+.jtc-t th { color: var(--c-mut); font-weight: 500; }
+.jtc-t td:not(:first-child), .jtc-t th:not(:first-child) { text-align: right; white-space: nowrap; }
+.jtc-bars { display: flex; align-items: flex-end; gap: 3px; height: 120px; padding-bottom: 30px; }
+.jtc-bar { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; min-width: 0; }
+.jtc-bar i { display: block; width: 100%; background: var(--c-acc); opacity: .75; border-radius: 3px 3px 0 0; }
+.jtc-bar span, .jtc-bar em { position: absolute; font: 10px/1 'Geist Mono', ui-monospace, monospace; color: var(--c-mut); font-style: normal; white-space: nowrap; }
+.jtc-bar span { bottom: -14px; } .jtc-bar em { bottom: -26px; }
+.jtc-photos { list-style: none; margin: 10px 0 0; padding: 0; }
+.jtc-photos li { padding: 10px 0; border-top: 1px solid var(--c-line); }
+.jtc-photos p { margin: 0 0 6px; }
+.jtc-tag { font: 11px/1 'Geist Mono', ui-monospace, monospace; color: var(--c-mut); margin-left: 4px; }
+.jtc-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.jtc-pair figure { margin: 0; min-width: 0; }
+.jtc-pair figcaption { font-size: 11px; color: var(--c-mut); margin-bottom: 4px; }
+.jtc-pair img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 6px; border: 1px solid var(--c-line); background: #111; }
+.jtc-card { position: fixed; top: 70px; right: 10px; z-index: 1000; width: min(300px, calc(100vw - 20px)); background: #0d1112; border: 1px solid rgba(255,255,255,.12);
+  border-radius: 12px; padding: 14px 16px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+.jtc-card p { margin: 0 0 10px; }
+.jtc-btn { font: 600 13px/1 Geist, system-ui, sans-serif; background: #8ff5cf; color: #04140e; border: 0; border-radius: 8px; padding: 10px 14px; cursor: pointer; }
+.jtc-x { position: absolute; top: 6px; right: 8px; background: none; border: 0; color: #8e9a97; font-size: 20px; cursor: pointer; }
+@media print { .jtc, .jtc-card { display: none !important; } }
