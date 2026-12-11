@@ -6,7 +6,21 @@
   <meta name="theme-color" content="#141210">
   <meta name="author" content="Justin Terranova">
   <title>San José Airport Live Miniature (SJC): Real Flights in 3D</title>
+  <script>
+    try {
+      var h = +new Date().toLocaleString('en-US', { hour: 'numeric', hourCycle: 'h23', timeZone: 'America/Los_Angeles' });
+      var n = (h >= 18 || h < 6);
+      var p = matchMedia('(max-width:640px) and (orientation:portrait)').matches;
+      var sm = matchMedia('(max-width:640px)').matches;
+      window.__sjcNight = n;
+      window.__sjcPoster = n ? (p ? './poster-phone-night.webp' : './poster-night.webp') : (p ? './poster-phone-opening-26628d637449.webp' : sm ? './poster-tall.webp' : './poster.webp');
+      var l = document.createElement('link');
+      l.rel = 'preload'; l.as = 'image'; l.fetchPriority = 'high'; l.href = window.__sjcPoster;
+      document.head.appendChild(l);
+    } catch (e) {}
+  </script>
   <link rel="preload" href="./data/map.json" as="fetch" type="application/json" crossorigin>
+  <link rel="modulepreload" href="./assets/sjc-cinematic-arrival-91a3b6c77d50.js">
   <meta name="description" content="A live miniature of San José Mineta International Airport. Watch real flights land, taxi and take off as they happen. Created by Justin Terranova.">
   <link rel="canonical" href="https://liveminiatures.com/sjc/">
   <meta property="og:type" content="website">
@@ -25,7 +39,7 @@
   <link rel="stylesheet" crossorigin href="./assets/index-Bwp9DrBE.css">
   <link rel="stylesheet" href="./assets/sjc-details-dec10.css">
   <script type="module" src="./assets/sjc-details-dec10.js"></script>
-  <style>@media(max-width:640px) and (orientation:portrait){#poster{inset:0;width:100%;height:100%;object-fit:cover}}</style>
+  <style>@media(max-width:640px) and (orientation:portrait){#poster{inset:0;width:100%;height:100%;object-fit:cover}}body.night-poster #poster{position:fixed!important;inset:0!important;left:0!important;top:0!important;width:100%!important;height:100%!important;object-fit:cover!important;filter:none!important}</style>
   <style>
   .ewr-credit-more { display: none; }
   @media (max-width: 600px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
@@ -47,18 +61,13 @@
 </head>
 <body>
   <script>
-    // After dark, tint the daytime loading picture and the page to the night edge, and turn the card to its night colors, so they do not flash. Rough hours; the 3D scene uses the real sun.
     try {
-      var h = +new Date().toLocaleString('en-US', { hour: 'numeric', hourCycle: 'h23', timeZone: 'America/Los_Angeles' });
-      if (h >= 18 || h < 6) { document.body.className = 'dim night'; document.documentElement.style.setProperty('--edge', '#070913'); document.querySelector('meta[name="theme-color"]').content = '#070913'; }
+      if (window.__sjcNight) { document.body.className = 'night night-poster'; document.documentElement.style.setProperty('--edge', '#070913'); document.querySelector('meta[name="theme-color"]').content = '#070913'; }
     } catch (e) {}
   </script>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="dusk" color-interpolation-filters="sRGB"><feColorMatrix values="0.4 -0.225 0.098 0 0.006 0.103 0.114 0.05 0 0.016 0.086 -0.204 0.472 0 0.051 0 0 0 1 0"/></filter></svg>
-  <picture>
-    <source media="(max-width: 640px) and (orientation: portrait)" srcset="./poster-phone-opening-26628d637449.webp">
-    <source media="(max-width: 640px)" srcset="./poster-tall.webp">
-    <img id="poster" src="./poster.webp" alt="" fetchpriority="high">
-  </picture>
+  <img id="poster" alt="" fetchpriority="high" decoding="sync">
+  <script>try{document.getElementById('poster').src=window.__sjcPoster||'./poster.webp';}catch(e){}</script>
   <canvas id="scene" role="application" aria-label="Map of San José Mineta International Airport. Drag to move, scroll or pinch to zoom. On a keyboard, arrow keys move it and plus and minus zoom."></canvas>
   <div id="labels" aria-hidden="true"></div>
   <div class="ewr-details-bar" role="group" aria-label="San José map controls">
