@@ -29,17 +29,19 @@
   <style>
   .ewr-credit-more { display: none; }
   @media (max-width: 600px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
-    #osm { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 6px; padding: 0;
-      max-width: calc(100vw - 18px); background: none; border: 0; box-shadow: none;
-      color: #fffaf0; text-shadow: 0 1px 2px #111, 0 0 3px #111; }
+    #osm { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 6px; padding: 2px 7px;
+      max-width: calc(100vw - 18px); border-radius: 6px; text-shadow: none;
+      background: #fffaf0db; color: #3b332b; border: 1px solid #d8cab2aa; box-shadow: 0 1px 4px #3c281424; }
+    body.night #osm { background: #12162ad1; color: #e6dfd4; border-color: #3b426755; box-shadow: 0 1px 6px #02041080; }
     #osm a { color: inherit; }
     #osm :is(.ewr-credit-desktop, .ewr-credit-label) { display: none; }
     .ewr-credit-more { display: inline-block; position: static; }
-    .ewr-credit-more summary { cursor: pointer; list-style: none; padding: 1px 4px; }
+    .ewr-credit-more summary { cursor: pointer; list-style: none; padding: 1px 4px; font-weight: 600; }
     .ewr-credit-more summary::-webkit-details-marker { display: none; }
-    .ewr-credit-more div { position: absolute; bottom: 100%; left: 0; min-width: max-content;
-      display: grid; padding: 5px 9px; border-radius: 6px; background: #101719; }
-    .ewr-credit-more div a { display: flex; align-items: center; min-height: 44px; }
+    .ewr-credit-more div { position: absolute; bottom: calc(100% + 4px); left: 0; right: auto; min-width: max-content;
+      display: grid; padding: 5px 10px; border-radius: 8px; background: #101719f2; color: #fffaf0;
+      border: 1px solid #ffffff22; box-shadow: 0 6px 18px #00000066; }
+    .ewr-credit-more div a { display: flex; align-items: center; min-height: 44px; color: #fffaf0; }
   }
   </style>
 </head>
