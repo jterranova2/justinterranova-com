@@ -1,3 +1,10 @@
+## Dec 11 PT (9:10 AM) - Work page: United Site Services case study (live on main, owner: Claude)
+- Justin (voice, Dec 11 8:50-8:55 AM): keep filling the work page before his 10:30 interview; "find the best match for each of the projects. And put it up", remixed visuals with changed names and data are OK, he'll say which to redo.
+- The United group (#tools-united) is now one `.cs` case study in the current-role format: route tracking reconciliation (98% fig), fleet management system, in-cab camera rollout, safety pull quote. Text reuses already-reviewed lines; group line now "10,000+ services a week, 80+ vehicles and 75+ staff across five departments" (resume facts).
+- Visual: assets/work/united/fleet-sheet-1200/2000.webp, cropped from the sample-data rebuild work-visuals/U1-uss-fleet-management.png (app chrome cut, "USS" removed from the header bar). Captioned as rebuilt with invented data.
+- Real source exists: Drive "USS Fleet Sheet" (Justin's own Google Sheet, 2023). A censored export of it could replace the rebuild, but it holds real drivers and plates and needs his yes.
+- Risk review: PASS (optional fixes applied). Open: Justin to glance that no invented driver surname matches a real coworker.
+
 ## Dec 11 PT (9:00 AM) - Report shots, visit counter (owner: Claude)
 - Live: Pareto (2022 panel) and Portfolio Health in Enterprise reporting; homepage "Work projects" thumbnail strip (full width); Data models line ends "...operating reviews and a centralized metric repository" (the acronym CMR was held by the risk review).
 - Live on Justin's typed yes (a8d7c8c): censored Centralized Metrics Repository shot replaces the Data models placeholder; censored Paving Field Value Tracking shot sits under the Pareto in Enterprise reporting. Alt text says "split by work type" (the review held "gas main classification").
