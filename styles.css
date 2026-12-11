@@ -1302,3 +1302,9 @@ h2 { font: 600 clamp(2rem, 1.5rem + 1.8vw, 3rem)/1.05 var(--serif); letter-spaci
 .wk-front:hover .wk-go span { margin-left: 4px; }
 @media (max-width: 720px) { .wk-front { padding: 22px 20px; } .wk-thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
 @media (prefers-reduced-motion: reduce) { .wk-thumbs li { transition: none; } .wk-front:hover .wk-thumbs li { transform: none; } }
+
+/* work page: role beside the name, contact section */
+.brand-role { margin-left: 4px; padding-left: 12px; border-left: 1px solid var(--line-2); font: 400 12.5px/1 var(--mono); color: var(--muted); letter-spacing: 0; }
+.contact h2 { font-size: clamp(1.8rem, 1.4rem + 1.4vw, 2.6rem); }
+.contact-line { margin-top: 12px; color: var(--muted); font-size: 17px; }
+.contact-links { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
