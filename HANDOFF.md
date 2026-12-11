@@ -1,5 +1,5 @@
 ## Dec 11 PT (7:08 AM) - Work page: Salesforce pricing analysis (live on main, owner: Claude)
-- Justin (voice, Dec 11): the tool is "SF pricing analysis": compares proposed vendor rates with existing vendors' rates across areas and work types, never existed before, a big help to sourcing.
+- Justin (voice, Dec 11): the tool is "SF pricing analysis": compares proposed vendor rates with existing vendors' rates across areas and work types, first time the comparison was automated for sourcing, so they no longer do it by hand (his correction, 7:05 AM).
 - It is the same tool as the old "Vendor price comparison" item in the current role's Tools story, so that item was renamed "Salesforce pricing analysis" and rewritten. Text only; his photos of it wait on his yes.
 - Risk review 5: PASS. Next: fine-tune wording with Justin. Blocker: none.
 
