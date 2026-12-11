@@ -1212,6 +1212,9 @@ h2 { font: 600 clamp(2rem, 1.5rem + 1.8vw, 3rem)/1.05 var(--serif); letter-spaci
 .cs-inset a, .cs-inset .cs-ph { box-shadow: 0 30px 60px -20px rgba(0,0,0,.98), 0 0 0 6px var(--bg); }
 .cs-solo .cs-main { width: 100%; }
 .cs-inset figcaption { display: none; }
+.cs-media.cs-media-two { padding-bottom: 30%; }
+.cs-media-two .cs-inset { width: 46%; }
+.cs-media-two .cs-inset-left { left: 0; right: auto; width: 38%; }
 .cs-col { display: grid; gap: clamp(36px, 4vw, 56px); min-width: 0; }
 .cs-more { width: 100%; }
 .cs-more.cs-narrow { width: 62%; }
@@ -1235,6 +1238,9 @@ h2 { font: 600 clamp(2rem, 1.5rem + 1.8vw, 3rem)/1.05 var(--serif); letter-spaci
   .cs-media { padding-bottom: 22%; }
   .cs-main { width: 92%; }
   .cs-inset { width: 56%; }
+  .cs-media.cs-media-two { padding-bottom: 40%; }
+  .cs-media-two .cs-inset { width: 52%; }
+  .cs-media-two .cs-inset-left { width: 44%; }
   .cs-more.cs-narrow { width: 80%; }
 }
 @media (prefers-reduced-motion: reduce) { .cs-shot a { transition: none; } .cs-shot a:hover { transform: none; } }
