@@ -6,6 +6,13 @@
 - No real Peaxy screenshots used. Real candidates if he wants them: Google Photos Mar 2022 "Hours Per User Per Week", May 2022 Data Studio 2021 dashboard photos, Jan 2022 board-deck slide email. Each needs censoring and his yes.
 - Next: redo whichever shots Justin flags. Blocker: none.
 
+## Dec 11 PT (9:15 AM) - Work page: USS case study visuals (live on main b30d13a, owner: Claude)
+- Justin's ask: camera in trucks, Azuga-style tracking, Field Service Lightning-style route with an exclamation flag. Kept the sample fleet sheet (his call).
+- Added in #cs-united: main = route-compliance (dispatch map, stop 5 flagged off route), inset = dash-cams-1049.webp (Wikimedia Commons File:Dashcams_P1210466.JPG, public domain by Fernost; car, not a USS truck, caption says so), then fleet sheet, then gps-tracking (narrow).
+- Map recreations are PIL drawings with invented units, routes and streets, no vendor logos, "Recreation · sample data" badge in the image. Sources: /home/claude/uss-vis/{common,gps,route}.py (not saved in repo; redraw from scratch if needed).
+- Stack line now names Azuga GPS and Field Service Lightning (his words). Fresh risk review: PASS; optional fixes applied (no 96% figure, stop numbers consistent).
+- Open: he may ask to retry any of the three; swap to his real fleet sheet only on his word.
+
 ## Dec 11 PT (9:10 AM) - Work page: United Site Services case study (live on main, owner: Claude)
 - Justin (voice, Dec 11 8:50-8:55 AM): keep filling the work page before his 10:30 interview; "find the best match for each of the projects. And put it up", remixed visuals with changed names and data are OK, he'll say which to redo.
 - The United group (#tools-united) is now one `.cs` case study in the current-role format: route tracking reconciliation (98% fig), fleet management system, in-cab camera rollout, safety pull quote. Text reuses already-reviewed lines; group line now "10,000+ services a week, 80+ vehicles and 75+ staff across five departments" (resume facts).
