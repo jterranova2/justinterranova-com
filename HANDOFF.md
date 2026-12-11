@@ -234,3 +234,10 @@ The work page's first tools group, `#tools-now` ("Current role"), shows sample b
 ## Tinker card animation (Dec 6, 2026, waiting on Justin's pick)
 - Goal: make clear the head is a camera on a gimbal, with the head visibly turning to look around. Three crude options were sketched (local only, not in the repo): A look around with a view cone, B follow a person with a viewfinder box, C name the parts (camera head, gimbal neck), then the head turns. Build only the one he picks, in `tinker.js` and the Tinker card.
 - Open fact: the site says the head is his old iPhone on a motorized gimbal; Justin mentioned an Insta360. Confirm the device before any wording names it.
+
+## Dec 11 PT - Past-role shots on the work page (Stuart, CEVA, MSC) (live on main, owner: Claude)
+
+Justin (8:55 AM voice): "find the best match for each of the projects. And put it up, and then I'll tell you which ones to try again with." Commit `3ff7bc6` puts the 8 recreated shots (made-up data, already in `assets/work/`) back as one `figure.cs-shot.tw-shot` at the top of each card: Stuart planner, capacity forecaster, load list, inventory map, crew analytics; CEVA SLA scoreboard; MSC Load List Recon, Fleet M&R. Commit `e4963a9` changes the shared `tw-note` to say earlier-role screens are recreations. Fresh risk review: all 8 PASS. Verified live.
+- Real shots found (censored, NOT live, waiting on Justin's yes): `/mnt/project-files/work-visuals/past-roles-real/censored/` CEVA "5K in 7 days" scoreboard (leak check PASS) and Stuart revenue/labor capacity forecaster (dates and "ASR" removed after leak check).
+- Still no image: CEVA attendance tracker (real photo is Google Photos IMG_2430, not reachable by connector), inventory reconciliation, camera system; MSC Excel help desk. No real MSC screenshots exist anywhere.
+- **Next step:** Justin says which shots to redo and whether the two real ones go up. **Blocker:** none.
