@@ -1,3 +1,8 @@
+## Dec 11 PT (7:08 AM) - Work page: Salesforce pricing analysis (live on main, owner: Claude)
+- Justin (voice, Dec 11): the tool is "SF pricing analysis": compares proposed vendor rates with existing vendors' rates across areas and work types, never existed before, a big help to sourcing.
+- It is the same tool as the old "Vendor price comparison" item in the current role's Tools story, so that item was renamed "Salesforce pricing analysis" and rewritten. Text only; his photos of it wait on his yes.
+- Risk review 5: PASS. Next: fine-tune wording with Justin. Blocker: none.
+
 ## Dec 11 PT (7:00 AM) - Work page: Justin's confirmed details added (live on main, owner: Claude)
 - Justin confirmed the held-back details on Dec 11 ("it was about 800 people across 4 shifts in a 600k sq foot warehouse"; "everything you have is right").
 - Added: CEVA header now gives the 600,000 sq ft warehouse and about 800 people across four shifts; new CEVA card "Attendance and budget tracker"; United header adds "the company's top safety branch in the country"; Stuart load-list adds trips back for missing parts down about 30%; MSC Fleet M&R adds repair depots across 21 ports. Also added United Site Services to the tools jump nav earlier today.
