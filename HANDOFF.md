@@ -1,3 +1,11 @@
+## Dec 11 PT (8:10 AM) - Work page: three more shots waiting on Justin's yes (owner: Claude)
+- Live: Enterprise reporting title now reads "One view of Construction Services and Paving" (d08d6ea). Justin: he started in paving, so paving can't drop out.
+- Waiting on his yes, committed on local branch pending-three-shots (not pushed), webps already in assets/work/current/:
+  - Data models (cs-4): his photo of a model view, names blurred, background flattened (data-model-1200/2000.webp). Replaces the "photo coming" slot. Only some relationship lines survived the screen's moire; a direct screenshot would look better.
+  - Enterprise reporting (cs-1): Portfolio Health front page as a second small inset at bottom left beside the Blanket PO details inset (portfolio-health-1200/1964.webp, class cs-inset-left, media class cs-media-two), and the paving Pareto report full width under it (paving-pareto-1200/2000.webp). Justin asked to keep category names readable on Portfolio Health; only numbers, dates, PO numbers and vendors are blurred.
+- Fresh leak checks: all three PASS (Pareto after four edge slivers were widened). Private sources C11, C12, C13 in work-visuals/current-job-private/censored/, scripts in _scripts/thread-model, thread-pareto, thread-bpo.
+- Next: on his yes, merge pending-three-shots, push, check the live page on desktop and mobile (the two-inset layout is untested in a browser). Blocker: his answer.
+
 ## Dec 11 PT (7:08 AM) - Work page: Salesforce pricing analysis (live on main, owner: Claude)
 - Justin (voice, Dec 11): the tool is "SF pricing analysis": compares proposed vendor rates with existing vendors' rates across areas and work types, first time the comparison was automated for sourcing, so they no longer do it by hand (his correction, 7:05 AM).
 - It is the same tool as the old "Vendor price comparison" item in the current role's Tools story, so that item was renamed "Salesforce pricing analysis" and rewritten. Text only; his photos of it wait on his yes.
