@@ -26,6 +26,22 @@
   <link rel="stylesheet" href="./assets/sjc-details-dec10.css">
   <script type="module" src="./assets/sjc-details-dec10.js"></script>
   <style>@media(max-width:640px) and (orientation:portrait){#poster{inset:0;width:100%;height:100%;object-fit:cover}}</style>
+  <style>
+  .ewr-credit-more { display: none; }
+  @media (max-width: 600px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+    #osm { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 6px; padding: 0;
+      max-width: calc(100vw - 18px); background: none; border: 0; box-shadow: none;
+      color: #fffaf0; text-shadow: 0 1px 2px #111, 0 0 3px #111; }
+    #osm a { color: inherit; }
+    #osm :is(.ewr-credit-desktop, .ewr-credit-label) { display: none; }
+    .ewr-credit-more { display: inline-block; position: static; }
+    .ewr-credit-more summary { cursor: pointer; list-style: none; padding: 1px 4px; }
+    .ewr-credit-more summary::-webkit-details-marker { display: none; }
+    .ewr-credit-more div { position: absolute; bottom: 100%; left: 0; min-width: max-content;
+      display: grid; padding: 5px 9px; border-radius: 6px; background: #101719; }
+    .ewr-credit-more div a { display: flex; align-items: center; min-height: 44px; }
+  }
+  </style>
 </head>
 <body>
   <script>
@@ -63,7 +79,7 @@
   <aside id="alert" class="sheet" role="status" hidden><div><b></b> <span></span></div><button type="button">Details</button></aside>
   <button id="compass" class="sheet" type="button" aria-label="Turn the map north-up"><span>N</span></button>
   <p id="toast" class="sheet" role="status" hidden></p>
-  <p id="osm"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a><span id="flights" hidden> · Flight data: <a target="_blank" rel="noopener"></a>, <a target="_blank" rel="noopener"></a></span></p>
+  <div id="osm"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a><span id="flights" hidden> · <span class="ewr-credit-label">Flight data: </span><a target="_blank" rel="noopener"></a>, <a target="_blank" rel="noopener"></a></span><span class="ewr-credit-desktop"> · <a href="https://liveminiatures.com/about/#visits" target="_blank" rel="noopener">Privacy</a></span><details class="ewr-credit-more"><summary>Credits</summary><div><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> <a href="https://liveminiatures.com/about/#visits" target="_blank" rel="noopener">Privacy</a></div></details></div>
   <section id="tv" tabindex="-1" aria-label="TV Mode. Press any key to leave." hidden><div class="brand"><p>Created by <b>Justin Terranova</b></p></div><div class="cap"><time></time><b></b><span></span></div><p>Press any key or tap to leave</p></section>
   <p id="status" role="status"><span class="wait">Unfolding the airport…</span><span class="bad">The map could not load. Please refresh.</span></p>
   <noscript>SJC Miniature needs JavaScript.</noscript>
