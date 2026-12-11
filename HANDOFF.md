@@ -1,3 +1,7 @@
+## Dec 10 PT - Round 2 Day/Night zoom-button parity on EWR & SJC (local branch `gemini/round2-dec10`, owner: Gemini)
+
+Branched fresh from `origin/main` (`af25a1a`) in worktree `C:\Users\jterr\Projects\jt-gemini-round2-dec10`. Added reactive `body.night .lm-zoom` / `body:not(.night) .lm-zoom` CSS rules (`5bf78d2` in `ewr/assets/ewr-details-858c9d999af5.css` and `sjc/assets/sjc-details-dec10.css`, CSS only) so `+`/`−` zoom buttons switch cleanly between warm daytime paper (`#fffaf0`) and dark night navy (`#1b2036`) whenever the user toggles Lighting between Day and Night. Verified at 1440×900 and 390×844 in both Night and Midday preview (screenshots kept outside repo). **Next step:** Claude review and push. **Blocker:** None.
+
 ## Dec 10 PT - Visual polish batch 3: EWR 390 open menu, EWR 1440 AirTrain spacing, SJC 390 Credits disclosure (local branch `gemini/polish-dec10`, owner: Gemini)
 
 Branched fresh from `origin/main` (`a604bc5`) in worktree `C:\Users\jterr\Projects\jt-gemini-polish-dec10`. Each fix is one small commit verified in Chrome at 1440×900 and 390×844 (screenshots kept outside the repo):
