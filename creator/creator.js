@@ -12,7 +12,7 @@
   function clearHash() { if (location.hash === '#creator') history.replaceState(null, '', location.pathname + location.search); }
   function quit() { try { localStorage.removeItem('jt-cr'); } catch (e) {} clearHash(); }
 
-  Promise.all([load(BASE + 'sb.js?v=1'), load(BASE + 'creator.css?v=4', true)])
+  Promise.all([load(BASE + 'sb.js?v=1'), load(BASE + 'creator.css?v=5', true)])
     .then(function () { return load(BASE + 'core.js?v=1'); })
     .then(function () { return window.JTC.state; })
     .then(function (st) {

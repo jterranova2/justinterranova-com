@@ -44,7 +44,7 @@ main.jtp-wrap { padding: 28px 0 80px; }
 .jtp-gate { padding: 80px 0; }
 .jtp-h1 { font-size: clamp(28px, 5vw, 40px); margin: 0 0 6px; letter-spacing: -.02em; }
 .jtp-h2 { font-size: 16px; margin: 0 0 10px; }
-main section { margin-top: 32px; }
+.jtp main section { margin-top: 32px; }
 .jtp-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 22px; }
 .jtp-stat { border: 1px solid var(--c-line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .jtp-stat b { font-size: 30px; line-height: 1.1; color: var(--c-acc); }

@@ -117,7 +117,7 @@
             (x.note ? '<p class="jtc-muted jtc-small">' + esc(x.note) + '</p>' : '') + '</article>';
         }).join('') + '</div>';
       rows.forEach(function (x) {
-        var card = main.querySelector('[data-slug="' + x.slug + '"]');
+        var card = main.querySelector('[data-slug="' + CSS.escape(x.slug) + '"]');
         [['original_key', '.jtp-o'], ['blurred_key', '.jtp-b']].forEach(function (k) {
           var key = x[k[0]];
           if (!key || (k[0] === 'blurred_key' && x.public_path)) return;

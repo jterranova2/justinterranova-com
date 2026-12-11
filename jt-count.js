@@ -8,7 +8,7 @@
    Tagged links: ?r=<tag> (letters, digits, - and _) is kept as the visit's campaign, with source 'tag', so a link made
    for one person shows as that tag in the owner's view. */
 (function () {
-  try { if (location.hash === '#creator' || localStorage.getItem('jt-cr') === '1') { var s = document.createElement('script'); s.src = '/creator/creator.js?v=3'; s.defer = true; document.head.appendChild(s); } } catch (e) {}
+  try { if (location.hash === '#creator' || localStorage.getItem('jt-cr') === '1') { var s = document.createElement('script'); s.src = '/creator/creator.js?v=4'; s.defer = true; document.head.appendChild(s); } } catch (e) {}
 })();
 (function () {
   var SB = 'https://bbrznvcfsrkdcppsphfi.supabase.co', KEY = 'sb_publishable_VcvK39pFfjGDswffVIMQEw_xuq4jHgh';
