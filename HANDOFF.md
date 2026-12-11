@@ -1,3 +1,7 @@
+## Dec 10 PT - San Jose single-row header (local branch `gemini/sjc-header-dec10`, owner: Gemini)
+
+Replaced the legacy two-row `airport-horizontal` toolbar on `sjc/index.html` with Newark's single-row `.ewr-details-bar` dropdown + Search header (`sjc/assets/sjc-details-dec10.css`, `sjc/assets/sjc-details-dec10.js`). This fixes the 390px header overlap/clipping on both `justinterranova.com/sjc/` and the `liveminiatures.com/sjc/` iframe (where opening the phone Menu clipped `"SJC Miniature"` against duplicate `Menu`/`Close` buttons and expanded a 3-row 202px button grid). Verified locally in Chrome at 1440px, 390px (closed, Menu open, and `Planes` panel open), and 320px (Menu open) with zero overlap, zero horizontal overflow, zero page errors, and preserved engine panels/controls. **Next step:** Justin visual approval before merging/publishing (also carry into the SJC engine build if rebuilt from source). **Blocker:** None (awaiting Justin's explicit yes to publish).
+
 ## Dec 7 PT - Home and miniature arrows
 
 Standalone Newark shows Home and the same wrap-around miniature arrows as its Gallery header. Its previous and next links open on Live Miniatures. This header remains hidden in the Gallery iframe so only one header appears.
