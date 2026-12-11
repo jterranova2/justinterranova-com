@@ -22,7 +22,7 @@ html.ewr-details body #side:has(#card:not(.open)) #lightchip:not([hidden]){posit
 .ewr-details #side #card.open{min-width:0}
 .ewr-details body:has(#tv:not([hidden])) .ewr-details-bar{display:none}
 @media(max-width:540px){.ewr-details #side #panel{max-height:min(52dvh,420px)}}
-@media(max-width:419px){.ewr-details-bar{gap:5px}.ewr-details-name{flex:none}.ewr-details-status span{max-width:42px;overflow:hidden;text-overflow:ellipsis}.ewr-details-search span{display:none}.ewr-details-bar select{max-width:130px}}
+@media(max-width:419px){.ewr-details-bar{gap:5px}.ewr-details-name{flex:none}.ewr-details-status span{max-width:42px;overflow:hidden;text-overflow:ellipsis}.ewr-details-bar:not(.lm-phone-closed) .ewr-details-status span{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}.ewr-details-search span{display:none}.ewr-details-bar select{min-width:0;max-width:136px;padding:0 7px}}
 @media(max-width:355px){.ewr-details-name{font-size:12px}.ewr-details-status span{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}}
 @media(pointer:coarse){.ewr-details-bar :is(select,button),.ewr-details #side #back{min-height:44px;min-width:44px}}
 @media(prefers-reduced-transparency:reduce){.ewr-details .ewr-details-bar{background:#142023;backdrop-filter:none}}
