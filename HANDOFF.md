@@ -3,6 +3,15 @@
 - It is the same tool as the old "Vendor price comparison" item in the current role's Tools story, so that item was renamed "Salesforce pricing analysis" and rewritten. Text only; his photos of it wait on his yes.
 - Risk review 5: PASS. Next: fine-tune wording with Justin. Blocker: none.
 
+
+## Dec 11 PT (7:40 AM) - Work page: three new shots live (723af8e)
+
+- Tools story (cs-3): Salesforce pricing analysis is the inset (pricing-analysis-1200/1948.webp); the invoice reconciliation split screen (accounting left, Salesforce right) sits full width under it (invoice-recon-1200/2000.webp). The "photo coming" placeholder is gone. Justin said yes to both on Dec 11.
+- Maps story (cs-2): Justin's own screenshot of the SF map 3D city view, cropped to the skyline, Embarcadero, SoMa and the Bay Bridge with the "Created by Justin Terranova" credit (sf-map-3d-720/926.webp), placed under the paving map at 62% width.
+- New layout piece: `.cs-col` wraps `.cs-media` plus a `.cs-more` figure (`.cs-narrow` = 62%), in styles.css after `.cs-inset figcaption`.
+- Risk review: header field names on the invoice shot and two pricing headers were blurred after review (private sources C9v2 and C7v4 in work-visuals/current-job-private/censored/). Pricing alt text kept generic.
+- Still open: the Data models "photo coming" slot.
+
 ## Dec 11 PT (7:00 AM) - Work page: Justin's confirmed details added (live on main, owner: Claude)
 - Justin confirmed the held-back details on Dec 11 ("it was about 800 people across 4 shifts in a 600k sq foot warehouse"; "everything you have is right").
 - Added: CEVA header now gives the 600,000 sq ft warehouse and about 800 people across four shifts; new CEVA card "Attendance and budget tracker"; United header adds "the company's top safety branch in the country"; Stuart load-list adds trips back for missing parts down about 30%; MSC Fleet M&R adds repair depots across 21 ports. Also added United Site Services to the tools jump nav earlier today.
