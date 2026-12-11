@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../styles.css?v=54" />
+  <link rel="stylesheet" href="../../styles.css?v=55" />
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
   <link rel="canonical" href="https://www.justinterranova.com/projects/work/" />
@@ -130,7 +130,7 @@
     <section class="hero p-hero" aria-labelledby="p-h">
       <div class="wrap">
         <p class="crumbs"><a href="../../#work">Things I've built</a> <span aria-hidden="true">/</span> Work projects</p>
-        <div class="p-hero-grid" style="grid-template-columns:minmax(0,1fr)">
+        <div class="p-hero-grid p-hero-hub">
           <div class="hero-copy">
             <p class="eyebrow">Work projects &middot; 2006 to now</p>
             <h1 id="p-h">Work projects</h1>
@@ -142,13 +142,29 @@
             </div>
           </div>
 
+          <nav class="hub" aria-label="What I build">
+            <svg class="hub-spokes" viewBox="0 0 4 3" preserveAspectRatio="none" aria-hidden="true">
+              <g><line x1="2" y1="1.5" x2=".5" y2=".5"/><line x1="2" y1="1.5" x2="1.5" y2=".5"/><line x1="2" y1="1.5" x2="2.5" y2=".5"/><line x1="2" y1="1.5" x2="3.5" y2=".5"/><line x1="2" y1="1.5" x2=".5" y2="1.5"/><line x1="2" y1="1.5" x2="3.5" y2="1.5"/><line x1="2" y1="1.5" x2=".5" y2="2.5"/><line x1="2" y1="1.5" x2="1.5" y2="2.5"/><line x1="2" y1="1.5" x2="2.5" y2="2.5"/><line x1="2" y1="1.5" x2="3.5" y2="2.5"/></g>
+            </svg>
+            <a class="hub-node" href="#cs-models"><b>Data models</b><span>Utilities</span></a>
+            <a class="hub-node" href="#tools-msc"><b>Reconciliation</b><span>Shipping</span></a>
+            <a class="hub-node" href="#cs-reporting"><b>KPI scorecards</b><span>Utilities</span></a>
+            <a class="hub-node" href="#cs-maps"><b>Maps</b><span>Utilities</span></a>
+            <a class="hub-node" href="#cs-tools"><b>Automation</b><span>Utilities</span></a>
+            <p class="hub-core"><b>Data + AI systems</b><span>built inside the operations they run</span></p>
+            <a class="hub-node" href="#cs-united"><b>Fleet management</b><span>Site services</span></a>
+            <a class="hub-node" href="#cs-peaxy-log"><b>Cost analysis</b><span>Industrial AI</span></a>
+            <a class="hub-node" href="#cs-peaxy-finance"><b>Forecasts</b><span>Industrial AI</span></a>
+            <a class="hub-node" href="#tools-stuart"><b>Planning systems</b><span>Event services</span></a>
+            <a class="hub-node" href="#now"><b>AI agents</b><span>Today</span></a>
+          </nav>
         </div>
 
         <ul class="figs" aria-label="The work by the numbers">
           <li><p class="r-fig">$2.3M</p><p>a year saved by one reconciliation automation I built at MSC</p></li>
           <li><p class="r-fig">$3M+</p><p>cut from fleet maintenance across a national operation</p></li>
           <li><p class="r-fig">250+</p><p>associates led on one Tesla contract</p></li>
-          <li><p class="r-fig">8</p><p>employers on two continents, in five industries</p></li>
+          <li><p class="r-fig">5</p><p>industries, from shipping and freight to utilities</p></li>
         </ul>
       </div>
     </section>
@@ -230,9 +246,9 @@
               <h4 class="cs-title" id="cs-3">Days of manual work, down to a routine run</h4>
               <p class="cs-deck">Reconciliation tools for the jobs people did by hand.</p>
               <ul class="cs-items cs-figs">
-                <li><span class="cs-fig">&minus;70%</span><span><b>Accrual management system.</b> A week of manual accrual work now takes about a day. A 16-table Power BI model matches every tag to its invoice lines and applies the rules people used to work out by hand.</span></li>
-                <li><span class="cs-fig">&minus;43%</span><span><b>Invoice reconciliation.</b> An Excel and VBA run replaced a manual check of every paving contractor invoice. Invoices clear faster.</span></li>
-                <li><span class="cs-fig">1st</span><span><b>Job status lookup report.</b> The first place any field job can be found and its status checked.</span></li>
+                <li><span class="cs-fig">&minus;70%<small>time on accruals</small></span><span><b>Accrual management system.</b> A week of manual accrual work now takes about a day. A 16-table Power BI model matches every tag to its invoice lines and applies the rules people used to work out by hand.</span></li>
+                <li><span class="cs-fig">&minus;43%<small>invoice processing time</small></span><span><b>Invoice reconciliation.</b> An Excel and VBA run replaced a manual check of every paving contractor invoice. Invoices clear faster.</span></li>
+                <li><span class="cs-fig" aria-hidden="true"></span><span><b>Job status lookup report.</b> The first place any field job can be found and its status checked.</span></li>
                 <li><span class="cs-fig" aria-hidden="true"></span><span><b>Process check report.</b> Matches ERP records against Salesforce, so each paving job&rsquo;s life cycle shows as started or finished.</span></li>
                 <li><span class="cs-fig" aria-hidden="true"></span><span><b>Salesforce pricing analysis.</b> Compares proposed vendor rates against existing vendors&rsquo; rates across areas and work types. It was the first time the sourcing department had this comparison automated, so they no longer do it by hand.</span></li>
                 <li><b>Forms and automated emails.</b> I troubleshoot and optimize field forms used at scale, bring their responses into the data models, and build Power Automate flows that send the right emails as soon as a form is submitted.</li>
@@ -293,7 +309,7 @@
               <h4 class="cs-title" id="cs-u1">Every truck and driver in one view</h4>
               <p class="cs-deck">The systems I built to keep 80+ vehicles road-ready and route compliance on track.</p>
               <ul class="cs-items cs-figs">
-                <li><span class="cs-fig">98%</span><span><b>Route tracking reconciliation.</b> I built tracking to reconcile how routes and stop times were recorded against the branch&rsquo;s reports, and worked with leadership to refine how route compliance was measured. Route compliance rose from 92% to 98%.</span></li>
+                <li><span class="cs-fig">98%<small>route compliance, up from 92%</small></span><span><b>Route tracking reconciliation.</b> I built tracking to reconcile how routes and stop times were recorded against the branch&rsquo;s reports, and worked with leadership to refine how route compliance was measured. Route compliance rose from 92% to 98%.</span></li>
                 <li><span class="cs-fig" aria-hidden="true"></span><span><b>Fleet management system.</b> Every truck&rsquo;s status, drivers, documents, camera and inspections in one view. Rules flag a unit that&rsquo;s down, a lapsed registration, insurance or inspection, a camera that stops reporting and a driver booked on two trucks.</span></li>
                 <li><span class="cs-fig" aria-hidden="true"></span><span><b>In-cab camera rollout.</b> I led the rollout of AI driver cameras and fleet telematics across the branch, and owned the installs, troubleshooting, ordering and hardware.</span></li>
               </ul>
@@ -357,7 +373,7 @@
               <h4 class="cs-title" id="cs-p2">Cost, revenue and the story for leadership</h4>
               <p class="cs-deck">Project accounting that showed a budget problem while there was still time to act, and the materials leadership took into the room.</p>
               <ul class="cs-items cs-figs">
-                <li><span class="cs-fig">&minus;15%</span><span><b>VPP tracking system.</b> Project accounting for the virtual power plant program, in my first stint: cost and time tracked across every project, on programs up to $8M in annual revenue, with reports and visuals built on that data. It was behind a 15% cut in labor cost.</span></li>
+                <li><span class="cs-fig">&minus;15%<small>labor cost</small></span><span><b>VPP tracking system.</b> Project accounting for the virtual power plant program, in my first stint: cost and time tracked across every project, on programs up to $8M in annual revenue, with reports and visuals built on that data. It was behind a 15% cut in labor cost.</span></li>
                 <li><span class="cs-fig" aria-hidden="true"></span><span><b>Budgeting and forecasting report.</b> Built in Google Data Studio, now Looker Studio.</span></li>
                 <li><span class="cs-fig" aria-hidden="true"></span><span><b>Pitch decks.</b> Decks and visuals in Figma to help leadership prepare for sales pitches, turned around quickly in several versions.</span></li>
                 <li><span class="cs-fig" aria-hidden="true"></span><span><b>Outreach campaign.</b> I led a LinkedIn outreach campaign for the company&rsquo;s battery manufacturing analytics software, and found leads for it.</span></li>
