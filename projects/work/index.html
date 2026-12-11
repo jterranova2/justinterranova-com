@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../styles.css?v=51" />
+  <link rel="stylesheet" href="../../styles.css?v=52" />
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
   <link rel="canonical" href="https://www.justinterranova.com/projects/work/" />
@@ -176,40 +176,97 @@
           <p class="sec-num">The tools</p>
           <h2 id="tools-h">The tools behind the results</h2>
           <p class="tw-lede">Nobody assigned me most of these. I was running warehouses, crews and programs, and whenever I couldn't see the work clearly enough to lead it, I built the thing that showed it: clean data at the source, the logic in the middle, and a screen people actually wanted to look at. I started in spreadsheets and taught myself VBA, data modeling and BI along the way, years before I held a technical title. The skill came from the work, and the teams kept using what I built.</p>
-          <p class="tw-note">Internal reports and company data are not shared here.</p>
+          <p class="tw-note">Current-role screens are photos of my real reports, with figures and names hidden. No confidential figures, names or records are shown.</p>
           <nav class="tw-jump" aria-label="Tools by employer"><a href="#tools-now">Current role</a><a href="#tools-peaxy">Peaxy</a><a href="#tools-stuart">Stuart Event Rentals</a><a href="#tools-ceva">CEVA Logistics</a><a href="#tools-msc">MSC</a></nav>
         </header>
       <div class="tw-group" id="tools-now">
         <div class="tw-ghead">
           <h3>Current role</h3>
           <p class="tw-when">Project Manager IV, Lead BI Developer and Data Model Architect &middot; PG&amp;E Construction Services (contract) &middot; 2024 to now</p>
-          <p class="tw-gline">I build the reporting and data models that Construction Services uses to monitor performance, track purchasing, and see how field work is moving. That work spans paving, field operations, work execution, and sourcing.</p>
+          <p class="tw-gline">I started in paving and now build for Construction Services as a whole. Much of this started on my own initiative: I saw the need, built it, and teams kept using it. Four stories, from the organization-wide view down to the models underneath.</p>
         </div>
-        <div class="tw-grid">
-          <article class="tw-case">
-            <span class="tw-tool">Power BI · Performance</span>
-            <h4>KPI monitoring across Construction Services</h4>
-            <p class="tw-cap">I built organization-wide reporting so teams and leaders can track performance against targets and see where results need attention.</p>
+
+        <div class="cs-list">
+          <article class="cs" id="cs-reporting" aria-labelledby="cs-1">
+            <div class="cs-text">
+              <p class="cs-kicker"><span class="cs-n">01</span>Enterprise reporting</p>
+              <h4 class="cs-title" id="cs-1">One view of Construction Services</h4>
+              <p class="cs-deck">The organization-level reporting I build now: every department&rsquo;s KPIs and every department&rsquo;s blanket purchase orders, each on one model.</p>
+              <ul class="cs-items">
+                <li><b>KPI scorecard.</b> Every department&rsquo;s key metrics on one page, each with its target and a red, amber or green status that updates live. Targets sit in an editable sheet, so they change without anyone touching the report. I present it in operations meetings.</li>
+                <li><b>Blanket PO tracking.</b> Every department&rsquo;s blanket POs on one model. Each gets a run rate, a projected run-out date and a risk class, and the ones that need attention rise to page one, so a top-up or renewal starts before work stops.</li>
+              </ul>
+              <blockquote class="cs-pull"><p>My way of showing live red, amber and green status became the standard across Construction Services.</p></blockquote>
+              <p class="cs-stack"><span>Power BI</span><span>Lean data model</span><span>Editable targets sheet</span></p>
+            </div>
+            <div class="cs-media">
+              <figure class="cs-shot cs-main">
+                <a href="../../assets/work/current/kpi-scorecard-2000.webp" data-cap="KPI scorecard. Real report, numbers and names blurred."><img src="../../assets/work/current/kpi-scorecard-1200.webp" srcset="../../assets/work/current/kpi-scorecard-1200.webp 1200w, ../../assets/work/current/kpi-scorecard-2000.webp 2000w" sizes="(max-width: 860px) 92vw, 680px" width="1200" height="650" alt="KPI scorecard: metrics grouped by functional area with quarterly targets and red, amber and green status by quarter. Numbers and names blurred." loading="lazy" decoding="async"></a>
+              </figure>
+              <figure class="cs-shot cs-inset">
+                <a href="../../assets/work/current/bpo-details-2000.webp" data-cap="Blanket PO tracking. Real report, numbers and names blurred."><img src="../../assets/work/current/bpo-details-1200.webp" srcset="../../assets/work/current/bpo-details-1200.webp 1200w, ../../assets/work/current/bpo-details-2000.webp 2000w" sizes="(max-width: 860px) 92vw, 680px" width="1200" height="608" alt="Blanket PO details: every PO with its percent remaining shaded red to green and a risk class. Numbers and names blurred." loading="lazy" decoding="async"></a>
+              </figure>
+            </div>
           </article>
-          <article class="tw-case">
-            <span class="tw-tool">Power BI · Purchasing</span>
-            <h4>BPO tracking</h4>
-            <p class="tw-cap">I built reporting that gives Construction Services a shared view of its purchase orders and their status.</p>
+
+          <article class="cs" id="cs-maps" aria-labelledby="cs-2">
+            <div class="cs-text">
+              <p class="cs-kicker"><span class="cs-n">02</span>Maps</p>
+              <h4 class="cs-title" id="cs-2">Putting field work on the map</h4>
+              <p class="cs-deck">GIS where the team already works, and a San Francisco map I built on my own time.</p>
+              <ul class="cs-items">
+                <li><b>Paving activity map.</b> The paving team&rsquo;s first visual layer over every tag, job and work order in an area. I reshaped the address data so every tag lands on a Bing map inside Power BI, with views by owner, vendor and tag age. No paid mapping add-on was needed.</li>
+                <li><b>San Francisco map</b> <span class="cs-tag">Personal project</span> Built from public city data, it gives construction managers one view of what matters near a job: construction work, permits, traffic and loading zone issues that make it hard to stage equipment. Lookup by latitude and longitude, address or property line is built to help permitting teams judge where permits fit and why, and a permit tracker brings up permit details quickly.</li>
+              </ul>
+              <p class="cs-stack"><span>Power BI</span><span>Bing Maps</span><span>Star-schema model</span></p>
+            </div>
+            <div class="cs-media">
+              <figure class="cs-shot cs-main">
+                <a href="../../assets/work/current/paving-map-2000.webp" data-cap="Paving activity map. Real report, names blurred."><img src="../../assets/work/current/paving-map-1200.webp" srcset="../../assets/work/current/paving-map-1200.webp 1200w, ../../assets/work/current/paving-map-2000.webp 2000w" sizes="(max-width: 860px) 92vw, 680px" width="1200" height="667" alt="Paving activity map in Power BI: open tags plotted on a Bing map, colored by owner and sized by area, with filters across the top. Names blurred." loading="lazy" decoding="async"></a>
+              </figure>
+              <figure class="cs-shot cs-inset"><a href="../../assets/work/current/sf-map-958.webp" data-cap="San Francisco map, a personal project: property lines, permits and latitude and longitude lookup around one address. Parcels and permits from DataSF, imagery from NOAA NGS, base map &copy; OpenStreetMap contributors."><img src="../../assets/work/current/sf-map-958.webp" width="958" height="600" alt="My San Francisco map in its permitting view: aerial imagery with property lines, an address search, a latitude and longitude lookup and nearby street permits." loading="lazy" decoding="async"></a></figure>
+            </div>
           </article>
-          <article class="tw-case">
-            <span class="tw-tool">Power BI · Data modeling</span>
-            <h4>Field operations and work execution</h4>
-            <p class="tw-cap">I built multiple data models for field and work execution teams. They bring work-order data together so teams can see what’s open, what’s aging, and where to follow up.</p>
+
+          <article class="cs" id="cs-tools" aria-labelledby="cs-3">
+            <div class="cs-text">
+              <p class="cs-kicker"><span class="cs-n">03</span>Tools</p>
+              <h4 class="cs-title" id="cs-3">Days of manual work, down to a routine run</h4>
+              <p class="cs-deck">Reconciliation tools for the jobs people did by hand.</p>
+              <ul class="cs-items cs-figs">
+                <li><span class="cs-fig">&minus;70%</span><span><b>Accrual management system.</b> A week of manual accrual work now takes about a day. A 16-table Power BI model matches every tag to its invoice lines and applies the rules people used to work out by hand.</span></li>
+                <li><span class="cs-fig">&minus;43%</span><span><b>Invoice reconciliation.</b> An Excel and VBA run replaced a manual check of every paving contractor invoice. Invoices clear faster.</span></li>
+                <li><span class="cs-fig">1st</span><span><b>Job status lookup report.</b> The first place any field job can be found and its status checked.</span></li>
+              </ul>
+              <p class="cs-stack"><span>Power BI</span><span>Excel + VBA</span></p>
+            </div>
+            <div class="cs-media">
+              <figure class="cs-shot cs-main">
+                <a href="../../assets/work/current/accrual-report-2000.webp" data-cap="Accrual management system. Real report, numbers and names blurred."><img src="../../assets/work/current/accrual-report-1200.webp" srcset="../../assets/work/current/accrual-report-1200.webp 1200w, ../../assets/work/current/accrual-report-2000.webp 2000w" sizes="(max-width: 860px) 92vw, 680px" width="1200" height="433" alt="Accrual management report: one line per tag and invoice line with its status and accrual type. Numbers and names blurred." loading="lazy" decoding="async"></a>
+              </figure>
+              <figure class="cs-shot cs-inset cs-empty" data-slot="Invoice reconciliation">
+                <div class="cs-ph"><span>Invoice reconciliation &middot; photo coming</span></div>
+              </figure>
+            </div>
           </article>
-          <article class="tw-case">
-            <span class="tw-tool">Power BI · Data modeling</span>
-            <h4>Sourcing and cross-team reporting</h4>
-            <p class="tw-cap">I built data models for Sourcing and other departments, giving each team a reporting view that fits its work and a repeatable way to answer recurring questions.</p>
-          </article>
-          <article class="tw-case">
-            <span class="tw-tool">Excel + VBA · Automation</span>
-            <h4>Invoice reconciliation</h4>
-            <p class="tw-cap">I built a tool that checks invoices against agreements, rates, and sign-offs, and sends only the exceptions for review. It cut invoice processing time by 43%.</p>
+
+          <article class="cs" id="cs-models" aria-labelledby="cs-4">
+            <div class="cs-text">
+              <p class="cs-kicker"><span class="cs-n">04</span>Data models</p>
+              <h4 class="cs-title" id="cs-4">The models underneath</h4>
+              <p class="cs-deck">Everything above runs on models and dataflows I designed.</p>
+              <ul class="cs-items">
+                <li><b>Unified paving model.</b> The centralized paving data model: regional pulls appended into one fact on shared owner, vendor, region, project and date dimensions.</li>
+                <li><b>Dataflows.</b> Power BI dataflows from Salesforce and other source systems feed the data model and semantic layer, and self-serve dashboards replaced manual weekly reports.</li>
+                <li><b>Automation.</b> Automated email systems built on the same dataflows.</li>
+              </ul>
+              <p class="cs-stack"><span>Power BI dataflows</span><span>Semantic model</span><span>Salesforce</span></p>
+            </div>
+            <div class="cs-media cs-solo">
+              <figure class="cs-shot cs-main cs-empty" data-slot="Data model view">
+                <div class="cs-ph"><span>Data model view &middot; photo coming</span></div>
+              </figure>
+            </div>
           </article>
         </div>
       </div>
@@ -355,6 +412,25 @@
       <p>No tracking, no cookies.</p>
     </div>
   </footer>
+  <dialog class="cs-lb" id="cs-lb" aria-label="Screenshot"><div class="cs-lb-bar"><span class="cs-lb-cap"></span><button class="cs-lb-x" type="button" aria-label="Close">&times;</button></div><img alt=""></dialog>
+  <script>
+  (function () {
+    var lb = document.getElementById('cs-lb');
+    if (!lb || typeof lb.showModal !== 'function') return;
+    var img = lb.querySelector('img'), cap = lb.querySelector('.cs-lb-cap');
+    document.querySelectorAll('.cs-shot a').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var i = a.querySelector('img');
+        img.src = a.href; img.alt = i ? i.alt : '';
+        cap.textContent = a.getAttribute('data-cap') || '';
+        lb.showModal();
+      });
+    });
+    lb.querySelector('.cs-lb-x').addEventListener('click', function () { lb.close(); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+  })();
+  </script>
   <script src="../../script.js?v=8" defer></script>
 </body>
 </html>
