@@ -54,7 +54,7 @@
   <header class="top">
     <div class="wrap top-inner">
       <a class="brand" href="../../">Justin Terranova</a>
-      <nav class="top-nav" aria-label="Site">
+      <nav class="top-nav" id="site-nav" aria-label="Site">
         <a class="hide-sm" href="../../#results">Results</a>
         <a class="hide-sm" href="../../#experience">Experience</a>
         <a href="../work/">Work projects</a>
@@ -62,6 +62,7 @@
         <a href="../../resume.html">Resume</a>
         <a class="hide-sm" href="../../#contact">Contact</a>
       </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span></button>
     </div>
   </header>
 
@@ -217,6 +218,7 @@
   <script>
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) { var v = document.querySelector(".shot-video"); if (v) { v.removeAttribute("autoplay"); v.pause(); v.controls = true; } }
   </script>
-  <script src="../../jt-count.js?v=4" defer></script>
+  <script src="/menu.js?v=1" defer></script>
+  <script src="../../jt-count.js?v=5" defer></script>
 </body>
 </html>

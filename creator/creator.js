@@ -12,7 +12,7 @@
   function clearHash() { if (location.hash === '#creator') history.replaceState(null, '', location.pathname + location.search); }
   function quit() { try { localStorage.removeItem('jt-cr'); } catch (e) {} clearHash(); }
 
-  Promise.all([load(BASE + 'sb.js?v=1'), load(BASE + 'creator.css?v=5', true)])
+  Promise.all([load(BASE + 'sb.js?v=1'), load(BASE + 'creator.css?v=6', true)])
     .then(function () { return load(BASE + 'core.js?v=1'); })
     .then(function () { return window.JTC.state; })
     .then(function (st) {
@@ -35,7 +35,7 @@
     var wrap = document.createElement('span'); wrap.className = 'jtc-navitem' + (nav ? '' : ' jtc-float');
     wrap.innerHTML = '<button type="button" class="jtc-dot" aria-label="Creator menu" aria-expanded="false" aria-haspopup="true"><span></span></button>' +
       '<span class="jtc-drop" hidden><a href="/creator/">Tracking</a><a href="/creator/photos/">Work photos</a><button type="button">Sign out</button></span>';
-    (nav || document.body).appendChild(wrap);
+    if (nav) nav.after(wrap); else document.body.appendChild(wrap);
     var b = wrap.querySelector('.jtc-dot'), drop = wrap.querySelector('.jtc-drop');
     function set(open) { drop.hidden = !open; b.setAttribute('aria-expanded', String(open)); }
     b.onclick = function (e) { e.stopPropagation(); set(drop.hidden); };

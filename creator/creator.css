@@ -7,7 +7,8 @@
 .jtc-navitem { position: relative; display: inline-flex; align-items: center; flex: none; }
 .jtc-float { position: fixed; top: 16px; right: 12px; z-index: 1000; }
 /* Phones: the nav is already full, so the dot sits over the header's right edge and takes no room. */
-@media (max-width: 700px) { .top-nav > .jtc-navitem { position: absolute; top: 50%; right: 2px; transform: translateY(-50%); z-index: 20; } .top-nav > .jtc-navitem .jtc-dot { width: 22px; height: 22px; background: rgba(10,12,13,.95); } }
+.top-inner > .jtc-navitem { margin-left: 14px; }
+@media (max-width: 900px) { .top-inner > .jtc-navitem { margin-left: auto; } .top-inner > .jtc-navitem + .menu-btn { margin-left: 6px; } .top-inner > .jtc-navitem .jtc-dot { width: 22px; height: 22px; } }
 .jtc-dot { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--c-line); background: transparent; display: grid; place-items: center; cursor: pointer; padding: 0; }
 .jtc-dot span { width: 8px; height: 8px; border-radius: 50%; background: var(--c-acc); box-shadow: 0 0 10px var(--c-acc); }
 .jtc-dot:focus-visible, .jtc-drop a:focus-visible, .jtc-drop button:focus-visible { outline: 2px solid var(--c-acc); outline-offset: 2px; }
