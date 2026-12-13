@@ -1,3 +1,10 @@
+## Dec 13 PT (12:45 AM) - Name picker: new lists start with no last name (live on main, owner: Claude)
+- Justin (typed, Dec 13): new lists on /names should start blank instead of "Terranova"; his existing list keeps "Terranova" and its ratings. Friends are about to use it.
+- `names/index.html`: only a list whose key the page has just made up starts with a blank last name, saved with the list so the partner's phone sees it too. Any list opened by an existing key (link or saved on the device) keeps the old default, so lists that never saved a last name still show "Terranova". Setup's last name box says "Your last name", and the welcome note asks for it while it's blank.
+- Tested on a local copy against a stand-in database (never the live one): new list, partner link, a list like Justin's on a new device and with saved data, an old list with no saved setup, typing a last name, reload. Fresh risk review: SHIP.
+- Side effect: each first visit to bare /names/ now saves a tiny setup record for its new list right away (before, nothing was saved until someone acted).
+- /names/preview is unchanged.
+
 ## Dec 11 PT (9:00 AM) - Work page: Peaxy as two case studies (live on main, b241100, owner: Claude)
 - Justin (voice, 8:55 AM): put up the best-matching visual for each project, remixed with made-up names and data where no real shot exists; he'll say which to redo.
 - Peaxy group now uses the .cs case-study layout: 01 Program Log (dashboard main, logbook inset, hours per person below) and 02 Programs and leadership (VPP tracking -15%, budgeting and forecasting report, Figma pitch decks, LinkedIn outreach; program metrics shot). Gline says Peaxy screens are recreations.

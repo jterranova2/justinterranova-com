@@ -213,7 +213,7 @@ textarea{display:block;width:100%;margin:8px 0;min-height:110px;padding:12px 14p
       <h2 class="title">Setup</h2>
       <label class="field">First player<input type="text" id="n0" maxlength="16" autocomplete="off" placeholder="Dad"></label>
       <label class="field">Second player<input type="text" id="n1" maxlength="16" autocomplete="off" placeholder="Mom"></label>
-      <label class="field">Last name<input type="text" id="sur" maxlength="24" autocomplete="off"></label>
+      <label class="field">Last name<input type="text" id="sur" maxlength="24" autocomplete="off" placeholder="Your last name"></label>
       <p id="saveinfo" class="muted small"></p>
       <div id="sitebox" hidden>
         <p class="sec">Your shared list</p>
@@ -304,10 +304,10 @@ const PREVIEW=false;
 const RK="boy-name-picker-room"+(PREVIEW?"-preview":"");
 const IN_CLAUDE=!!(window.claude&&typeof window.claude.use==="function");
 const SITE=!IN_CLAUDE&&/^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.(firebaseio\.com|firebasedatabase\.app)$/.test(SITE_DB);
-let room="",pParam=null,importRaw="";
+let room="",pParam=null,importRaw="",newList=false;
 if(SITE){try{const q=new URLSearchParams(location.search),k=(q.get("k")||"").replace(/[^A-Za-z0-9_-]/g,"").slice(0,64);
   room=k.length>=20?k:(localStorage.getItem(RK)||"");
-  if(room.length<20){const a=new Uint8Array(24);crypto.getRandomValues(a);room=[...a].map(b=>"abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b%56]).join("")}
+  if(room.length<20){newList=true;const a=new Uint8Array(24);crypto.getRandomValues(a);room=[...a].map(b=>"abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b%56]).join("")}
   localStorage.setItem(RK,room);
   if(q.get("p")==="0"||q.get("p")==="1")pParam=+q.get("p");
   if(location.hash.startsWith("#import="))importRaw=location.hash.slice(8);
@@ -573,7 +573,7 @@ function renderRate(D){const R=RR,o=1-me,locked=R.stage>=2,mine=fin1(me);
     f.textContent=mine?"Rate more names":finArm?"Tap again to finish round 1":"I'm done with round 1";f.classList.toggle("primary",!mine&&(done||!!finArm))}
   for(const id of ["styles","addf","hint"])$(id).hidden=locked||mine;
   {const el=$("hello"),show=SITE&&R.stage===1&&!mine&&R.r1[me]===0&&!helloSeen();el.hidden=!show;
-    if(show)setHTML(el,`<h2>Welcome, ${esc(pn(me))}!</h2><p>Let's pick a boy name together. Here's how it works:</p><ol><li><b>Round 1:</b> rate names Love, Maybe or No. Swipe the card or tap the buttons. Rate as many as you like, then tap I'm done with round 1.</li><li><b>Round 2:</b> score the names you both liked, from 1 to 5.</li><li><b>Round 3:</b> score the top few, from 1 to 10.</li><li><b>The big reveal:</b> your top match, then the runners-up.</li></ol><p class="muted small">Everything saves as you go, so you can stop and come back with this same link.</p><button class="btn" id="hellogo">Let's go</button>`)}
+    if(show)setHTML(el,`<h2>Welcome, ${esc(pn(me))}!</h2><p>Let's pick a boy name together. Here's how it works:</p><ol><li><b>Round 1:</b> rate names Love, Maybe or No. Swipe the card or tap the buttons. Rate as many as you like, then tap I'm done with round 1.</li><li><b>Round 2:</b> score the names you both liked, from 1 to 5.</li><li><b>Round 3:</b> score the top few, from 1 to 10.</li><li><b>The big reveal:</b> your top match, then the runners-up.</li></ol>${S.set.sur.trim()?"":`<p>Add your last name in Setup (the button at the top right) to see each name in full.</p>`}<p class="muted small">Everything saves as you go, so you can stop and come back with this same link.</p><button class="btn" id="hellogo">Let's go</button>`)}
   {const r=D.filter(x=>sc(me,x.n)!==null).length;$("prog").textContent=`${r.toLocaleString("en-US")} rated · ${(D.length-r).toLocaleString("en-US")} new to go`}
   const styles=["All",...(D.some(x=>x.s==="Fresh picks")?["Fresh picks"]:[]),...STYLES,...(D.some(x=>x.s==="Yours")?["Yours"]:[])];
   setHTML($("styles"),styles.map(s=>`<button class="chip" data-s="${esc(s)}" aria-pressed="${s===styleF}">${esc(s)}</button>`).join(""));
@@ -735,6 +735,8 @@ card.addEventListener("pointercancel",()=>{drag=null;card.classList.remove("drag
 $("linkOther").onclick=()=>sendLink(1-me);$("linkMe").onclick=()=>copyText(linkFor(me),$("linkmsg"),$("linkbox"));
 $("bannerx").onclick=()=>{$("banner").hidden=true};
 if(importRaw){const n=importPicks(importRaw);$("bannertext").textContent=n>0?`Brought in ${n.toLocaleString("en-US")} ratings from your Claude picker.`:n===0?"Your Claude picker ratings are already in.":"That import link didn't work.";$("banner").hidden=false;listP=me;keep()}
+/* new lists start with no last name; existing lists keep theirs */
+if(newList&&S.set.ts===0){S.set={...S.set,sur:"",ts:now()};save("set")}
 setNet("conn");route();connect();
 }
 </script>
