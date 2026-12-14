@@ -242,8 +242,11 @@ const fmt=d=>d?d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:
 const fmtT=d=>d?d.toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'–';
 const days=(a,b)=>Math.round((sod(b)-sod(a))/DAY);
 const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
-const ag=()=>$('agency').value in AGENCIES?$('agency').value:'dpw';
-const A=()=>AGENCIES[ag()];
+const ALL={name:'All agencies',short:'all agencies',word:'permit or closure',words:'permits and closures',pending:true,
+  note:'Every live feed together: Public Works digging permits, SFMTA special traffic permits, Building Inspection night noise permits and Caltrans lane closures. Pick one agency for its own filters.',
+  credit:'Data: DataSF (Public Works, SFMTA and Building Inspection feeds) and the Caltrans Lane Closure System, read live from public feeds.'};
+const ag=()=>{const v=$('agency').value;return v==='all'||v in AGENCIES?v:'all'};
+const A=()=>ag()==='all'?ALL:AGENCIES[ag()];
 const curCo=()=>A().co?$('co').value:'*';
 const keyOf=p=>p.k;
 const q=s=>"'"+String(s).replace(/'/g,"''")+"'";
@@ -275,6 +278,17 @@ function timeLabel(p,live){
   return [live||'Upcoming',false,false]}
 
 const LOAD={
+  // All agencies: every live feed with its default kind; one feed failing doesn't hide the rest.
+  async all(win){
+    const ks=Object.keys(AGENCIES);
+    const res=await Promise.allSettled(ks.map(k=>LOAD[k](win,AGENCIES[k].kinds?AGENCIES[k].kinds[0][0]:'','*')));
+    let rows=[],asOf=null;const bad=[];
+    res.forEach((r,i)=>{if(r.status!=='fulfilled'){bad.push(AGENCIES[ks[i]].short);return}
+      r.value.rows.forEach(p=>{p.src=AGENCIES[ks[i]].short;rows.push(p)});
+      if(r.value.asOf&&(!asOf||r.value.asOf>asOf))asOf=r.value.asOf});
+    if(bad.length===ks.length)throw new Error('no feed answered');
+    return {rows,asOf,warn:bad.length?'Could not reach '+bad.join(' and ')+' just now; showing the rest.':''};
+  },
   async dpw(win,kind,co){
     const since=iso(new Date(Date.now()-win*DAY)), pendSince=iso(new Date(Date.now()-180*DAY));
     const who=co&&co!=='*'?`agent = ${q(co)} AND `:'';
@@ -402,14 +416,14 @@ async function load(){
   const id=++loadId, a=ag(), win=+$('win').value, kind=$('kind').value;
   $('status').className='status';$('status').textContent='Loading from the public data feed…';
   try{
-    if(AGENCIES[a].co&&!coLoaded){await loadCompanies();coLoaded=true}
+    if(A().co&&!coLoaded){await loadCompanies();coLoaded=true}
     const co=curCo();
-    if(AGENCIES[a].co)prefs.co=co;
+    if(A().co)prefs.co=co;
     prefs={...prefs,agency:a,win,kinds:{...(prefs.kinds||{}),[a]:kind}};store.set('prefs',prefs);
-    const {rows,asOf}=await LOAD[a](win,kind,co);
+    const {rows,asOf,warn}=await LOAD[a](win,kind,co);
     if(id!==loadId)return;
     finish(rows,asOf);
-    $('status').textContent='';
+    $('status').textContent=warn||'';
   }catch(e){
     if(id!==loadId)return;
     $('status').className='status err';
@@ -431,7 +445,7 @@ function finish(rows,asOf){
     const lat=p.blocks.find(b=>b.lat);p.lat=lat?lat.lat:null;p.lon=lat?lat.lon:null;
     return p});
   store.set('seen',seen);
-  $('fresh').textContent=`${CITIES[$('city').value].name} · ${A().short} · data as of ${asOf?fmtT(asOf):'today'} · loaded ${fmtT(new Date())}`;
+  $('fresh').textContent=`${CITIES[$('city').value].name} · ${A().short} · ${ag()==='all'?'newest feed update':'data as of'} ${asOf?fmtT(asOf):'today'} · loaded ${fmtT(new Date())}`;
   fillFilters();render();
 }
 
@@ -466,14 +480,14 @@ function filtered(){
 }
 
 function render(){
-  const a=A(), co=curCo(), name=co&&co!=='*'?co:(a.co?'all companies':a.short), w=a.word;
+  const a=A(), co=curCo(), name=co&&co!=='*'?co:(a.co?'all companies':a.short), pl=n=>n===1?a.word:(a.words||a.word+'s');
   if(!views().some(v=>v[0]===view))view='all';
   const vs=views(), n=vs.map(v=>permits.filter(v[2]).length), at=k=>n[vs.findIndex(v=>v[0]===k)];
   $('kpis').innerHTML=vs.slice(1).map((v,i)=>`<button type="button" class="kpi ${n[i+1]&&v[3]?'hot':''}" data-v="${v[0]}" aria-pressed="${view===v[0]}"><b>${n[i+1]}</b><span>${esc(v[1])}</span></button>`).join('');
   const soon=at('soon');
-  $('headline').textContent=permits.length?`${soon} ${w}${soon===1?'':'s'} for ${name} may start in the next 7 days`+(a.pending?`, and ${at('wait')} ${at('wait')===1?'is':'are'} not approved yet.`:'.'):'';
+  $('headline').textContent=permits.length?`${soon} ${pl(soon)} for ${name} may start in the next 7 days`+(a.pending?`, and ${at('wait')} ${at('wait')===1?'is':'are'} not approved yet.`:'.'):'';
   const list=filtered();
-  $('count').textContent=`${list.length} of ${permits.length} ${w}s · ${view==='all'?'All':vs.find(v=>v[0]===view)[1]}`;
+  $('count').textContent=`${list.length} of ${permits.length} ${pl(permits.length)} · ${view==='all'?'All':vs.find(v=>v[0]===view)[1]}`;
   const show=list.slice(0,300);
   $('list').innerHTML=show.length?show.map(card).join('')+(list.length>300?`<div class="empty">Showing the first 300. Narrow the filters to see the rest.</div>`:''):
     `<div class="empty">${permits.length?'Nothing matches these filters.':'Nothing loaded.'}</div>`;
@@ -487,13 +501,13 @@ function card(p){
   const cls=p.pending?'k-wait':p.soon?'k-soon':p.done?'k-done':'';
   const lag=m&&p.approved?Math.max(0,(new Date(m.at)-p.approved)/DAY):null;
   const d1=a.approval?['Approved',fmt(p.approved)]:['Ends',fmt(p.end)];
-  const d3=a.approval?['City notice',p.notice==null?'–':p.notice+' day'+(Math.abs(p.notice)===1?'':'s')]:['Dates',p.dates>1?p.dates+' dates':'1 date'];
+  const d3=a.approval?['City notice',p.notice==null?'–':p.notice+' day'+(Math.abs(p.notice)===1?'':'s')]:['Dates',p.dates?(p.dates>1?p.dates+' dates':'1 date'):'–'];
   return `<article class="p ${cls}" data-id="${esc(p.id)}">
   <h3>${esc(where)}${p.blocks.length>1?` <span class="count">+${p.blocks.length-1} more block${p.blocks.length>2?'s':''}</span>`:''}</h3>
   <div class="meta"><span>${esc(p.id)}</span>${p.hood?`<span>${esc(p.hood)}</span>`:''}${curCo()==='*'&&p.agent?`<span>${esc(p.agent)}</span>`:''}</div>
   <div style="margin-top:6px;font-size:14.5px">${esc(p.reason?p.reason+' · ':'')}${esc(short(p.purpose||p.type))}${p.utype?` <span class="count">(${esc(p.utype.replace(':',', '))})</span>`:''}</div>
   <div class="dates"><div><span>${d1[0]}</span>${d1[1]}</div><div><span>${a.approval?'Work may start':'Next or last start'}</span>${fmt(p.start)}</div><div><span>${d3[0]}</span>${d3[1]}</div></div>
-  <div><span class="chip">${esc(p.label)}</span> <span class="chip">${esc(p.type)}</span> ${p.isNew?'<span class="chip new">New</span>':''}
+  <div>${p.src?`<span class="chip">${esc(p.src)}</span> `:''}<span class="chip">${esc(p.label)}</span> <span class="chip">${esc(p.type)}</span> ${p.isNew?'<span class="chip new">New</span>':''}
    ${m?`<span class="chip rel">${m.knew?'Team already knew':'Relayed '+fmt(new Date(m.at))}${lag!=null&&!m.knew?' · '+fmtLag(lag)+' after approval':''}</span>`:''}</div>
   ${m&&m.note?`<div class="note">${esc(m.note)}</div>`:''}
   <div class="acts"><button type="button" data-a="rel">${m?'Edit mark':'Mark relayed'}</button>${p.lat?'<button type="button" data-a="map">Show on map</button>':''}<button type="button" data-a="copy">Copy summary</button></div>
@@ -567,7 +581,7 @@ $('list').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const id=b.closest('article').dataset.id;const p=permits.find(x=>x.id===id);if(!p)return;
   if(b.dataset.a==='rel')openDlg(p);
   if(b.dataset.a==='map'&&p.lat){if(!mapOn){mapOn=true;render()}map.setView([p.lat,p.lon],17);p._mk&&p._mk.openPopup();$('map').scrollIntoView({behavior:'smooth',block:'center'})}
-  if(b.dataset.a==='copy'){const t=`${p.id} – ${p.blocks.map(x=>x.s+(x.a?' at '+x.a:'')).join('; ')}${p.hood?' ('+p.hood+')':''}. ${p.reason?p.reason+'. ':''}${p.purpose}. Status ${p.label}. ${p.approved?'Approved '+fmt(p.approved)+', work may start':'Starts'} ${fmt(p.start)}, ends ${fmt(p.end)}. Source: ${A().short}.`;
+  if(b.dataset.a==='copy'){const t=`${p.id} – ${p.blocks.map(x=>x.s+(x.a?' at '+x.a:'')).join('; ')}${p.hood?' ('+p.hood+')':''}. ${p.reason?p.reason+'. ':''}${p.purpose}. Status ${p.label}. ${p.approved?'Approved '+fmt(p.approved)+', work may start':'Starts'} ${fmt(p.start)}, ends ${fmt(p.end)}. Source: ${p.src||A().short}.`;
     navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy summary',1500)},()=>{b.textContent='Copy failed'})}
 });
 $('kpis').addEventListener('click',e=>{const b=e.target.closest('.kpi');if(!b)return;view=view===b.dataset.v?'all':b.dataset.v;render()});
@@ -586,11 +600,11 @@ $('imp').addEventListener('change',async()=>{const f=$('imp').files[0];if(!f)ret
   catch(e){$('status').className='status err';$('status').textContent='That file is not a marks export.'}});
 
 // Agency picker: live feeds first, then agencies with no public feed yet (shown, not selectable).
-$('agency').innerHTML='<optgroup label="Live public data">'+Object.entries(AGENCIES).map(([k,a])=>`<option value="${k}">${esc(a.name)}</option>`).join('')+'</optgroup>'+
+$('agency').innerHTML='<option value="all">All agencies</option><optgroup label="Live public data">'+Object.entries(AGENCIES).map(([k,a])=>`<option value="${k}">${esc(a.name)}</option>`).join('')+'</optgroup>'+
   '<optgroup label="No public feed yet">'+NOFEED.map(n=>`<option disabled>${esc(n[0])}</option>`).join('')+'</optgroup>';
 $('others').innerHTML=NOFEED.map(n=>`<li><b>${esc(n[0])}.</b> ${esc(n[1])}${n[2]?` <a href="${esc(n[2])}" rel="noopener">Where they live</a>`:''}</li>`).join('');
 {const u=new URLSearchParams(location.search).get('agency');if(prefs.kind&&!prefs.kinds)prefs.kinds={dpw:prefs.kind};
- $('agency').value=AGENCIES[u]?u:AGENCIES[prefs.agency]?prefs.agency:'dpw'}
+ const ok=k=>k==='all'||!!AGENCIES[k];$('agency').value=ok(u)?u:ok(prefs.agency)?prefs.agency:'all'}
 $('win').value=String(prefs.win||60);
 setupAgency();
 load();
