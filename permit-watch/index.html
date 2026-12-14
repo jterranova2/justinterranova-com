@@ -208,7 +208,7 @@ const AGENCIES={
     note:'Street closures permitted by the SFMTA: special traffic permits for work in the street, plus special events and shared spaces. Closures run by other departments are not in this feed.',
     credit:'Data: DataSF, SFMTA Temporary Street Closures, read live from the public feed.'},
   noise:{name:'Building Inspection (DBI)',short:'Building Inspection',word:'permit',
-    note:'Night noise permits and pending requests from the Department of Building Inspection, for building work outside normal hours. Public Works night noise permits for street work are under SF Public Works.',
+    note:'Night noise permits and pending requests from the Department of Building Inspection, for building work outside normal hours. The feed does not mark which are still requests. Public Works issues its own night noise permits for street work; those are not in this feed.',
     credit:'Data: DataSF, Night Noise Permits (Department of Building Inspection), read live from the public feed.'},
   ct:{name:'Caltrans',short:'Caltrans',word:'closure',
     note:'Planned lane and ramp closures on state highways in San Francisco, from the Caltrans lane closure feed.',
@@ -485,7 +485,7 @@ function render(){
   const vs=views(), n=vs.map(v=>permits.filter(v[2]).length), at=k=>n[vs.findIndex(v=>v[0]===k)];
   $('kpis').innerHTML=vs.slice(1).map((v,i)=>`<button type="button" class="kpi ${n[i+1]&&v[3]?'hot':''}" data-v="${v[0]}" aria-pressed="${view===v[0]}"><b>${n[i+1]}</b><span>${esc(v[1])}</span></button>`).join('');
   const soon=at('soon');
-  $('headline').textContent=permits.length?`${soon} ${pl(soon)} for ${name} may start in the next 7 days`+(a.pending?`, and ${at('wait')} ${at('wait')===1?'is':'are'} not approved yet.`:'.'):'';
+  $('headline').textContent=permits.length?`${soon} ${pl(soon)} ${A().co?'for '+name:'from '+a.short} may start in the next 7 days`+(a.pending?`, and ${at('wait')} ${at('wait')===1?'is':'are'} not approved yet.`:'.'):'';
   const list=filtered();
   $('count').textContent=`${list.length} of ${permits.length} ${pl(permits.length)} · ${view==='all'?'All':vs.find(v=>v[0]===view)[1]}`;
   const show=list.slice(0,300);
