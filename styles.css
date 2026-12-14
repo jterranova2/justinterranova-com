@@ -1242,7 +1242,7 @@ h2 { font: 600 clamp(2rem, 1.5rem + 1.8vw, 3rem)/1.05 var(--serif); letter-spaci
 .cs:nth-child(even) .cs-main { margin-left: auto; }
 .cs-inset { position: absolute; right: 0; bottom: 0; width: 50%; z-index: 1; }
 .cs:nth-child(even) .cs-inset { right: auto; left: 0; }
-.cs-inset a, .cs-inset .cs-ph { box-shadow: 0 30px 60px -20px rgba(0,0,0,.98), 0 0 0 6px var(--bg); }
+.cs-inset a, .cs-inset .cs-still, .cs-inset .cs-ph { box-shadow: 0 30px 60px -20px rgba(0,0,0,.98), 0 0 0 6px var(--bg); }
 .cs-solo .cs-main { width: 100%; }
 .cs-inset figcaption { display: none; }
 .cs-media.cs-media-two { padding-bottom: 30%; }
@@ -1251,7 +1251,7 @@ h2 { font: 600 clamp(2rem, 1.5rem + 1.8vw, 3rem)/1.05 var(--serif); letter-spaci
 .cs-col { display: grid; gap: clamp(36px, 4vw, 56px); min-width: 0; }
 .cs-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .cs-grid .cs-g-main { grid-column: 1 / -1; }
-.cs-grid .cs-g-thumb a { border-radius: 9px; box-shadow: 0 18px 36px -22px rgba(0,0,0,.95); }
+.cs-grid .cs-g-thumb a, .cs-grid .cs-g-thumb .cs-still { border-radius: 9px; box-shadow: 0 18px 36px -22px rgba(0,0,0,.95); }
 .cs-grid .cs-g-thumb img { aspect-ratio: 4 / 3; object-fit: cover; object-position: top left; }
 .cs-more { width: 100%; }
 .cs-more.cs-narrow { width: 62%; }
