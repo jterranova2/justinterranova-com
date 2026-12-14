@@ -97,42 +97,85 @@
     if (cache[key] && cache[key].t > Date.now() - 8 * 60000) return Promise.resolve(cache[key].u);
     return sb.storage.from(BUCKET).createSignedUrl(key, 600).then(function (r) { if (r.error) return null; cache[key] = { u: r.data.signedUrl, t: Date.now() }; return r.data.signedUrl; });
   }
+  var STORIES = [['cs-reporting', '01 Enterprise reporting'], ['cs-maps', '02 Maps'], ['cs-tools', '03 Tools'], ['cs-models', '04 Data models']];
+  var SHOW = { none: 'Not shown', blurred: 'Blurred', reenactment: 'Reenactment' };
   function photos() {
     return sb.from('jt_work_photos').select('*').order('sort').then(function (r) {
       if (r.error) throw r.error;
       var rows = r.data, have = rows.filter(function (x) { return x.original_key; }).length;
-      var STATUS = { live: 'On the site', waiting: 'Waiting on your yes', private: 'Private' };
-      main.innerHTML = '<h1 class="jtp-h1">Work photos</h1><p class="jtc-muted">Each report as a pair: the original on the left, the blurred version on the right. ' +
-        have + ' of ' + rows.length + ' originals saved. Both versions stay in the private bucket and open only by a 10-minute private link after sign-in. None of these reports are on the public site.</p>' +
-        '<div class="jtp-cases">' + rows.map(function (x) {
-          var pub = x.public_path ? '/' + x.public_path : null;
-          return '<article class="jtp-case" data-slug="' + esc(x.slug) + '"><header><h2>' + esc(x.title) + '</h2><span class="jtp-badge">' + esc(STATUS[x.status] || x.status) + '</span></header>' +
-            '<div class="jtp-pair">' +
-            '<figure class="jtp-o"><figcaption>Original <small>private</small></figcaption><div class="jtp-frame">' + (x.original_key ? '<span class="jtc-muted">Loading…</span>' : '<span class="jtp-empty">Original not saved yet</span>') + '</div>' +
-            '<label class="jtc-mini">' + (x.original_key ? 'Replace original' : 'Add original') + '<input type="file" accept="image/*,application/pdf" data-kind="original" hidden></label></figure>' +
-            '<figure class="jtp-b"><figcaption>Blurred <small>' + (pub ? 'public' : 'not public') + '</small></figcaption><div class="jtp-frame">' +
-            (pub ? '<a href="' + esc(pub) + '" target="_blank" rel="noopener"><img loading="lazy" alt="Blurred ' + esc(x.title) + '" src="' + esc(pub) + '"></a>' :
-              x.blurred_key ? '<span class="jtc-muted">Loading…</span>' : '<span class="jtp-empty">Blurred version not saved yet</span>') + '</div>' +
-            (pub ? '' : '<label class="jtc-mini">' + (x.blurred_key ? 'Replace blurred' : 'Add blurred') + '<input type="file" accept="image/*" data-kind="blurred" hidden></label>') + '</figure></div>' +
-            (x.note ? '<p class="jtc-muted jtc-small">' + esc(x.note) + '</p>' : '') + '</article>';
-        }).join('') + '</div>';
+      var live = rows.filter(function (x) { return x.public_show !== 'none'; }).length;
+      var h = '<h1 class="jtp-h1">Work photos</h1><p class="jtc-muted">Every real report, grouped by its story on the work page. Original and blurred stay in the private bucket and open by a 10-minute private link after sign-in. ' +
+        have + ' of ' + rows.length + ' originals saved. ' + live + ' showing on the work page.</p>' +
+        '<p class="jtc-muted jtc-small">“On the work page” picks what visitors see for that report: nothing, the blurred copy, or the made-up reenactment. The original is never public. Changes show on the site within a minute.</p>';
+      STORIES.forEach(function (st) {
+        var list = rows.filter(function (x) { return (x.story || 'cs-models') === st[0]; });
+        if (!list.length) return;
+        h += '<section class="jtp-story"><h2 class="jtp-h2">' + esc(st[1]) + '</h2><div class="jtp-cases">' + list.map(card).join('') + '</div></section>';
+      });
+      main.innerHTML = h;
       rows.forEach(function (x) {
-        var card = main.querySelector('[data-slug="' + CSS.escape(x.slug) + '"]');
+        var c = main.querySelector('[data-slug="' + CSS.escape(x.slug) + '"]');
         [['original_key', '.jtp-o'], ['blurred_key', '.jtp-b']].forEach(function (k) {
           var key = x[k[0]];
-          if (!key || (k[0] === 'blurred_key' && x.public_path)) return;
+          if (!key) return;
           signed(key).then(function (u) {
-            var f = card.querySelector(k[1] + ' .jtp-frame');
+            var f = c.querySelector(k[1] + ' .jtp-frame');
             if (!u) { f.innerHTML = '<span class="jtc-err">Could not open the private file.</span>'; return; }
             f.innerHTML = /\.pdf$/i.test(key) ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">Open PDF</a>' :
               '<a href="' + esc(u) + '" target="_blank" rel="noopener"><img alt="' + esc(x.title) + '" src="' + esc(u) + '"></a>';
           });
         });
-        [].forEach.call(card.querySelectorAll('input[type=file]'), function (inp) {
+        [].forEach.call(c.querySelectorAll('input[type=file]'), function (inp) {
           inp.onchange = function () { if (inp.files[0]) upload(x, inp.dataset.kind, inp.files[0], inp); };
         });
+        [].forEach.call(c.querySelectorAll('[data-show]'), function (b) { b.onclick = function () { setShow(x, b.dataset.show, b); }; });
       });
     });
+  }
+  function card(x) {
+    var rec = x.reenactment_path ? '/' + x.reenactment_path + '-sm.webp' : null;
+    var cell = function (cls, label, sub, inner, extra) {
+      return '<figure class="' + cls + '"><figcaption>' + label + ' <small>' + sub + '</small></figcaption><div class="jtp-frame">' + inner + '</div>' + (extra || '') + '</figure>';
+    };
+    var empty = '<span class="jtp-empty">Not made yet</span>', wait = '<span class="jtc-muted">Loading…</span>';
+    var pick = '<div class="jtp-show" role="group" aria-label="On the work page">' + ['none', 'blurred', 'reenactment'].map(function (k) {
+      var off = (k === 'blurred' && !x.blurred_key) || (k === 'reenactment' && !x.reenactment_path);
+      return '<button type="button" data-show="' + k + '" aria-pressed="' + (x.public_show === k) + '"' + (off ? ' disabled title="Not made yet"' : '') + '>' + SHOW[k] + '</button>';
+    }).join('') + '</div>';
+    return '<article class="jtp-case jtp-show-' + esc(x.public_show) + '" data-slug="' + esc(x.slug) + '"><header><h3>' + esc(x.title) + '</h3>' +
+      '<div class="jtp-pub"><span>On the work page</span>' + pick + '</div></header>' +
+      '<div class="jtp-trio">' +
+      cell('jtp-o', 'Original', 'private, never public', x.original_key ? wait : empty,
+        '<label class="jtc-mini">' + (x.original_key ? 'Replace original' : 'Add original') + '<input type="file" accept="image/*,application/pdf" data-kind="original" hidden></label>') +
+      cell('jtp-b', 'Blurred', x.public_show === 'blurred' ? 'public now' : 'private', x.blurred_key ? wait : empty,
+        '<label class="jtc-mini">' + (x.blurred_key ? 'Replace blurred' : 'Add blurred') + '<input type="file" accept="image/*" data-kind="blurred" hidden></label>') +
+      cell('jtp-r', 'Reenactment', 'made-up data', rec ? '<a href="/' + esc(x.reenactment_path) + '.webp" target="_blank" rel="noopener"><img loading="lazy" alt="Reenactment of ' + esc(x.title) + '" src="' + esc(rec) + '"></a>' : empty) +
+      '</div>' + (x.note ? '<p class="jtc-muted jtc-small">' + esc(x.note) + '</p>' : '') + '</article>';
+  }
+  var PUB = 'jt-work-public', armed = null;
+  function setShow(x, to, btn) {
+    if (to === x.public_show) return;
+    if (to === 'blurred' && armed !== btn) {
+      armed = btn; btn.textContent = 'Tap again to make public';
+      setTimeout(function () { if (armed === btn) { armed = null; btn.textContent = SHOW.blurred; } }, 4000);
+      return;
+    }
+    armed = null;
+    var bar = btn.parentNode; [].forEach.call(bar.querySelectorAll('button'), function (b) { b.disabled = true; });
+    btn.textContent = 'Saving…';
+    var step = Promise.resolve(null);
+    if (to === 'blurred') {
+      var ext = (x.blurred_key.match(/\.([a-z0-9]{2,5})$/i) || [, 'webp'])[1].toLowerCase(), file = x.slug + '.' + ext;
+      step = sb.storage.from(BUCKET).download(x.blurred_key).then(function (d) {
+        if (d.error) throw d.error;
+        return sb.storage.from(PUB).upload(file, d.data, { upsert: true, contentType: d.data.type || undefined });
+      }).then(function (u) { if (u.error) throw u.error; return file; });
+    }
+    step.then(function (file) {
+      var old = x.public_file && x.public_file !== file ? x.public_file : null;
+      return sb.from('jt_work_photos').update({ public_show: to, public_file: file, show_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq('slug', x.slug)
+        .then(function (r) { if (r.error) throw r.error; if (old) return sb.storage.from(PUB).remove([old]); });
+    }).then(function () { photos(); }).catch(function (e) { btn.textContent = 'Failed: ' + (e.message || e); });
   }
   function upload(row, kind, file, inp) {
     var lab = inp.parentNode, ext = (file.name.match(/\.([a-z0-9]{2,5})$/i) || [, 'bin'])[1].toLowerCase();

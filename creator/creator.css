@@ -109,3 +109,26 @@ main.jtp-wrap { padding: 28px 0 80px; }
   .jtp-nav a, .jtp-nav button { padding: 7px 6px; font-size: 11px; }
 }
 @media print { .jtc-navitem, .jtc-card { display: none !important; } }
+
+/* Work photos: three columns and the public switch */
+.jtp-story { margin-top: 34px; }
+.jtp-story .jtp-cases { margin-top: 12px; }
+.jtp-case h3 { font-size: 17px; margin: 0; }
+.jtp-case header { flex-wrap: wrap; }
+.jtp-pub { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.jtp-pub > span { font: 500 11px/1 'Geist Mono', ui-monospace, monospace; color: var(--c-mut); text-transform: uppercase; letter-spacing: .06em; }
+.jtp-show { display: inline-flex; border: 1px solid var(--c-line); border-radius: 999px; overflow: hidden; }
+.jtp-show button { font: 500 12px/1 'Geist Mono', ui-monospace, monospace; color: var(--c-mut); background: none; border: 0; border-left: 1px solid var(--c-line); padding: 9px 12px; min-height: 36px; cursor: pointer; }
+.jtp-show button:first-child { border-left: 0; }
+.jtp-show button[aria-pressed="true"] { color: #0a0c0d; background: var(--c-acc); }
+.jtp-show button:disabled { opacity: .35; cursor: not-allowed; }
+.jtp-show-blurred .jtp-show button[aria-pressed="true"] { background: #f2c46d; }
+.jtp-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.jtp-trio figure { margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.jtp-trio figcaption { font-size: 12px; font-weight: 600; }
+.jtp-trio figcaption small { color: var(--c-mut); font-weight: 400; margin-left: 4px; }
+.jtp-trio .jtc-mini { align-self: start; }
+@media (max-width: 720px) {
+  .jtp-trio { grid-template-columns: 1fr; }
+  .jtp-pub { width: 100%; }
+}
