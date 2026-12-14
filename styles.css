@@ -1233,7 +1233,7 @@ h2 { font: 600 clamp(2rem, 1.5rem + 1.8vw, 3rem)/1.05 var(--serif); letter-spaci
 .cs-media { position: relative; padding-bottom: 14%; }
 .cs-media.cs-solo { padding-bottom: 0; }
 .cs-shot { margin: 0; }
-.cs-shot a, .cs-ph { display: block; border: 1px solid var(--line-2); border-radius: 12px; overflow: hidden; background: var(--panel); box-shadow: 0 34px 70px -38px rgba(0,0,0,.95), 0 0 0 1px rgba(255,255,255,.02); }
+.cs-shot a, .cs-shot .cs-still, .cs-ph { display: block; border: 1px solid var(--line-2); border-radius: 12px; overflow: hidden; background: var(--panel); box-shadow: 0 34px 70px -38px rgba(0,0,0,.95), 0 0 0 1px rgba(255,255,255,.02); }
 .cs-shot a { cursor: zoom-in; transition: transform .25s cubic-bezier(.2,.8,.2,1), border-color .2s; }
 .cs-shot a:hover { transform: translateY(-3px); border-color: rgba(143,245,207,.45); }
 .cs-shot img { width: 100%; height: auto; }
@@ -1336,3 +1336,5 @@ h2 { font: 600 clamp(2rem, 1.5rem + 1.8vw, 3rem)/1.05 var(--serif); letter-spaci
 }
 @media (prefers-reduced-motion: reduce) { .menu-btn span, .menu-btn span::before, .menu-btn span::after { transition: none; } }
 @media print { .menu-btn { display: none !important; } }
+/* Real work reports: no enlarging, no dragging the image out. */
+.cs-still img { pointer-events: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
