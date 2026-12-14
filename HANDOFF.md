@@ -1,3 +1,13 @@
+## Dec 14 PT (9:10 AM) - Street permit watch, unlisted (live on main, owner: Claude)
+- Justin (voice, Dec 14): a dashboard he can open anytime showing public SF permit info with control over it; unlisted page on this site, generic look, any company selectable (not just one utility); goal is to show he can zero in on the permits construction managers wait on, and that it could scale to other cities.
+- Page: /permit-watch/ (single file permit-watch/index.html). noindex/nofollow, not in sitemap.xml, not linked from any page. Keep it that way unless Justin says otherwise.
+- Data: read live in the viewer's browser from DataSF (data.sf.gov is CORS-open): Street-Use Permits b6tj-gt35 (agent, permit_type, approved_date, start/end, lat/lon, neighborhood) plus Utility Excavation Permits smdf-6c45 joined by permit_number for permit_reason / utility_type. Inspector and phone fields are never requested.
+- Controls: city (SF only; CITIES config is where more cities plug in), company (from agents on digging permits in last 90 days; default All companies; choice remembered), window 30-180 days, digging vs all permit kinds, search, status, neighborhood, purpose, sort, map (Leaflet + CARTO tiles).
+- Quick views: new since last visit (first seen <24h), work may start in 7 days, approved in last 3 days, not yet approved (applied/in review/on hold, start within last 180 days onward), not relayed yet.
+- Tracking: "Mark relayed" (date, team-already-knew, note) in localStorage on that device; Export/Import JSON to move marks. Timeliness panel: typical city notice (approval to start), share approved 3 days or less before start, his relay lag, approvals per week.
+- Risk review (fresh context): HOLD on default company, missing not-affiliated line, "waiting on the city" wording, OSM link; all fixed before push.
+- Next: a second city once Justin picks one; optional cross-device sync for marks (Supabase) if he wants marks on phone and desktop together. Blocker: none.
+
 ## Dec 13 PT (12:45 AM) - Name picker: new lists start with no last name (live on main, owner: Claude)
 - Justin (typed, Dec 13): new lists on /names should start blank instead of "Terranova"; his existing list keeps "Terranova" and its ratings. Friends are about to use it.
 - `names/index.html`: only a list whose key the page has just made up starts with a blank last name, saved with the list so the partner's phone sees it too. Any list opened by an existing key (link or saved on the device) keeps the old default, so lists that never saved a last name still show "Terranova". Setup's last name box says "Your last name", and the welcome note asks for it while it's blank.
