@@ -103,7 +103,7 @@
       var rows = r.data, have = rows.filter(function (x) { return x.original_key; }).length;
       var STATUS = { live: 'On the site', waiting: 'Waiting on your yes', private: 'Private' };
       main.innerHTML = '<h1 class="jtp-h1">Work photos</h1><p class="jtc-muted">Each report as a pair: the original on the left, the blurred version on the right. ' +
-        have + ' of ' + rows.length + ' originals saved. Originals stay in the private bucket and open by a 10-minute private link; only the blurred versions are on the site.</p>' +
+        have + ' of ' + rows.length + ' originals saved. Both versions stay in the private bucket and open only by a 10-minute private link after sign-in. None of these reports are on the public site.</p>' +
         '<div class="jtp-cases">' + rows.map(function (x) {
           var pub = x.public_path ? '/' + x.public_path : null;
           return '<article class="jtp-case" data-slug="' + esc(x.slug) + '"><header><h2>' + esc(x.title) + '</h2><span class="jtp-badge">' + esc(STATUS[x.status] || x.status) + '</span></header>' +
