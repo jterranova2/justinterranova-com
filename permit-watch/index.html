@@ -180,10 +180,10 @@ const CITIES={sf:{name:'San Francisco',
   center:[37.7599,-122.4370],zoom:12}};
 const DIG=["Excavation","Emergency","ExcStreet"];
 const PENDING=["APPLCNT","UNASSIGN","ONHOLD","PLANCHK","RESUBMITTED","TOPARKPLAN","ONLINE"];
-const DONE=["EXPIRED","CLOSED","VOID","CANCELLED","WITHDRAW","DENIED","REVOKED","INACTIVE"];
+const DONE=["EXPIRED","CLOSED","VOID","CANCELLED","WITHDRAW","DENIED","REVOKED","INACTIVE","SUSPEND"];
 const LABEL={APPROVED:"Approved",ACTIVE:"Active",APPLCNT:"Applied",UNASSIGN:"In review",ONHOLD:"On hold",EXTENSION:"Extended",RENEWED:"Renewed",
   EXPIRED:"Expired",CLOSED:"Closed",VOID:"Void",CANCELLED:"Cancelled",WITHDRAW:"Withdrawn",DENIED:"Denied",PLANCHK:"Plan check",RESUBMITTED:"Resubmitted",
-  INACTIVE:"Inactive",REVOKED:"Revoked",ONLINE:"Online",TOPARKPLAN:"Parking plan",SUSPEND:"Suspended"};
+  INACTIVE:"Inactive",TO_ACCOUNTING:"Fees pending",EXTENSION_REQ:"Extension asked",REVOKED:"Revoked",ONLINE:"Online",TOPARKPLAN:"Parking plan",SUSPEND:"Suspended"};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DAY=864e5;
@@ -256,7 +256,7 @@ function build(rows,exc){
     if(!p){p={id:r.permit_number,type:r.permit_type||'',agent:r.agent||'',purpose:r.permit_purpose||'',status:r.status||'',
       approved:pd(r.approved_date),start:pd(r.permit_start_date),end:pd(r.permit_end_date),blocks:[],keys:new Set(),hoods:new Set()};by.set(r.permit_number,p)}
     const k=r.cnn||r.streetname;
-    if(!p.keys.has(k)){p.keys.add(k);p.blocks.push({s:r.streetname||'',a:r.cross_street_1||'',b:r.cross_street_2||'',lat:+r.latitude||null,lon:+r.longitude||null})}
+    if(!p.keys.has(k)){p.keys.add(k);const cl=v=>String(v||'').replace(/\s*\\+\s*/g,' / ').trim();p.blocks.push({s:cl(r.streetname),a:cl(r.cross_street_1),b:cl(r.cross_street_2),lat:+r.latitude||null,lon:+r.longitude||null})}
     if(r.analysis_neighborhood)p.hoods.add(r.analysis_neighborhood);
     const ra=pd(r.approved_date); if(ra&&(!p.approved||ra>p.approved)){p.approved=ra;p.status=r.status||p.status}
   }
@@ -326,13 +326,14 @@ function card(p){
   return `<article class="p ${cls}" data-id="${esc(p.id)}">
   <h3>${esc(where)}${p.blocks.length>1?` <span class="count">+${p.blocks.length-1} more block${p.blocks.length>2?'s':''}</span>`:''}</h3>
   <div class="meta"><span>${esc(p.id)}</span><span>${esc(p.hood)}</span>${$('co').value==='*'?`<span>${esc(p.agent)}</span>`:''}</div>
-  <div style="margin-top:6px;font-size:14.5px">${esc(p.reason?p.reason+' · ':'')}${esc(p.purpose||p.type)}${p.utype?` <span class="count">(${esc(p.utype.replace(':',', '))})</span>`:''}</div>
+  <div style="margin-top:6px;font-size:14.5px">${esc(p.reason?p.reason+' · ':'')}${esc(short(p.purpose||p.type))}${p.utype?` <span class="count">(${esc(p.utype.replace(':',', '))})</span>`:''}</div>
   <div class="dates"><div><span>Approved</span>${fmt(p.approved)}</div><div><span>Work may start</span>${fmt(p.start)}</div><div><span>City notice</span>${p.notice==null?'–':p.notice+' day'+(Math.abs(p.notice)===1?'':'s')}</div></div>
   <div><span class="chip">${esc(LABEL[p.status]||p.status)}</span> <span class="chip">${esc(p.type)}</span> ${p.isNew?'<span class="chip new">New</span>':''}
    ${m?`<span class="chip rel">${m.knew?'Team already knew':'Relayed '+fmt(new Date(m.at))}${lag!=null&&!m.knew?' · '+fmtLag(lag)+' after approval':''}</span>`:''}</div>
   ${m&&m.note?`<div class="note">${esc(m.note)}</div>`:''}
   <div class="acts"><button type="button" data-a="rel">${m?'Edit mark':'Mark relayed'}</button>${p.lat?'<button type="button" data-a="map">Show on map</button>':''}<button type="button" data-a="copy">Copy summary</button></div>
 </article>`}
+const short=t=>t.length>170?t.slice(0,165).replace(/\s+\S*$/,'')+'…':t;
 const fmtLag=d=>d<1?Math.round(d*24)+' h':(Math.round(d*10)/10)+' days';
 
 function stats(){
