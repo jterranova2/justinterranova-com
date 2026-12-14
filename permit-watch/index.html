@@ -82,6 +82,7 @@ footer .tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .leaflet-popup-content b{display:block}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.tiles-dark{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.9)}
 </style>
 </head>
 <body>
@@ -145,7 +146,7 @@ footer .tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 <footer>
   <div>Created by Justin Terranova</div>
   <div>Independent personal project using public data; not affiliated with or endorsed by any company or the City and County of San Francisco.</div>
-  <div>Data: DataSF, City and County of San Francisco, Street-Use Permits and Utility Excavation Permits, read live from the city's public open data portal. Map © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors, © CARTO. Built so other cities' open permit data can be added.</div>
+  <div>Data: DataSF, City and County of San Francisco, Street-Use Permits and Utility Excavation Permits, read live from the city's public open data portal. Map © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors. Built so other cities' open permit data can be added.</div>
   <div class="tools">
     <button id="exp" type="button">Export my marks</button>
     <label class="sr" for="imp">Import marks file</label>
@@ -359,8 +360,8 @@ function drawMap(list){
   const c=CITIES[$('city').value];
   if(!map){map=L.map('map',{scrollWheelZoom:false}).setView(c.center,c.zoom);
     const dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light';
-    L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark?'dark_all':'light_all'}/{z}/{x}/{y}{r}.png`,{maxZoom:19,subdomains:'abcd',
-      attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © CARTO'}).addTo(map);layer=L.layerGroup().addTo(map)}
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,referrerPolicy:'strict-origin-when-cross-origin',className:dark?'tiles-dark':'',
+      attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);layer=L.layerGroup().addTo(map)}
   setTimeout(()=>map.invalidateSize(),0);
   layer.clearLayers();
   const css=getComputedStyle(document.documentElement);
