@@ -34,7 +34,7 @@
     var nav = document.querySelector('.top-nav');
     var wrap = document.createElement('span'); wrap.className = 'jtc-navitem' + (nav ? '' : ' jtc-float');
     wrap.innerHTML = '<button type="button" class="jtc-dot" aria-label="Creator menu" aria-expanded="false" aria-haspopup="true"><span></span></button>' +
-      '<span class="jtc-drop" hidden><a href="/creator/">Tracking</a><a href="/creator/photos/">Work photos</a><button type="button">Sign out</button></span>';
+      '<span class="jtc-drop" hidden><a href="/creator/">Tracking</a><a href="/creator/photos/">Work photos</a><a href="/permit-watch/">Permit watch</a><button type="button">Sign out</button></span>';
     if (nav) nav.after(wrap); else document.body.appendChild(wrap);
     var b = wrap.querySelector('.jtc-dot'), drop = wrap.querySelector('.jtc-drop');
     function set(open) { drop.hidden = !open; b.setAttribute('aria-expanded', String(open)); }

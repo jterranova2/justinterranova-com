@@ -107,6 +107,8 @@ main.jtp-wrap { padding: 28px 0 80px; }
   .jtp-stat b { font-size: 24px; }
   .jtp-home { font-size: 14px; }
   .jtp-nav a, .jtp-nav button { padding: 7px 6px; font-size: 11px; }
+  .jtp-top .jtp-wrap { flex-wrap: wrap; height: auto; min-height: 58px; padding: 8px 0; row-gap: 2px; }
+  .jtp-nav { flex-wrap: wrap; }
 }
 @media print { .jtc-navitem, .jtc-card { display: none !important; } }
 
