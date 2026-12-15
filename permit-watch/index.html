@@ -185,6 +185,7 @@ select:disabled{opacity:.55;cursor:not-allowed}
 {
 const CITIES={sf:{name:'San Francisco',center:[37.7599,-122.4370],zoom:12}};
 const SF='https://data.sf.gov/resource/';
+const NN=["NightNoise"];
 const DIG=["Excavation","Emergency","ExcStreet"];
 const PENDING=["APPLCNT","UNASSIGN","ONHOLD","PLANCHK","RESUBMITTED","TOPARKPLAN","ONLINE"];
 const DONE=["EXPIRED","CLOSED","VOID","CANCELLED","WITHDRAW","DENIED","REVOKED","INACTIVE","SUSPEND"];
@@ -199,6 +200,9 @@ const AGENCIES={
     kinds:[['dig','Digging (excavation, emergency)'],['all','All street-use permits']],
     note:'Street-use and excavation permits from San Francisco Public Works. To see a company\'s night noise and other street-use permits, pick the company and All street-use permits.',
     credit:'Data: DataSF, Public Works Street-Use Permits and Utility Excavation Permits, read live from the public feed.'},
+  nn:{name:'Public Works night noise (street work)',short:'Public Works night noise',word:'permit',approval:true,pending:true,
+    note:'Night noise permits from San Francisco Public Works for street and sidewalk work outside normal hours (permit type NightNoise in the street-use feed). Building-site night noise from Building Inspection is not included.',
+    credit:'Data: DataSF, Public Works Street-Use Permits (permit type NightNoise), read live from the public feed.'},
   mta:{name:'SFMTA',short:'SFMTA',word:'closure',pending:true,
     kinds:[['stp','Construction (special traffic permits)'],['all','All closures, also events and shared spaces']],
     note:'Street closures permitted by the SFMTA: special traffic permits for work in the street, plus special events and shared spaces. Closures run by other departments are not in this feed.',
@@ -227,11 +231,11 @@ const days=(a,b)=>Math.round((sod(b)-sod(a))/DAY);
 const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
 const coKey=s=>String(s||'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').replace(/\b(inc|llc|co|corp|company|corporation)\b/g,'').trim();
 const ALL={name:'All agencies',short:'all agencies',word:'permit or closure',words:'permits and closures',pending:true,co:true,
-  note:'Every live feed together: SF Public Works permits (Company and Permit kind apply to them), SFMTA special traffic permits and Caltrans lane closures. A picked company also narrows SFMTA closures to rows under the same name; Caltrans rows carry no company name, so they drop out.',
+  note:'Every live feed together: SF Public Works permits (Company and Permit kind apply to them), Public Works night noise permits for street work, SFMTA special traffic permits and Caltrans lane closures. A picked company also narrows SFMTA closures to rows under the same name; Caltrans rows carry no company name, so they drop out.',
   credit:'Data: DataSF (Public Works and SFMTA feeds) and the Caltrans Lane Closure System, read live from public feeds.'};
 const ag=()=>{const v=$('agency').value;return v==='all'||v in AGENCIES?v:'all'};
 const A=()=>ag()==='all'?ALL:AGENCIES[ag()];
-const curCo=()=>A().co||ag()==='mta'?$('co').value:'*';
+const curCo=()=>A().co||ROWCO.includes(ag())?$('co').value:'*';
 const keyOf=p=>p.k;
 const q=s=>"'"+String(s).replace(/'/g,"''")+"'";
 const cap=s=>{s=String(s||'').trim();return s?s[0].toUpperCase()+s.slice(1):''};
@@ -266,17 +270,20 @@ const LOAD={
   async all(win,kind,co){
     const ks=Object.keys(AGENCIES), ck=co&&co!=='*'?coKey(co):null;
     const res=await Promise.allSettled(ks.map(k=>k==='dpw'?LOAD.dpw(win,kind,co):LOAD[k](win,AGENCIES[k].kinds?AGENCIES[k].kinds[0][0]:'','*')));
-    let rows=[],asOf=null;const bad=[];
+    let rows=[],asOf=null;const bad=[],dpwIds=new Set();
     res.forEach((r,i)=>{if(r.status!=='fulfilled'){bad.push(AGENCIES[ks[i]].short);return}
-      r.value.rows.forEach(p=>{if(ck&&ks[i]!=='dpw'&&coKey(p.agent)!==ck)return;p.src=AGENCIES[ks[i]].short;rows.push(p)});
+      r.value.rows.forEach(p=>{if(ck&&ks[i]!=='dpw'&&coKey(p.agent)!==ck)return;if(ks[i]==='dpw')dpwIds.add(p.id);else if(dpwIds.has(p.id))return;p.src=AGENCIES[ks[i]].short;rows.push(p)});
       if(r.value.asOf&&(!asOf||r.value.asOf>asOf))asOf=r.value.asOf});
     if(bad.length===ks.length)throw new Error('no feed answered');
     return {rows,asOf,warn:bad.length?'Could not reach '+bad.join(' and ')+' just now; showing the rest.':''};
   },
+  async nn(win){
+    const r=await LOAD.dpw(win,'nn','*');r.rows.forEach(p=>p.mta=1);r.warn='';return r;
+  },
   async dpw(win,kind,co){
     const since=iso(new Date(Date.now()-win*DAY)), pendSince=iso(new Date(Date.now()-180*DAY));
     const who=co&&co!=='*'?`agent = ${q(co)} AND `:'';
-    const typ=(kind==='dig'||!who)?`permit_type in(${DIG.map(q).join(',')}) AND `:'';
+    const typ=(kind==='dig'||kind==='nn'||!who)?`permit_type in(${(kind==='nn'?NN:DIG).map(q).join(',')}) AND `:'';
     const sel='permit_number,cnn,streetname,cross_street_1,cross_street_2,permit_type,agent,permit_purpose,approved_date,status,permit_start_date,permit_end_date,latitude,longitude,analysis_neighborhood,data_as_of';
     const [a,b,x]=await Promise.all([
       soql(SF+'b6tj-gt35.json',{$select:sel,$where:who+typ+`approved_date > ${q(since)}`,$limit:'20000',$order:'approved_date DESC'}),
@@ -355,7 +362,7 @@ const LOAD={
 function setupAgency(){
   const a=A();
   const ks=a.kinds||AGENCIES.dpw.kinds;
-  $('co').disabled=ag()==='ct'; $('coHint').hidden=ag()!=='ct'; $('coHint').textContent='Caltrans closures carry no company names. Pick another agency to filter by company.'; $('kind').disabled=ag()==='ct'; $('kindHint').hidden=ag()!=='ct';
+  $('co').disabled=ag()==='ct'; $('coHint').hidden=ag()!=='ct'; $('coHint').textContent='Caltrans closures carry no company names. Pick another agency to filter by company.'; $('kind').disabled=ag()==='ct'||ag()==='nn'; $('kindHint').hidden=ag()!=='ct'&&ag()!=='nn'; $('kindHint').textContent=ag()==='nn'?'Night noise permits are one permit type, so Permit kind does not apply.':'For SF Public Works permits. Pick All agencies or SF Public Works.';
   if(ks){const want=(prefs.kinds||{})[ag()]||ks[0][0];
     $('kind').innerHTML=ks.map(k=>`<option value="${k[0]}">${esc(k[1])}</option>`).join('');
     $('kind').value=ks.some(k=>k[0]===want)?want:ks[0][0]}
@@ -379,17 +386,19 @@ let coLoaded=false;
 /* The Company list follows the agency: Public Works companies for All agencies and Public Works,
    SFMTA case names seen three or more times for SFMTA, and nothing for Caltrans (its feed has no company names). */
 let coMode='dpw';
+const ROWCO=['mta','nn'];
+const rc=a=>((prefs.rowCo||{})[a])||(a==='mta'&&prefs.mtaCo)||'*';
 function coFor(a,blank){
-  const m=a==='mta'?'mta':a==='ct'?'none':'dpw';
+  const m=ROWCO.includes(a)?a:a==='ct'?'none':'dpw';
   if(m===coMode)return;
-  if(coMode==='mta'||m!=='dpw'){$('co').innerHTML=blank;coLoaded=false}
-  if(m==='mta'&&prefs.mtaCo&&prefs.mtaCo!=='*'){const o=document.createElement('option');o.value=o.textContent=prefs.mtaCo;$('co').appendChild(o);$('co').value=prefs.mtaCo}
+  if(coMode!=='dpw'||m!=='dpw'){$('co').innerHTML=blank;coLoaded=false}
+  if(ROWCO.includes(m)&&rc(m)!=='*'){const o=document.createElement('option');o.value=o.textContent=rc(m);$('co').appendChild(o);$('co').value=rc(m)}
   coMode=m;
 }
-function mtaCompanies(rows){
+function rowCompanies(rows,a){
   const n={};for(const p of rows)if(p.agent)n[p.agent]=(n[p.agent]||0)+1;
   const names=Object.keys(n).filter(k=>n[k]>=3).sort((x,y)=>n[y]-n[x]||x.localeCompare(y));
-  const sel=$('co'), want=prefs.mtaCo||'*';
+  const sel=$('co'), want=rc(a);
   sel.innerHTML='<option value="*">All companies</option>'+names.map(k=>`<option value="${esc(k)}">${esc(k)} (${n[k]})</option>`).join('');
   sel.value=names.includes(want)?want:'*';
   return sel.value==='*'?rows:rows.filter(p=>p.agent===sel.value);
@@ -397,17 +406,17 @@ function mtaCompanies(rows){
 
 async function load(){
   const id=++loadId, a=ag(), win=+$('win').value, kind=$('kind').value;
-  if(a==='mta'&&coMode==='mta')prefs.mtaCo=$('co').value;
+  if(ROWCO.includes(a)&&coMode===a)prefs.rowCo={...(prefs.rowCo||{}),[a]:$('co').value};
   coFor(a,a==='ct'?'<option value="*">All companies</option>':'<option value="">Loading companies…</option>');
   $('status').className='status';$('status').textContent='Loading from the public data feed…';
   try{
     if(A().co&&!coLoaded)await loadCompanies().then(()=>{coLoaded=true},()=>{});
     const co=curCo();
     if(A().co)prefs.co=co;
-    prefs={...prefs,mtaCo:prefs.mtaCo,agency:a,win,kinds:{...(prefs.kinds||{}),[a]:kind}};store.set('prefs',prefs);
+    prefs={...prefs,rowCo:prefs.rowCo,agency:a,win,kinds:{...(prefs.kinds||{}),[a]:kind}};store.set('prefs',prefs);
     const {rows,asOf,warn}=await LOAD[a](win,kind,co);
     if(id!==loadId)return;
-    finish(a==='mta'?mtaCompanies(rows):rows,asOf);
+    finish(ROWCO.includes(a)?rowCompanies(rows,a):rows,asOf);
     $('status').textContent=warn||'';
   }catch(e){
     if(id!==loadId)return;
