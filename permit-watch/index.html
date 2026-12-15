@@ -151,7 +151,7 @@ select:disabled{opacity:.55;cursor:not-allowed}
     </section>
     <section class="panel" aria-labelledby="oh">
       <h2 id="oh">Places with their own permits</h2>
-      <p style="margin:0 0 8px;font-size:14.5px">These issue their own permits for work on their land. They have no public data feed, so they are not in the data.</p>
+      <p style="margin:0 0 8px;font-size:14.5px">These issue their own permits for work on their land. Those permits are not in the city feeds used here.</p>
       <ul class="others">
         <li><a href="https://presidio.gov/about/permits/construction-guidelines" rel="noopener">Presidio Trust: construction guidelines</a></li>
         <li><a href="https://www.nps.gov/goga/planyourvisit/permits.htm" rel="noopener">National Park Service (Golden Gate National Recreation Area): permits</a></li>
@@ -221,8 +221,8 @@ const AGENCIES={
     note:'Planned lane and ramp closures on state highways in San Francisco, from the Caltrans lane closure feed.',
     credit:'Data: Caltrans Lane Closure System, District 4 public feed, read live.'},
   plan:{name:'Planned agency work',short:'planned agency work',word:'project',notInAll:true,
-    note:'Planned and active street projects by the Port, SFPUC, SFMTA, SF Bay Ferry and Transbay, by street block, from the city\'s daily copy of its street-work coordination platform. These are projects, not permits, and many have no dates yet. Company here is the agency.',
-    credit:'Data: DataSF, Public Works Internal and External Projects (the city\'s street-work coordination platform), read live from the public feed.'}
+    note:'Planned and active street projects listed for the Port, SFPUC, SFMTA, SF Bay Ferry and Transbay, by street block, from Public Works\' project coordination data (copied daily; the city generally updates it monthly). These are projects, not permits, and some have no dates yet. The Company filter lists the agency for each project.',
+    credit:'Data: DataSF, Public Works Internal and External Projects (via coordinate application), Public Works\' project coordination data, read live from the public feed.'}
 };
 
 const $=id=>document.getElementById(id);
@@ -299,7 +299,7 @@ const LOAD={
     const st=v=>{v=String(v||'').trim();return /^error$/i.test(v)?'':v};
     const today=sod(new Date()), by=new Map();
     for(const r of rows){
-      const id=r.dotmapsid||r.name; if(!id||!who(r.agency_name))continue;
+      const id=r.dotmapsid||r.name; if(!id||!who(r.agency_name)||/^test$/i.test(String(r.name||'').trim()))continue;
       const s=pd(r.start_date), e=pd(r.end_date); if(e&&e<today)continue;
       let p=by.get(id);
       if(!p){p={id:String(id),type:r.project_phase?r.project_phase+' phase':'Planned project',agent:who(r.agency_name),purpose:[r.name,r.facility_type].filter(Boolean).join(' · '),
@@ -309,7 +309,12 @@ const LOAD={
       if(!p.keys.has(k)){p.keys.add(k);p.blocks.push({s:st(r.on_street)||r.name||'',a:st(r.from_street),b:st(r.to_street),lat:c?+c[1]||null:null,lon:c?+c[0]||null:null})}
     }
     const out=[...by.values()].map(p=>{delete p.keys;
-      if(!p.start&&!p.end){p.label='No date yet';p.done=false}else{const [l,d]=timeLabel(p);p.label=l;p.done=d}
+      const con=p.type==='Construction phase', ph=/ phase$/.test(p.type)?'In '+p.type.replace(/ phase$/,'').toLowerCase():'Planned';
+      if(!p.start&&!p.end){p.label='No date yet';p.done=false}
+      else if(!p.end){p.label=con?(p.start<=new Date()?'Underway':'Upcoming'):ph;p.done=false}
+      else{const [l,d]=timeLabel(p);p.label=l;p.done=d}
+      if(!con&&!p.done&&p.label!=='No date yet')p.label=p.start&&p.start<=new Date()?ph:'Upcoming';
+      if(!con)p.nosoon=1;
       p.pending=false;p.dates=0;p.k='sf-plan:'+p.id;return p});
     return {rows:out,asOf:null};
   },
@@ -470,7 +475,7 @@ function finish(rows,asOf){
   permits=rows.map(p=>{
     p.reason=p.reason||''; p.utype=p.utype||''; p.hood=p.hood||'';
     p.notice=(p.approved&&p.start)?days(p.approved,p.start):null;
-    p.soon=!p.done&&p.start&&p.start>=today&&p.start<=new Date(+today+7*DAY);
+    p.soon=!p.nosoon&&!p.done&&p.start&&p.start>=today&&p.start<=new Date(+today+7*DAY);
     p.fresh=!!(p.approved&&now-p.approved<3*DAY);
     const k=keyOf(p);
     if(!(k in seen))seen[k]=firstVisit?0:now;
