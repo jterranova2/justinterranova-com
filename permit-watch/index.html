@@ -88,6 +88,7 @@ footer .tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .tiles-dark{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.9)}
 .dhint{display:block;font-size:12px;color:var(--mute);margin-top:4px}
 select:disabled{opacity:.55;cursor:not-allowed}
+.others{margin:0;padding-left:18px;font-size:14.5px;display:grid;gap:6px}
 </style>
 </head>
 <body>
@@ -147,6 +148,15 @@ select:disabled{opacity:.55;cursor:not-allowed}
       <p style="margin:0 0 8px;font-size:14.5px" id="hNotice"><b>City notice</b> is the days between the city approving a permit and the day work may start.</p>
       <p style="margin:0 0 8px;font-size:14.5px" id="hWait"><b>Not yet approved</b> are applications the city has not approved yet: applied, in review, on hold or resubmitted.</p>
       <p style="margin:0;font-size:14.5px"><b>Relayed</b> is your own mark for when you passed a permit on. Relay lag is the time from city approval to that mark. Marks stay on this device; use Export to move them.</p>
+    </section>
+    <section class="panel" aria-labelledby="oh">
+      <h2 id="oh">Places with their own permits</h2>
+      <p style="margin:0 0 8px;font-size:14.5px">These issue their own permits for work on their land. They have no public data feed, so they are not in the data.</p>
+      <ul class="others">
+        <li><a href="https://presidio.gov/about/permits/construction-guidelines" rel="noopener">Presidio Trust: construction guidelines</a></li>
+        <li><a href="https://www.nps.gov/goga/planyourvisit/permits.htm" rel="noopener">National Park Service (Golden Gate National Recreation Area): permits</a></li>
+        <li><a href="https://www.sf.gov/departments--city-administrator--treasure-island-development-authority" rel="noopener">Treasure Island Development Authority</a></li>
+      </ul>
     </section>
   </aside>
 </div>
@@ -209,7 +219,10 @@ const AGENCIES={
     credit:'Data: DataSF, SFMTA Temporary Street Closures, read live from the public feed.'},
   ct:{name:'Caltrans',short:'Caltrans',word:'closure',
     note:'Planned lane and ramp closures on state highways in San Francisco, from the Caltrans lane closure feed.',
-    credit:'Data: Caltrans Lane Closure System, District 4 public feed, read live.'}
+    credit:'Data: Caltrans Lane Closure System, District 4 public feed, read live.'},
+  plan:{name:'Planned agency work',short:'planned agency work',word:'project',notInAll:true,
+    note:'Planned and active street projects by the Port, SFPUC, SFMTA, SF Bay Ferry and Transbay, by street block, from the city\'s daily copy of its street-work coordination platform. These are projects, not permits, and many have no dates yet. Company here is the agency.',
+    credit:'Data: DataSF, Public Works Internal and External Projects (the city\'s street-work coordination platform), read live from the public feed.'}
 };
 
 const $=id=>document.getElementById(id);
@@ -268,7 +281,7 @@ function timeLabel(p,live){
 const LOAD={
   // All agencies: every live feed with its default kind; one feed failing doesn't hide the rest.
   async all(win,kind,co){
-    const ks=Object.keys(AGENCIES), ck=co&&co!=='*'?coKey(co):null;
+    const ks=Object.keys(AGENCIES).filter(k=>!AGENCIES[k].notInAll), ck=co&&co!=='*'?coKey(co):null;
     const res=await Promise.allSettled(ks.map(k=>k==='dpw'?LOAD.dpw(win,kind,co):LOAD[k](win,AGENCIES[k].kinds?AGENCIES[k].kinds[0][0]:'','*')));
     let rows=[],asOf=null;const bad=[],dpwIds=new Set();
     res.forEach((r,i)=>{if(r.status!=='fulfilled'){bad.push(AGENCIES[ks[i]].short);return}
@@ -276,6 +289,29 @@ const LOAD={
       if(r.value.asOf&&(!asOf||r.value.asOf>asOf))asOf=r.value.asOf});
     if(bad.length===ks.length)throw new Error('no feed answered');
     return {rows,asOf,warn:bad.length?'Could not reach '+bad.join(' and ')+' just now; showing the rest.':''};
+  },
+  /* Planned agency work: the city's daily copy of its street-work coordination platform (DataSF btxj-k9uh).
+     Port, SFPUC, SFMTA, Bay Ferry and Transbay only. Projects, not permits; staff names and emails are never requested. */
+  async plan(){
+    const rows=await soql(SF+'btxj-k9uh.json',{$select:'agency_name,name,project_status,project_phase,facility_type,start_date,end_date,cnn,on_street,from_street,to_street,co_ordinatepoint,co_ordinatelinestring,dotmapsid',
+      $where:"(starts_with(agency_name,'SF Port') OR starts_with(agency_name,'SF PUC') OR starts_with(agency_name,'SF MTA') OR agency_name in('SF Bay Ferry','Transbay')) AND project_status not in('Closed','Completed')",$limit:'20000'});
+    const who=a=>/^SF Port/.test(a)?'Port of San Francisco':/^SF PUC/.test(a)?'SFPUC':/^SF MTA/.test(a)?'SFMTA':a==='SF Bay Ferry'?'SF Bay Ferry':a==='Transbay'?'Transbay':'';
+    const st=v=>{v=String(v||'').trim();return /^error$/i.test(v)?'':v};
+    const today=sod(new Date()), by=new Map();
+    for(const r of rows){
+      const id=r.dotmapsid||r.name; if(!id||!who(r.agency_name))continue;
+      const s=pd(r.start_date), e=pd(r.end_date); if(e&&e<today)continue;
+      let p=by.get(id);
+      if(!p){p={id:String(id),type:r.project_phase?r.project_phase+' phase':'Planned project',agent:who(r.agency_name),purpose:[r.name,r.facility_type].filter(Boolean).join(' · '),
+        status:r.project_status||'',reason:r.project_status||'',hood:'',start:s,end:e,approved:null,blocks:[],keys:new Set()};by.set(id,p)}
+      const g=r.co_ordinatepoint||r.co_ordinatelinestring, c=g&&g.coordinates?(g.type==='Point'?g.coordinates:g.coordinates[0]):null;
+      const k=r.cnn||r.on_street||r.name;
+      if(!p.keys.has(k)){p.keys.add(k);p.blocks.push({s:st(r.on_street)||r.name||'',a:st(r.from_street),b:st(r.to_street),lat:c?+c[1]||null:null,lon:c?+c[0]||null:null})}
+    }
+    const out=[...by.values()].map(p=>{delete p.keys;
+      if(!p.start&&!p.end){p.label='No date yet';p.done=false}else{const [l,d]=timeLabel(p);p.label=l;p.done=d}
+      p.pending=false;p.dates=0;p.k='sf-plan:'+p.id;return p});
+    return {rows:out,asOf:null};
   },
   async nn(win){
     const r=await LOAD.dpw(win,'nn','*');r.rows.forEach(p=>p.mta=1);r.warn='';return r;
@@ -362,7 +398,7 @@ const LOAD={
 function setupAgency(){
   const a=A();
   const ks=a.kinds||AGENCIES.dpw.kinds;
-  $('co').disabled=ag()==='ct'; $('coHint').hidden=ag()!=='ct'; $('coHint').textContent='Caltrans closures carry no company names. Pick another agency to filter by company.'; $('kind').disabled=ag()==='ct'||ag()==='nn'; $('kindHint').hidden=ag()!=='ct'&&ag()!=='nn'; $('kindHint').textContent=ag()==='nn'?'Night noise permits are one permit type, so Permit kind does not apply.':'For SF Public Works permits. Pick All agencies or SF Public Works.';
+  $('co').disabled=ag()==='ct'; $('coHint').hidden=ag()!=='ct'; $('coHint').textContent='Caltrans closures carry no company names. Pick another agency to filter by company.'; $('kind').disabled=['ct','nn','plan'].includes(ag()); $('kindHint').hidden=!['ct','nn','plan'].includes(ag()); $('kindHint').textContent=ag()==='nn'?'Night noise permits are one permit type, so Permit kind does not apply.':ag()==='plan'?'Planned projects have no permit kind to filter.':'For SF Public Works permits. Pick All agencies or SF Public Works.';
   if(ks){const want=(prefs.kinds||{})[ag()]||ks[0][0];
     $('kind').innerHTML=ks.map(k=>`<option value="${k[0]}">${esc(k[1])}</option>`).join('');
     $('kind').value=ks.some(k=>k[0]===want)?want:ks[0][0]}
@@ -386,7 +422,7 @@ let coLoaded=false;
 /* The Company list follows the agency: Public Works companies for All agencies and Public Works,
    SFMTA case names seen three or more times for SFMTA, and nothing for Caltrans (its feed has no company names). */
 let coMode='dpw';
-const ROWCO=['mta','nn'];
+const ROWCO=['mta','nn','plan'];
 const rc=a=>((prefs.rowCo||{})[a])||(a==='mta'&&prefs.mtaCo)||'*';
 function coFor(a,blank){
   const m=ROWCO.includes(a)?a:a==='ct'?'none':'dpw';
@@ -397,7 +433,7 @@ function coFor(a,blank){
 }
 function rowCompanies(rows,a){
   const n={};for(const p of rows)if(p.agent)n[p.agent]=(n[p.agent]||0)+1;
-  const names=Object.keys(n).filter(k=>n[k]>=3).sort((x,y)=>n[y]-n[x]||x.localeCompare(y));
+  const names=Object.keys(n).filter(k=>n[k]>=(a==='plan'?1:3)).sort((x,y)=>n[y]-n[x]||x.localeCompare(y));
   const sel=$('co'), want=rc(a);
   sel.innerHTML='<option value="*">All companies</option>'+names.map(k=>`<option value="${esc(k)}">${esc(k)} (${n[k]})</option>`).join('');
   sel.value=names.includes(want)?want:'*';
