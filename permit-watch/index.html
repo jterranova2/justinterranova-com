@@ -244,7 +244,7 @@ const days=(a,b)=>Math.round((sod(b)-sod(a))/DAY);
 const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
 const coKey=s=>String(s||'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').replace(/\b(inc|llc|co|corp|company|corporation)\b/g,'').trim();
 const ALL={name:'All agencies',short:'all agencies',word:'permit or closure',words:'permits and closures',pending:true,co:true,
-  note:'Every live feed together: SF Public Works permits (Company and Permit kind apply to them), SFMTA special traffic permits, Building Inspection night noise permits and Caltrans lane closures. A picked company also narrows the other feeds to rows under the same name.',
+  note:'Every live feed together: SF Public Works permits (Company and Permit kind apply to them), SFMTA special traffic permits, Building Inspection night noise permits and Caltrans lane closures. A picked company also narrows SFMTA closures to rows under the same name; Building Inspection and Caltrans rows carry no company name, so they drop out.',
   credit:'Data: DataSF (Public Works, SFMTA and Building Inspection feeds) and the Caltrans Lane Closure System, read live from public feeds.'};
 const ag=()=>{const v=$('agency').value;return v==='all'||v in AGENCIES?v:'all'};
 const A=()=>ag()==='all'?ALL:AGENCIES[ag()];
@@ -329,7 +329,7 @@ const LOAD={
     for(const r of rows){
       const id=r.case_num||r.case_name; if(!id)continue;
       if(r.data_as_of){const d=pd(r.data_as_of);if(!asOf||d>asOf)asOf=d}
-      const p=occurrences(by,id,{type:r.type||'',agent:r.case_name||'',purpose:cap(String(r.info||'').replace(/\b(pmo?|pm#|order|wo)\s*[-#:]?\s*\d{6,}\b/gi,'').replace(/\b\d{7,}\b/g,'').replace(/\s{2,}/g,' ')),status:r.status||'',reason:cap(String(r.veh_imp||'').replace(/-/g,' ')),hood:''},pd(r.start_dt),pd(r.end_dt));
+      const p=occurrences(by,id,{type:r.type||'',agent:r.case_name||'',mta:1,purpose:cap(String(r.info||'').replace(/\b(pmo?|pm#|order|wo)\s*[-#:]?\s*\d{6,}\b/gi,'').replace(/\b\d{7,}\b/g,'').replace(/\s{2,}/g,' ')),status:r.status||'',reason:cap(String(r.veh_imp||'').replace(/-/g,' ')),hood:''},pd(r.start_dt),pd(r.end_dt));
       const k=r.cnn||r.street;
       if(!p.keys.has(k)){p.keys.add(k);const pt=firstPt(r.shape);p.blocks.push({s:title(r.street),a:title(r.from_st),b:title(r.to_st),...pt})}
     }
@@ -418,7 +418,7 @@ async function load(){
   const id=++loadId, a=ag(), win=+$('win').value, kind=$('kind').value;
   $('status').className='status';$('status').textContent='Loading from the public data feed…';
   try{
-    if(A().co&&!coLoaded){await loadCompanies();coLoaded=true}
+    if(A().co&&!coLoaded)await loadCompanies().then(()=>{coLoaded=true},()=>{});
     const co=curCo();
     if(A().co)prefs.co=co;
     prefs={...prefs,agency:a,win,kinds:{...(prefs.kinds||{}),[a]:kind}};store.set('prefs',prefs);
@@ -434,7 +434,10 @@ async function load(){
   }
 }
 
+let agentN={};
+const showAgent=p=>p.agent&&(!p.mta||agentN[p.agent]>=3);
 function finish(rows,asOf){
+  agentN={};for(const p of rows)if(p.mta&&p.agent)agentN[p.agent]=(agentN[p.agent]||0)+1;
   const now=Date.now(), today=sod(new Date());
   permits=rows.map(p=>{
     p.reason=p.reason||''; p.utype=p.utype||''; p.hood=p.hood||'';
@@ -506,7 +509,7 @@ function card(p){
   const d3=a.approval?['City notice',p.notice==null?'–':p.notice+' day'+(Math.abs(p.notice)===1?'':'s')]:['Dates',p.dates?(p.dates>1?p.dates+' dates':'1 date'):'–'];
   return `<article class="p ${cls}" data-id="${esc(p.id)}">
   <h3>${esc(where)}${p.blocks.length>1?` <span class="count">+${p.blocks.length-1} more block${p.blocks.length>2?'s':''}</span>`:''}</h3>
-  <div class="meta"><span>${esc(p.id)}</span>${p.hood?`<span>${esc(p.hood)}</span>`:''}${curCo()==='*'&&p.agent?`<span>${esc(p.agent)}</span>`:''}</div>
+  <div class="meta"><span>${esc(p.id)}</span>${p.hood?`<span>${esc(p.hood)}</span>`:''}${curCo()==='*'&&showAgent(p)?`<span>${esc(p.agent)}</span>`:''}</div>
   <div style="margin-top:6px;font-size:14.5px">${esc(p.reason?p.reason+' · ':'')}${esc(short(p.purpose||p.type))}${p.utype?` <span class="count">(${esc(p.utype.replace(':',', '))})</span>`:''}</div>
   <div class="dates"><div><span>${d1[0]}</span>${d1[1]}</div><div><span>${a.approval?'Work may start':'Next or last start'}</span>${fmt(p.start)}</div><div><span>${d3[0]}</span>${d3[1]}</div></div>
   <div>${p.src?`<span class="chip">${esc(p.src)}</span> `:''}<span class="chip">${esc(p.label)}</span> <span class="chip">${esc(p.type)}</span> ${p.isNew?'<span class="chip new">New</span>':''}
