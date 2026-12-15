@@ -242,8 +242,9 @@ const fmt=d=>d?d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:
 const fmtT=d=>d?d.toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'–';
 const days=(a,b)=>Math.round((sod(b)-sod(a))/DAY);
 const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
-const ALL={name:'All agencies',short:'all agencies',word:'permit or closure',words:'permits and closures',pending:true,
-  note:'Every live feed together: SF Public Works digging permits, SFMTA special traffic permits, Building Inspection night noise permits and Caltrans lane closures. Pick one agency for its own filters.',
+const coKey=s=>String(s||'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').replace(/\b(inc|llc|co|corp|company|corporation)\b/g,'').trim();
+const ALL={name:'All agencies',short:'all agencies',word:'permit or closure',words:'permits and closures',pending:true,co:true,
+  note:'Every live feed together: SF Public Works permits (Company and Permit kind apply to them), SFMTA special traffic permits, Building Inspection night noise permits and Caltrans lane closures. A picked company also narrows the other feeds to rows under the same name.',
   credit:'Data: DataSF (Public Works, SFMTA and Building Inspection feeds) and the Caltrans Lane Closure System, read live from public feeds.'};
 const ag=()=>{const v=$('agency').value;return v==='all'||v in AGENCIES?v:'all'};
 const A=()=>ag()==='all'?ALL:AGENCIES[ag()];
@@ -279,12 +280,12 @@ function timeLabel(p,live){
 
 const LOAD={
   // All agencies: every live feed with its default kind; one feed failing doesn't hide the rest.
-  async all(win){
-    const ks=Object.keys(AGENCIES);
-    const res=await Promise.allSettled(ks.map(k=>LOAD[k](win,AGENCIES[k].kinds?AGENCIES[k].kinds[0][0]:'','*')));
+  async all(win,kind,co){
+    const ks=Object.keys(AGENCIES), ck=co&&co!=='*'?coKey(co):null;
+    const res=await Promise.allSettled(ks.map(k=>k==='dpw'?LOAD.dpw(win,kind,co):LOAD[k](win,AGENCIES[k].kinds?AGENCIES[k].kinds[0][0]:'','*')));
     let rows=[],asOf=null;const bad=[];
     res.forEach((r,i)=>{if(r.status!=='fulfilled'){bad.push(AGENCIES[ks[i]].short);return}
-      r.value.rows.forEach(p=>{p.src=AGENCIES[ks[i]].short;rows.push(p)});
+      r.value.rows.forEach(p=>{if(ck&&ks[i]!=='dpw'&&coKey(p.agent)!==ck)return;p.src=AGENCIES[ks[i]].short;rows.push(p)});
       if(r.value.asOf&&(!asOf||r.value.asOf>asOf))asOf=r.value.asOf});
     if(bad.length===ks.length)throw new Error('no feed answered');
     return {rows,asOf,warn:bad.length?'Could not reach '+bad.join(' and ')+' just now; showing the rest.':''};
@@ -390,10 +391,11 @@ const LOAD={
 
 function setupAgency(){
   const a=A();
-  $('coWrap').hidden=!a.co; $('kindWrap').hidden=!a.kinds;
-  if(a.kinds){const want=(prefs.kinds||{})[ag()]||a.kinds[0][0];
-    $('kind').innerHTML=a.kinds.map(k=>`<option value="${k[0]}">${esc(k[1])}</option>`).join('');
-    $('kind').value=a.kinds.some(k=>k[0]===want)?want:a.kinds[0][0]}
+  const ks=ag()==='all'?AGENCIES.dpw.kinds:a.kinds;
+  $('coWrap').hidden=!a.co; $('kindWrap').hidden=!ks;
+  if(ks){const want=(prefs.kinds||{})[ag()]||ks[0][0];
+    $('kind').innerHTML=ks.map(k=>`<option value="${k[0]}">${esc(k[1])}</option>`).join('');
+    $('kind').value=ks.some(k=>k[0]===want)?want:ks[0][0]}
   $('winLbl').textContent=a.approval?'Approved in the last':'Include dates from the last';
   $('anote').textContent=a.note; $('credit').textContent=a.credit;
   $('hNotice').hidden=!a.approval; $('hWait').hidden=!a.pending;
@@ -480,12 +482,12 @@ function filtered(){
 }
 
 function render(){
-  const a=A(), co=curCo(), name=co&&co!=='*'?co:(a.co?'all companies':a.short), pl=n=>n===1?a.word:(a.words||a.word+'s');
+  const a=A(), co=curCo(), name=co&&co!=='*'?co:(ag()==='dpw'?'all companies':a.short), pl=n=>n===1?a.word:(a.words||a.word+'s');
   if(!views().some(v=>v[0]===view))view='all';
   const vs=views(), n=vs.map(v=>permits.filter(v[2]).length), at=k=>n[vs.findIndex(v=>v[0]===k)];
   $('kpis').innerHTML=vs.slice(1).map((v,i)=>`<button type="button" class="kpi ${n[i+1]&&v[3]?'hot':''}" data-v="${v[0]}" aria-pressed="${view===v[0]}"><b>${n[i+1]}</b><span>${esc(v[1])}</span></button>`).join('');
   const soon=at('soon');
-  $('headline').textContent=permits.length?`${soon} ${pl(soon)} ${A().co?'for '+name:'from '+a.short} may start in the next 7 days`+(a.pending?`, and ${at('wait')} ${at('wait')===1?'is':'are'} not approved yet.`:'.'):'';
+  $('headline').textContent=permits.length?`${soon} ${pl(soon)} ${(co&&co!=='*')||ag()==='dpw'?'for '+name:'from '+a.short} may start in the next 7 days`+(a.pending?`, and ${at('wait')} ${at('wait')===1?'is':'are'} not approved yet.`:'.'):'';
   const list=filtered();
   $('count').textContent=`${list.length} of ${permits.length} ${pl(permits.length)} · ${view==='all'?'All':vs.find(v=>v[0]===view)[1]}`;
   const show=list.slice(0,300);
