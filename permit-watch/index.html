@@ -43,6 +43,10 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .grid{display:grid;gap:16px}
 @media(min-width:960px){.grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
 #map{height:min(52vh,460px);border-radius:10px;border:1px solid var(--line);background:var(--panel)}
+.mapkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--mute);margin:8px 2px 4px}
+.mapkey span{display:inline-flex;align-items:center;gap:6px}
+.mapkey i{width:9px;height:9px;border-radius:50%;border:1px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.mapkey .mk-cl{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:rgba(46,111,142,.82);color:#fff;font:600 10px/1 Inter,system-ui,sans-serif}
 .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin:12px 0}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:8px 0}
 .count{color:var(--mute);font-size:14px}
@@ -80,6 +84,8 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding:16px 0 32px;font
 footer .tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .leaflet-container{font:13px/1.4 Inter,system-ui,sans-serif}
 .leaflet-popup-content b{display:block}
+.pw-cl{display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(46,111,142,.82);color:#fff;font:600 12px/1 Inter,system-ui,sans-serif;box-shadow:0 0 0 4px rgba(46,111,142,.22);cursor:pointer}
+.pw-cl span{pointer-events:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 .anote{margin:8px 0 0}
@@ -89,6 +95,28 @@ footer .tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .dhint{display:block;font-size:12px;color:var(--mute);margin-top:4px}
 select:disabled{opacity:.55;cursor:not-allowed}
 .others{margin:0;padding-left:18px;font-size:14.5px;display:grid;gap:6px}
+
+/* polish: compact layout (Dec 15) */
+header{padding:14px 0 6px}
+.controls{gap:8px 10px;padding:10px 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,136px),1fr))}
+.controls label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.filters{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:8px 0}
+label{font-size:12.5px;margin-bottom:3px}
+.lead{font-size:18px;margin:6px 0 0}
+.kpis{gap:8px;margin:10px 0 12px}
+@media(min-width:760px){.kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+.kpi{min-height:0;padding:8px 12px;border-radius:9px}
+.kpi b{font-size:26px}
+.kpi span{font-size:13px;line-height:1.3;display:block}
+.kpi:hover{border-color:var(--line)}
+.kpi[aria-pressed=true]:hover{border-color:var(--ink)}
+.grid{gap:14px}
+.bar{margin:6px 0}
+section.panel{padding:12px 14px}
+.stats{gap:10px;margin:6px 0 10px}
+.stats b{font-size:24px}
+@media(pointer:fine) and (min-width:760px){select,input[type=search]{min-height:38px;padding:6px 10px;font-size:15px}button{min-height:38px;padding:6px 12px;font-size:15px}.acts button{min-height:34px}}
+select.on,input.on{border-color:var(--slate);box-shadow:0 0 0 1px var(--slate)}
 </style>
 </head>
 <body>
@@ -134,6 +162,7 @@ select:disabled{opacity:.55;cursor:not-allowed}
     <div class="bar"><span class="count" id="count"></span>
       <span><button id="showMap" type="button" aria-pressed="true">Hide map</button> <button id="reset" type="button">Clear filters</button></span></div>
     <div id="map" role="region" aria-label="Map of permits"></div>
+    <div class="mapkey" id="mapKey"><span><i style="background:#e3120b"></i>Starts in the next 7 days</span><span><i style="background:#2e6f8e"></i>Scheduled or underway</span><span><i style="background:#c77700"></i>Not yet approved</span><span><i style="background:#8a979f"></i>Ended</span><span><b class="mk-cl">12</b>Permits close together. Click to zoom in.</span></div>
     <div class="status" id="status" role="status"></div>
     <div class="list" id="list"></div>
   </div>
@@ -532,6 +561,7 @@ function render(){
   [...$('sort').options].forEach(o=>{if(o.value==='approved'||o.value==='notice')o.hidden=!a.approval});
   if(!a.approval&&['approved','notice'].includes($('sort').value))$('sort').value='start';
   drawMap(list);stats();
+  for(const id of ['q','st','hood','why']){const e=$(id);if(e)e.classList.toggle('on',e.tagName==='INPUT'?!!e.value.trim():e.selectedIndex>0)}
 }
 function card(p){
   const a=A(), k=keyOf(p), m=marks[k], b=p.blocks[0]||{s:''};
@@ -539,13 +569,13 @@ function card(p){
   const cls=p.pending?'k-wait':p.soon?'k-soon':p.done?'k-done':'';
   const lag=m&&p.approved?Math.max(0,(new Date(m.at)-p.approved)/DAY):null;
   const d1=a.approval?['Approved',fmt(p.approved)]:['Ends',fmt(p.end)];
-  const d3=a.approval?['City notice',p.notice==null?'–':p.notice+' day'+(Math.abs(p.notice)===1?'':'s')]:['Dates',p.dates?(p.dates>1?p.dates+' dates':'1 date'):'–'];
+  const d3=a.approval?['City notice',p.notice==null?'–':p.notice+' day'+(Math.abs(p.notice)===1?'':'s')]:['Work dates',p.dates?(p.dates>1?p.dates+' dates':'1 date'):'–'];
   return `<article class="p ${cls}" data-id="${esc(p.id)}">
   <h3>${esc(where)}${p.blocks.length>1?` <span class="count">+${p.blocks.length-1} more block${p.blocks.length>2?'s':''}</span>`:''}</h3>
   <div class="meta"><span>${esc(p.id)}</span>${p.hood?`<span>${esc(p.hood)}</span>`:''}${curCo()==='*'&&showAgent(p)?`<span>${esc(p.agent)}</span>`:''}</div>
   <div style="margin-top:6px;font-size:14.5px">${esc(p.reason?p.reason+' · ':'')}${esc(short(p.purpose||p.type))}${p.utype?` <span class="count">(${esc(p.utype.replace(':',', '))})</span>`:''}</div>
   <div class="dates"><div><span>${d1[0]}</span>${d1[1]}</div><div><span>${a.approval?'Work may start':'Next or last start'}</span>${fmt(p.start)}</div><div><span>${d3[0]}</span>${d3[1]}</div></div>
-  <div>${p.src?`<span class="chip">${esc(p.src)}</span> `:''}<span class="chip">${esc(p.label)}</span> <span class="chip">${esc(p.type)}</span> ${p.isNew?'<span class="chip new">New</span>':''}
+  <div>${p.src?`<span class="chip">${esc(p.src)}</span> `:''}<span class="chip">${esc(p.label)}</span> <span class="chip">${esc(p.type==="ExcStreet"?"Street excavation":p.type)}</span> ${p.isNew?'<span class="chip new">New</span>':''}
    ${m?`<span class="chip rel">${m.knew?'Already known':'Relayed '+fmt(new Date(m.at))}${lag!=null&&!m.knew?' · '+fmtLag(lag)+' after approval':''}</span>`:''}</div>
   ${m&&m.note?`<div class="note">${esc(m.note)}</div>`:''}
   <div class="acts"><button type="button" data-a="rel">${m?'Edit mark':'Mark relayed'}</button>${p.lat?'<button type="button" data-a="map">Show on map</button>':''}<button type="button" data-a="copy">Copy summary</button></div>
@@ -579,25 +609,56 @@ function stats(){
   $('weeks').innerHTML=`<div class="count" style="margin-bottom:2px">${a.approval?'Permits approved per week':cap(a.word)+'s by week of their next or last start'}</div>`+wk.map(w=>`<div class="row"><span>${w[0].toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span><i style="width:${(100*w[1]/mx).toFixed(1)}%"></i><em>${w[1]}</em></div>`).join('');
 }
 
+let mapList=[], fitFor=-1, openAfter=null;
+const pinCol=p=>p.pending?'#c77700':p.soon?'#e3120b':p.done?'#8a979f':'#2e6f8e';
+function pinPopup(p){
+  const el=document.createElement('div');
+  const t=document.createElement('b');t.textContent=(p.blocks[0]?.s||'')+(p.blocks[0]?.a?' at '+p.blocks[0].a:'');el.appendChild(t);
+  const d=document.createElement('div');d.textContent=`${p.id} · ${p.label} · starts ${fmt(p.start)}`;el.appendChild(d);
+  const r=document.createElement('div');r.textContent=short(p.purpose||p.reason||'');el.appendChild(r);
+  return el;
+}
+function drawPins(){
+  if(!map||!layer)return;
+  layer.clearLayers();
+  const z=map.getZoom(), CELL=88, cells=new Map();
+  for(const p of mapList){p._mk=null;
+    if(z>=16){cells.set(p.id+'|'+cells.size,[p]);continue}
+    const pt=map.project([p.lat,p.lon],z), k=Math.floor(pt.x/CELL)+':'+Math.floor(pt.y/CELL);
+    const g=cells.get(k); g?g.push(p):cells.set(k,[p])}
+  for(const g of cells.values()){
+    if(g.length===1){const p=g[0];
+      const mk=L.circleMarker([p.lat,p.lon],{radius:p.soon?6:4.5,color:'#fff',weight:1,fillColor:pinCol(p),fillOpacity:.85});
+      mk.bindPopup(pinPopup(p));mk.on('click',()=>{const a=document.querySelector(`article[data-id="${CSS.escape(p.id)}"]`);if(a)a.style.outline='3px solid var(--slate)'});
+      p._mk=mk;layer.addLayer(mk);continue}
+    let la=0,lo=0,soon=0;for(const p of g){la+=p.lat;lo+=p.lon;if(p.soon)soon++}
+    const n=g.length, s=n<10?24:n<50?30:n<200?36:42;
+    const ic=L.divIcon({className:'pw-cl',html:`<span>${n}</span>`,iconSize:[s,s]});
+    const mk=L.marker([la/n,lo/n],{icon:ic,keyboard:true,title:`${n} permits here${soon?', '+soon+' starting soon':''}. Click to zoom in.`});
+    mk.on('click',()=>map.fitBounds(L.latLngBounds(g.map(p=>[p.lat,p.lon])).pad(.2),{maxZoom:Math.min(18,z+3)}));
+    layer.addLayer(mk)}
+  if(openAfter){const p=mapList.find(x=>x.id===openAfter);openAfter=null;p&&p._mk&&p._mk.openPopup()}
+}
+function fitPins(c){
+  if(!mapList.length){map.setView(c.center,c.zoom);return}
+  const q=(a,f)=>a[Math.max(0,Math.min(a.length-1,Math.round(f*(a.length-1))))];
+  const la=mapList.map(p=>p.lat).sort((a,b)=>a-b), lo=mapList.map(p=>p.lon).sort((a,b)=>a-b);
+  map.fitBounds([[q(la,.005),q(lo,.005)],[q(la,.995),q(lo,.995)]],{padding:[24,24],maxZoom:15,animate:false});
+}
 function drawMap(list){
-  $('map').style.display=mapOn?'':'none';$('showMap').textContent=mapOn?'Hide map':'Show map';$('showMap').setAttribute('aria-pressed',mapOn);
+  $('map').style.display=mapOn?'':'none';$('mapKey').style.display=mapOn?'':'none';$('showMap').textContent=mapOn?'Hide map':'Show map';$('showMap').setAttribute('aria-pressed',mapOn);
   if(!mapOn||!window.L)return;
   const c=CITIES[$('city').value];
   if(!map){map=L.map('map',{scrollWheelZoom:false}).setView(c.center,c.zoom);
     const dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light';
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,referrerPolicy:'strict-origin-when-cross-origin',className:dark?'tiles-dark':'',
-      attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);layer=L.layerGroup().addTo(map)}
+      attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);layer=L.layerGroup().addTo(map);
+    map.on('zoomend',drawPins)}
+  mapList=list.slice(0,1500).filter(p=>p.lat&&p.lon);
+  map.invalidateSize();
+  if(mapList.length&&fitFor!==loadId){fitFor=loadId;fitPins(c)}
+  drawPins();
   setTimeout(()=>map.invalidateSize(),0);
-  layer.clearLayers();
-  for(const p of list.slice(0,1500)){if(!p.lat)continue;
-    const col=p.pending?'#c77700':p.soon?'#e3120b':p.done?'#8a979f':'#2e6f8e';
-    const mk=L.circleMarker([p.lat,p.lon],{radius:p.soon?8:6,color:'#fff',weight:1.5,fillColor:col,fillOpacity:.9});
-    const el=document.createElement('div');
-    const t=document.createElement('b');t.textContent=(p.blocks[0]?.s||'')+(p.blocks[0]?.a?' at '+p.blocks[0].a:'');el.appendChild(t);
-    const d=document.createElement('div');d.textContent=`${p.id} · ${p.label} · starts ${fmt(p.start)}`;el.appendChild(d);
-    const r=document.createElement('div');r.textContent=short(p.purpose||p.reason||'');el.appendChild(r);
-    mk.bindPopup(el);mk.on('click',()=>{const a=document.querySelector(`article[data-id="${CSS.escape(p.id)}"]`);if(a)a.style.outline='3px solid var(--slate)'});
-    p._mk=mk;layer.addLayer(mk)}
 }
 
 function openDlg(p){
@@ -618,7 +679,7 @@ $('dlg').addEventListener('close',()=>{
 $('list').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const id=b.closest('article').dataset.id;const p=permits.find(x=>x.id===id);if(!p)return;
   if(b.dataset.a==='rel')openDlg(p);
-  if(b.dataset.a==='map'&&p.lat){if(!mapOn){mapOn=true;render()}map.setView([p.lat,p.lon],17);p._mk&&p._mk.openPopup();$('map').scrollIntoView({behavior:'smooth',block:'center'})}
+  if(b.dataset.a==='map'&&p.lat){if(!mapOn){mapOn=true;render()}openAfter=p.id;map.setView([p.lat,p.lon],17,{animate:false});if(openAfter)drawPins();$('map').scrollIntoView({behavior:'smooth',block:'center'})}
   if(b.dataset.a==='copy'){const t=`${p.id} – ${p.blocks.map(x=>x.s+(x.a?' at '+x.a:'')).join('; ')}${p.hood?' ('+p.hood+')':''}. ${p.reason?p.reason+'. ':''}${p.purpose}. Status ${p.label}. ${p.approved?'Approved '+fmt(p.approved)+', work may start':'Starts'} ${fmt(p.start)}, ends ${fmt(p.end)}. Source: ${p.src||A().short}.`;
     navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy summary',1500)},()=>{b.textContent='Copy failed'})}
 });
