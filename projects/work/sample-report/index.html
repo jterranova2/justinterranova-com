@@ -24,6 +24,7 @@
   <meta property="og:image" content="https://www.justinterranova.com/assets/work/sample-report-share.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A sample delivery report. Every figure is made up." />
   <meta name="twitter:card" content="summary_large_image" />
 </head>
 <body class="proj">
@@ -50,8 +51,9 @@
     <p class="rp-made"><b>Sample data.</b> Every name and figure is made up. It runs in the browser, so there's nothing to install or sign in to.</p>
 
     <section class="rp" id="report" aria-label="Sample delivery report">
+      <noscript><style>#pane-report, .rp-tabs { display: none; }</style><p class="rp-lede">This report needs JavaScript to run.</p></noscript>
       <div class="rp-bar">
-        <h2>Delivery performance</h2>
+        <div><h2>Delivery performance</h2><p class="rp-badge">Sample data, every figure is made up</p></div>
         <div class="rp-tabs" role="tablist" aria-label="Report pages">
           <button type="button" role="tab" id="tab-report" aria-controls="pane-report" aria-selected="true">Report</button>
           <button type="button" role="tab" id="tab-model" aria-controls="pane-model" aria-selected="false" tabindex="-1">Data model</button>
@@ -68,7 +70,7 @@
           </div>
           <button type="button" class="rp-clear" id="f-clear" disabled>Clear filters</button>
         </div>
-        <p class="rp-scope" id="scope" role="status"></p>
+        <p class="rp-scope" id="scope" role="status" tabindex="-1"></p>
 
         <div class="rp-cards" id="cards"></div>
 
@@ -106,11 +108,10 @@
         <dl class="rp-defs">
           <div><dt>On time</dt><dd>Deliveries that arrived by the promised day, out of all deliveries.</dd></div>
           <div><dt>Late</dt><dd>Deliveries that arrived after the promised day. Each has one main reason.</dd></div>
-          <div><dt>Cost per delivery</dt><dd>Total delivery cost divided by the number of deliveries. A late one usually costs more.</dd></div>
+          <div><dt>Cost per delivery</dt><dd>Total delivery cost divided by the number of deliveries. A late one usually costs more. The cost target is $27.</dd></div>
           <div><dt>Status</dt><dd>On target meets the target. Close is within 3 points of it. Off target is anything below that.</dd></div>
         </dl>
       </div>
-      <noscript><p class="rp-lede">This report needs JavaScript to run.</p></noscript>
     </section>
     <p class="rp-foot">Sample build by Justin Terranova. <a href="../">Back to the work projects</a></p>
   </main>

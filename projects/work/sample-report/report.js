@@ -82,7 +82,7 @@
   function drawFilters() {
     [['f-period', S.period, 'all'], ['f-depot', S.depot, -1], ['f-service', S.service, -1]].forEach(function (f) { var n = $(f[0]); n.value = String(f[1]); n.classList.toggle('is-on', f[1] !== f[2]); });
     $('f-clear').disabled = S.period === 'all' && S.depot < 0 && S.service < 0 && S.reason < 0;
-    $('t-val').textContent = S.target + '%'; $('t-down').disabled = S.target <= 80; $('t-up').disabled = S.target >= 99;
+    $('t-val').textContent = S.target + '%'; $('t-down').setAttribute('aria-disabled', S.target <= 80); $('t-up').setAttribute('aria-disabled', S.target >= 99);
     $('scope').textContent = 'Showing ' + (S.depot < 0 ? 'every depot' : S.depot >= 0 ? DEPOT[S.depot] : '') + ', ' + (S.service < 0 ? 'every service' : SERVICE[S.service].toLowerCase() + ' service') + ', ' + periodName(S.period) + (S.reason >= 0 ? '. Late reason: ' + REASON[S.reason].toLowerCase() : '') + '.';
   }
   function drawCards(t) {
@@ -153,7 +153,8 @@
     }
     if (t.late) {
       var top = byR.slice().sort(function (a, b) { return b.v - a.v; })[0];
-      if (S.reason < 0) out.push([['“' + REASON[top.k] + '”', 1], [' is the biggest reason: ' + num(top.v) + ' of ' + num(t.late) + ' late deliveries, or ' + Math.round(100 * top.v / t.late) + '%.'], { reason: top.k }]);
+      var tie = byR.filter(function (x) { return x.v === top.v; }).length > 1;
+      if (S.reason < 0) out.push([['“' + REASON[top.k] + '”', 1], [(tie ? ' is tied for the biggest reason: ' : ' is the biggest reason: ') + num(top.v) + ' of ' + num(t.late) + ' late deliveries, or ' + Math.round(100 * top.v / t.late) + '%.'], { reason: top.k }]);
       var k = S.reason >= 0 ? S.reason : top.k, c = t.by[k];
       if (c > 1) out.push([['Cut “' + REASON[k].toLowerCase() + '” in half', 1], [' and on time goes from ' + pct(t.ontime) + ' to ' + pct(100 * (t.n - t.late + Math.floor(c / 2)) / t.n) + '.'], S.reason >= 0 ? null : { reason: k }]);
     }
@@ -164,13 +165,13 @@
       var rest = sum(slice('period').filter(function (x) { return x.m !== +S.period.slice(1); }));
       if (rest.n) out.push([[FULL[+S.period.slice(1)], 1], [' was ' + pct(t.ontime) + ' on time. The other 11 months were ' + pct(rest.ontime) + '.'], null]);
     }
-    return out;
+    return out.length ? out : [[['Nothing stands out in this selection.']]];
   }
   var findH = 0;
   function drawFinds(list) {
     var u = $('finds'); u.textContent = '';
     list.forEach(function (f) {
-      var li = el('li'), act = f[2], n = el(act ? 'button' : 'p'); if (act) { n.type = 'button'; n.addEventListener('click', function () { set(act); $('scope').scrollIntoView({ block: 'nearest' }); }); }
+      var li = el('li'), act = f[2], n = el(act ? 'button' : 'p'); if (act) { n.type = 'button'; n.addEventListener('click', function () { set(act); $('scope').focus({ preventScroll: true }); $('scope').scrollIntoView({ block: 'center' }); }); }
       f.forEach(function (p) { if (Array.isArray(p)) n.appendChild(p[1] ? el('b', '', p[0]) : document.createTextNode(p[0])); });
       li.appendChild(n); u.appendChild(li);
     });
@@ -213,7 +214,7 @@
   // ---- data model page
   function drawModel() {
     var box = $('model'); box.textContent = '';
-    var E = [['Calendar', '12 months', ['Month', 'Date']], ['Depot', '4 rows', ['Depot name']], ['Deliveries', num(ROWS.length) + ' rows', ['Delivery number', 'Date', 'Depot', 'Service', 'Late reason', 'Days late', 'Cost'], 1], ['Service', '3 rows', ['Service name']], ['Late reason', '6 rows', ['Reason name']]];
+    var E = [['Calendar', '365 rows', ['Date', 'Month']], ['Depot', '4 rows', ['Depot name']], ['Deliveries', num(ROWS.length) + ' rows', ['Delivery number', 'Date', 'Depot', 'Service', 'Late reason', 'Days late', 'Cost'], 1], ['Service', '3 rows', ['Service name']], ['Late reason', '6 rows', ['Reason name']]];
     var lines = svg('svg', { 'aria-hidden': 'true' }); box.appendChild(lines);
     var n = E.map(function (e) { var d = el('div', 'rp-ent' + (e[3] ? ' rp-fact' : '')), h = el('h4', '', e[0]), u = el('ul'); h.appendChild(el('span', '', e[1])); d.appendChild(h); e[2].forEach(function (c) { u.appendChild(el('li', '', c)); }); d.appendChild(u); return d; });
     [0, 2, 1, 3, 4].forEach(function (i) { box.appendChild(n[i]); });
@@ -235,8 +236,8 @@
   $('f-period').addEventListener('change', function () { set({ period: this.value }); });
   $('f-depot').addEventListener('change', function () { set({ depot: +this.value }); });
   $('f-service').addEventListener('change', function () { set({ service: +this.value }); });
-  $('t-down').addEventListener('click', function () { set({ target: S.target - 1 }); });
-  $('t-up').addEventListener('click', function () { set({ target: S.target + 1 }); });
+  $('t-down').addEventListener('click', function () { if (S.target > 80) set({ target: S.target - 1 }); });
+  $('t-up').addEventListener('click', function () { if (S.target < 99) set({ target: S.target + 1 }); });
   $('f-clear').addEventListener('click', function () { set({ period: 'all', depot: -1, service: -1, reason: -1 }); $('f-period').focus({ preventScroll: true }); });
   $('t-by').addEventListener('change', function () { drawTable(slice()); });
   ['report', 'model'].forEach(function (k, i, a) { var b = $('tab-' + k); b.addEventListener('click', function () { tab(k); }); b.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); tab(a[1 - i], true); } }); });
