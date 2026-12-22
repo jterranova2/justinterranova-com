@@ -4,6 +4,16 @@
   var boxes = document.querySelectorAll('.cs-media[data-story]');
   if (!boxes.length || !window.fetch) return;
   var KEY = 'sb_publishable_VcvK39pFfjGDswffVIMQEw_xuq4jHgh';
+  // Made-up sample builds, used only when the switches can't be reached (a blocked or slow network).
+  var T = '/assets/work/thumbs/sample-';
+  function s(story, title, name) { return { story: story, title: title, kind: 'reenactment', src: T + name + '-sm.webp', full_src: T + name + '.webp' }; }
+  var SAMPLES = [
+    s('cs-reporting', 'KPI scorecard', 'ops-scorecard'), s('cs-reporting', 'Blanket PO tracking', 'po-pace-check'), s('cs-reporting', 'Paving savings Pareto report', 'cost-drivers'),
+    s('cs-tools', 'Accrual management system', 'accrual-review'), s('cs-tools', 'Invoice reconciliation', 'invoice-check'),
+    s('cs-models', 'Unified paving data model', 'field-jobs-model')
+  ];
+  var ctl = window.AbortController ? new AbortController() : null;
+  if (ctl) setTimeout(function () { ctl.abort(); }, 5000);
   function el(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
   function shot(r) {
     var f = el('figure', 'cs-shot'), img = el('img');
@@ -20,8 +30,8 @@
     return f;
   }
   fetch('https://bbrznvcfsrkdcppsphfi.supabase.co/rest/v1/rpc/jt_work_public', {
-    method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: '{}'
-  }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }).then(function (rows) {
+    method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: '{}', signal: ctl ? ctl.signal : undefined
+  }).then(function (r) { return r.ok ? r.json() : SAMPLES; }).catch(function () { return SAMPLES; }).then(function (rows) {
     [].forEach.call(boxes, function (box) {
       var mine = rows.filter(function (r) { return r.story === box.dataset.story && r.src; });
       var col = box.parentNode;

@@ -1340,3 +1340,20 @@ h2 { font: 600 clamp(2rem, 1.5rem + 1.8vw, 3rem)/1.05 var(--serif); letter-spaci
 @media print { .menu-btn { display: none !important; } }
 /* Real work reports: no enlarging, no dragging the image out. */
 .cs-still img { pointer-events: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+/* Contact: the filled button keeps its dark label. */
+.contact-links a.btn, .contact-links a.btn:hover { color: var(--accent-ink); }
+/* Three-up sheet on the Soulflake goal. */
+.sf-page .sheet.sf-sheet-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .sf-page .sheet.sf-sheet-3 { grid-template-columns: minmax(0, 1fr); } }
+/* Work stories on phones: the screens come right after the headline, before the detail. */
+@media (max-width: 860px) {
+  .cs-list .cs { gap: 0; }
+  .cs-list .cs-text, .cs-list .cs-col:not([hidden]) { display: contents; }
+  .cs-list .cs-media:not([hidden]) { order: 1; margin-top: 26px; }
+  .cs-list .cs-items, .cs-list .cs-pull, .cs-list .cs-stack { order: 2; }
+  .cs-list .cs-more { order: 3; margin-top: 32px; }
+}
+/* Page not found. */
+.nf { min-height: 72vh; display: flex; flex-direction: column; justify-content: center; padding-block: 72px; }
+.nf h1 { font-size: clamp(2.2rem, 1.6rem + 2.6vw, 3.6rem); line-height: 1.05; letter-spacing: -.04em; }
+.nf .hero-sub { margin-top: 16px; max-width: 46ch; }
