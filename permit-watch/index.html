@@ -139,6 +139,9 @@ section.panel{padding:12px 14px}
 .pt tr:last-child{border-bottom:0}.pt td{border:0;padding:0}
 .pt .wy{grid-column:1;order:1}.pt .act{grid-column:2;grid-row:1/span 2;order:2}.pt .wh{grid-column:1;order:3}.pt .co,.pt .d{grid-column:1/-1;order:4;white-space:normal}.pt .d small{display:inline}
 .pt button{min-height:40px}.pt .lk{min-height:28px}}
+@media(min-width:1000px){.filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.chip.flag{box-shadow:inset 0 0 0 1px var(--slate);color:var(--slate);font-weight:600}
+.fl{font-weight:600}.pt small.fl{color:var(--slate)}
 details.anote summary{cursor:pointer;min-height:24px}
 select.on,input.on{border-color:var(--slate);box-shadow:0 0 0 1px var(--slate)}
 </style>
@@ -184,6 +187,7 @@ select.on,input.on{border-color:var(--slate);box-shadow:0 0 0 1px var(--slate)}
       <div><label for="st">Status</label><select id="st"></select></div>
       <div><label for="hood">Neighborhood</label><select id="hood"></select></div>
       <div><label for="why">Purpose / reason</label><select id="why"></select></div>
+      <div><label for="flag">Show only</label><select id="flag"></select></div>
       <div><label for="sort">Sort by</label>
         <select id="sort">
           <option value="start">Start date, soonest first</option>
@@ -210,6 +214,8 @@ select.on,input.on{border-color:var(--slate);box-shadow:0 0 0 1px var(--slate)}
       <p style="margin:0 0 8px;font-size:14.5px" id="hNotice"><b>City notice</b> is the days between the city approving a permit and the day work may start.</p>
       <p style="margin:0 0 8px;font-size:14.5px" id="hWait"><b>Not yet approved</b> are applications the city has not approved yet: applied, in review, on hold or resubmitted.</p>
       <p style="margin:0 0 8px;font-size:14.5px"><b>Relay first</b> lists work you have not marked yet, in this order: emergency permits approved in the last 3 days, work starting today or tomorrow, other starts in the next 7 days, then anything else approved in the last 3 days. Within a group the start closest to today comes first, Public Works permits come before closures on the same day, and more blocks come first. Applications the city has not approved and repeating closures that already began are left out.</p>
+      <p style="margin:0 0 8px;font-size:14.5px" id="hFlags"><b>Spot paving</b> and <b>Curb ramp work</b> come from the city's own permit data; a larger job can be tagged for curb ramps if it only includes one. <b>Public Works, own permit</b> means Public Works issued the permit to one of its own bureaus. <b>City agency</b> means Public Works issued it to another city department or agency, such as the Water Department. Both go by the name on the permit, so work a contractor does for the city is not flagged.</p>
+      <p style="margin:0 0 8px;font-size:14.5px" id="hInsp"><b>City inspector</b> is the Public Works inspector the city lists for the permit. The feed gives a name but no direct phone, so the number shown is the city's main inspection line. No name listed does not mean the work was not inspected.</p>
       <p style="margin:0;font-size:14.5px"><b>Relayed</b> is your own mark for when you passed a permit on. Relay lag is the time from city approval to that mark. Marks stay on this device; use Export to move them.</p>
     </section>
     <section class="panel" aria-labelledby="oh">
@@ -365,6 +371,16 @@ const pocText=p=>p.poc?[p.poc.name,p.poc.phone].filter(Boolean).join(' · '):'';
 const noPoc=p=>'Not listed in the '+(p.src||A().short)+' feed';
 const pocHtml=p=>p.poc?esc(p.poc.name)+(p.poc.name&&p.poc.phone?' · ':'')+(p.poc.phone?`<a href="tel:+1${p.poc.tel}">${esc(p.poc.phone)}</a>`:''):`<span>${esc(noPoc(p))}</span>`;
 
+// City inspector assigned to a Public Works permit. The feed has names only, so the phone is the city's main inspection line.
+const LINE='628-271-2000';
+const inspText=p=>p.insp&&p.insp.length?p.insp.join(', '):'';
+const inspHtml=p=>inspText(p)?`${esc(inspText(p))} · <a href="tel:+1${LINE.replace(/-/g,'')}">${LINE}</a> (inspection line)`:'<span>Not listed</span>';
+// Flags on Public Works permits: the city's own paving and curb ramp labels, and permits issued to public agencies.
+const OWN=/^(?:dpw|bses|bssr)\b|^(?:sf|san francisco) public works\b|^bureau of street/i;
+const CITYAG=/^san francisco water department$|^s?f?puc\b|^sfmta\b|^department of technology$|^(?:sf|san francisco) (?:port$|recreation|public defender|department of|municipal transportation|public utilities|county transportation)|^port of san francisco|^treasure island development authority$/i;
+const FLAGS=[['spot','Spot paving'],['ramp','Curb ramp work'],['own','Public Works, own permit'],['city','City agency']];
+const flagsOf=p=>FLAGS.filter(f=>p.flags&&p.flags.includes(f[0])).map(f=>f[1]);
+
 const LOAD={
   // All agencies: every live feed with its default kind; one feed failing doesn't hide the rest.
   async all(win,kind,co){
@@ -412,7 +428,7 @@ const LOAD={
     const since=iso(new Date(Date.now()-win*DAY)), pendSince=iso(new Date(Date.now()-180*DAY));
     const who=co&&co!=='*'?`agent in(${(coNames[co]||[co]).map(q).join(',')}) AND `:'';
     const typ=(kind==='dig'||kind==='nn'||!who)?`permit_type in(${(kind==='nn'?NN:DIG).map(q).join(',')}) AND `:'';
-    const sel='permit_number,cnn,streetname,cross_street_1,cross_street_2,permit_type,agent,agentphone,contact,permit_purpose,approved_date,status,permit_start_date,permit_end_date,latitude,longitude,analysis_neighborhood,data_as_of';
+    const sel='permit_number,cnn,streetname,cross_street_1,cross_street_2,permit_type,agent,agentphone,contact,permit_purpose,approved_date,status,permit_start_date,permit_end_date,latitude,longitude,analysis_neighborhood,inspector,curbrampwork,data_as_of';
     const [a,b,x]=await Promise.all([
       soql(SF+'b6tj-gt35.json',{$select:sel,$where:who+typ+`approved_date > ${q(since)}`,$limit:'20000',$order:'approved_date DESC'}),
       soql(SF+'b6tj-gt35.json',{$select:sel,$where:who+typ+`status in(${PENDING.map(q).join(',')}) AND permit_start_date > ${q(pendSince)}`,$limit:'5000'}),
@@ -425,7 +441,8 @@ const LOAD={
       if(r.data_as_of){const d=pd(r.data_as_of);if(!asOf||d>asOf)asOf=d}
       let p=by.get(r.permit_number);
       if(!p){p={id:r.permit_number,type:r.permit_type||'',agent:r.agent||'',poc:contactOf(r.contact,r.agent,r.agentphone),purpose:cleanPurpose(r.permit_purpose),status:r.status||'',
-        approved:pd(r.approved_date),start:pd(r.permit_start_date),end:pd(r.permit_end_date),blocks:[],keys:new Set(),hoods:new Set()};by.set(r.permit_number,p)}
+        approved:pd(r.approved_date),start:pd(r.permit_start_date),end:pd(r.permit_end_date),blocks:[],keys:new Set(),hoods:new Set(),insp:[],ramp:false};by.set(r.permit_number,p)}
+      const ins=String(r.inspector||'').trim(); if(ins&&!p.insp.includes(ins))p.insp.push(ins); if(r.curbrampwork===true)p.ramp=true;
       const k=r.cnn||r.streetname;
       if(!p.keys.has(k)){p.keys.add(k);const cl=v=>String(v||'').replace(/\s*\\+\s*/g,' / ').trim();p.blocks.push({s:cl(r.streetname),a:cl(r.cross_street_1),b:cl(r.cross_street_2),lat:+r.latitude||null,lon:+r.longitude||null})}
       if(r.analysis_neighborhood)p.hoods.add(r.analysis_neighborhood);
@@ -433,6 +450,7 @@ const LOAD={
     }
     const out=[...by.values()].map(p=>{
       const e=reason[p.id]; p.reason=e?e.permit_reason||'':''; p.utype=e?e.utility_type||'':'';
+      p.flags=[/^spot paving$/i.test(p.reason)&&'spot',(p.ramp||/curb ramp/i.test(p.utype+' '+p.reason))&&'ramp',OWN.test(p.agent)?'own':CITYAG.test(p.agent)&&'city'].filter(Boolean);
       p.hood=[...p.hoods][0]||''; delete p.keys; delete p.hoods;
       p.pending=PENDING.includes(p.status); p.done=DONE.includes(p.status); p.label=LABEL[p.status]||p.status;
       p.k='sf:'+p.id; return p});
@@ -601,6 +619,9 @@ function fillFilters(){
   opts('st',cnt(p=>p.label),'Any status');
   const hoods=cnt(p=>p.hood).sort(); opts('hood',hoods,'Any neighborhood'); $('hood').parentNode.hidden=!hoods.length;
   opts('why',cnt(whyOf).slice(0,60),'Any purpose');
+  const fl=$('flag'), was=fl.value, has=allPermits.some(p=>p.flags);
+  fl.innerHTML='<option value="">Everything</option>'+FLAGS.map(f=>`<option value="${f[0]}">${esc(f[1])} (${permits.filter(p=>p.flags&&p.flags.includes(f[0])).length})</option>`).join('');
+  fl.value=was; fl.disabled=!has; if(!has)fl.value=''; $('hFlags').hidden=$('hInsp').hidden=!has;
 }
 const whyOf=p=>A().approval?(p.reason||p.type):(p.purpose||p.type);
 
@@ -614,9 +635,9 @@ const VIEWS=[
 ];
 const views=()=>VIEWS.filter(v=>!v[4]||A()[v[4]]||(v[4]==='approval'&&A().appr));
 function filtered(vf=(VIEWS.find(v=>v[0]===view)||VIEWS[0])[2]){
-  const s=$('q').value.trim().toLowerCase(), st=$('st').value, hd=$('hood').value, wy=$('why').value;
-  let out=permits.filter(p=>vf(p)&&(!st||p.label===st)&&(!hd||p.hood===hd)&&(!wy||whyOf(p)===wy)&&
-    (!s||[p.id,p.purpose,p.reason,p.agent,pocText(p),p.poc?p.poc.tel:'',...p.blocks.map(b=>b.s+' '+b.a+' '+b.b)].join(' ').toLowerCase().includes(s)));
+  const s=$('q').value.trim().toLowerCase(), st=$('st').value, hd=$('hood').value, wy=$('why').value, fg=$('flag').value;
+  let out=permits.filter(p=>vf(p)&&(!st||p.label===st)&&(!hd||p.hood===hd)&&(!wy||whyOf(p)===wy)&&(!fg||!!p.flags&&p.flags.includes(fg))&&
+    (!s||[p.id,p.purpose,p.reason,p.agent,pocText(p),p.poc?p.poc.tel:'',inspText(p),...flagsOf(p),...p.blocks.map(b=>b.s+' '+b.a+' '+b.b)].join(' ').toLowerCase().includes(s)));
   const srt=$('sort').value, far=8.64e15;
   out.sort(srt==='approved'?(a,b)=>(b.approved||0)-(a.approved||0):srt==='notice'?(a,b)=>(a.notice??1e9)-(b.notice??1e9):
     srt==='street'?(a,b)=>(a.blocks[0]?.s||'').localeCompare(b.blocks[0]?.s||''):
@@ -640,7 +661,7 @@ function render(){
   if(!(a.approval||a.appr)&&['approved','notice'].includes($('sort').value))$('sort').value='start';
   $('look').textContent=asTable?'Show as cards':'Show as table';
   drawFirst();drawMap(list);stats();
-  for(const id of ['q','st','hood','why','poc']){const e=$(id);if(e)e.classList.toggle('on',e.tagName==='INPUT'?!!e.value.trim():e.selectedIndex>0)}
+  for(const id of ['q','st','hood','why','flag','poc']){const e=$(id);if(e)e.classList.toggle('on',e.tagName==='INPUT'?!!e.value.trim():e.selectedIndex>0)}
 }
 // Relay first: what to pass on and why. Groups, then soonest start; see "How to read this".
 const nd=n=>n+' day'+(n===1?'':'s');
@@ -671,7 +692,7 @@ function row(p,why){
   return `<tr data-id="${esc(p.id)}"><td class="wy"><span class="w1${why&&(p.soon||p.type==='Emergency')?' hot':''}">${esc(w[0])}</span>${w.length>1?`<small>${esc(w.slice(1).join(' · '))}</small>`:''}</td>
   <td class="d">${fmt(p.start)}<small> ${p.end?'to '+fmt(p.end):'no end date'}</small></td>
   <td class="wh">${p.lat?`<button type="button" class="lk" data-a="map">${esc(whereOf(p))}</button>`:`<b>${esc(whereOf(p))}</b>`}${p.blocks.length>1?` <span class="count">+${p.blocks.length-1} more</span>`:''}<small>${esc([p.id,p.hood,p.src].filter(Boolean).join(' · '))}</small></td>
-  <td class="co">${showAgent(p)?`<b>${esc(p.agent)}</b>`:''}<small>${esc(short(p.reason?p.reason+(p.purpose?' · '+p.purpose:''):p.purpose||p.type,110))}</small>${p.poc?`<small>Contact: ${pocHtml(p)}</small>`:''}</td>
+  <td class="co">${showAgent(p)?`<b>${esc(p.agent)}</b>`:''}<small>${esc(short(p.reason?p.reason+(p.purpose?' · '+p.purpose:''):p.purpose||p.type,110))}</small>${p.poc?`<small>Contact: ${pocHtml(p)}</small>`:''}${inspText(p)?`<small>City inspector: ${esc(inspText(p))}</small>`:''}${flagsOf(p).length?`<small class="fl">${esc(flagsOf(p).join(' · '))}</small>`:''}</td>
   <td class="act"><button type="button" data-a="rel" aria-label="${m?'Edit mark':'Mark relayed'}: ${esc(p.id)}">${m?'Edit mark':'Mark relayed'}</button></td></tr>`}
 const table=(rows,h)=>`<table class="pt"><thead><tr><th scope="col">${h}</th><th scope="col">Dates</th><th scope="col">Where</th><th scope="col">Company and work</th><th scope="col">Mark</th></tr></thead><tbody>${rows}</tbody></table>`;
 let firstAll=false;
@@ -695,8 +716,9 @@ function card(p){
   <div class="meta"><span>${esc(p.id)}</span>${p.hood?`<span>${esc(p.hood)}</span>`:''}${curCo()==='*'&&showAgent(p)?`<span>${esc(p.agent)}</span>`:''}</div>
   <div style="margin-top:6px;font-size:14.5px">${esc(p.reason?p.reason+' · ':'')}${esc(short(p.purpose||p.type))}${p.utype?` <span class="count">(${esc(p.utype.replace(':',', '))})</span>`:''}</div>
   <div class="poc"><span>Permit contact:</span> ${pocHtml(p)}</div>
+  ${p.insp?`<div class="poc"><span>City inspector:</span> ${inspHtml(p)}</div>`:''}
   <div class="dates"><div><span>${d1[0]}</span>${d1[1]}</div><div><span>${a.approval?'Work may start':'Next or last start'}</span>${fmt(p.start)}</div><div><span>${d3[0]}</span>${d3[1]}</div></div>
-  <div>${p.src?`<span class="chip">${esc(p.src)}</span> `:''}<span class="chip">${esc(p.label)}</span> <span class="chip">${esc(p.type==="ExcStreet"?"Street excavation":p.type)}</span> ${p.isNew?'<span class="chip new">New</span>':''}
+  <div>${p.src?`<span class="chip">${esc(p.src)}</span> `:''}<span class="chip">${esc(p.label)}</span> <span class="chip">${esc(p.type==="ExcStreet"?"Street excavation":p.type)}</span> ${flagsOf(p).map(f=>`<span class="chip flag">${esc(f)}</span> `).join('')}${p.isNew?'<span class="chip new">New</span>':''}
    ${m?`<span class="chip rel">${m.knew?'Already known':'Relayed '+fmt(new Date(m.at))}${lag!=null&&!m.knew?' · '+fmtLag(lag)+' after approval':''}</span>`:''}</div>
   ${m&&m.note?`<div class="note">${esc(m.note)}</div>`:''}
   <div class="acts"><button type="button" data-a="rel">${m?'Edit mark':'Mark relayed'}</button>${p.lat?'<button type="button" data-a="map">Show on map</button>':''}<button type="button" data-a="copy">Copy summary</button></div>
@@ -739,6 +761,8 @@ function pinPopup(p){
   const d=document.createElement('div');d.textContent=`${p.id} · ${p.label} · starts ${fmt(p.start)}`;el.appendChild(d);
   const r=document.createElement('div');r.textContent=short(p.purpose||p.reason||'');el.appendChild(r);
   const c=document.createElement('div');c.innerHTML='Permit contact: '+pocHtml(p);el.appendChild(c);
+  if(p.insp){const i=document.createElement('div');i.innerHTML='City inspector: '+inspHtml(p);el.appendChild(i)}
+  if(flagsOf(p).length){const g=document.createElement('div');g.className='fl';g.textContent=flagsOf(p).join(' · ');el.appendChild(g)}
   return el;
 }
 // Every permit is a dot where it is. Permits on the exact same point share one dot, and its popup lists them (up to 20).
@@ -806,22 +830,22 @@ function act(e){
   const b=e.target.closest('button');if(!b)return;const id=b.closest('[data-id]')?.dataset.id;const p=permits.find(x=>x.id===id);if(!p)return;
   if(b.dataset.a==='rel')openDlg(p);
   if(b.dataset.a==='map'&&p.lat){if(!mapOn){mapOn=true;render()}if(!mapList.includes(p)){view='all';render()}openAfter=p.id;map.setView([p.lat,p.lon],17,{animate:false});if(openAfter)drawPins();$('map').scrollIntoView({behavior:'smooth',block:'center'})}
-  if(b.dataset.a==='copy'){const t=`${p.id} – ${p.blocks.map(x=>x.s+(x.a?' at '+x.a:'')).join('; ')}${p.hood?' ('+p.hood+')':''}. ${p.reason?p.reason+'. ':''}${p.purpose}. ${p.poc?'Permit contact '+pocText(p)+'. ':''}Status ${p.label}. ${p.approved?'Approved '+fmt(p.approved)+', work may start':'Starts'} ${fmt(p.start)}, ends ${fmt(p.end)}. Source: ${p.src||A().short}.`;
+  if(b.dataset.a==='copy'){const t=`${p.id} – ${p.blocks.map(x=>x.s+(x.a?' at '+x.a:'')).join('; ')}${p.hood?' ('+p.hood+')':''}. ${p.reason?p.reason+'. ':''}${p.purpose}. ${p.poc?'Permit contact '+pocText(p)+'. ':''}${inspText(p)?'City inspector '+inspText(p)+' (inspection line '+LINE+'). ':''}${flagsOf(p).length?flagsOf(p).join(', ')+'. ':''}Status ${p.label}. ${p.approved?'Approved '+fmt(p.approved)+', work may start':'Starts'} ${fmt(p.start)}, ends ${fmt(p.end)}. Source: ${p.src||A().short}.`;
     navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy summary',1500)},()=>{b.textContent='Copy failed'})}
 }
 $('list').addEventListener('click',act);$('firstRows').addEventListener('click',act);
 $('firstAll').addEventListener('click',()=>{firstAll=!firstAll;drawFirst()});
 $('look').addEventListener('click',()=>{asTable=!asTable;prefs.asTable=asTable;store.set('prefs',prefs);render()});
 $('copyFirst').addEventListener('click',()=>{const b=$('copyFirst'), n=$('firstRows').querySelectorAll('tbody tr').length;
-  const t=relayList().slice(0,n).map(({p,why})=>`${whereOf(p)}${p.blocks.length>1?' (+'+(p.blocks.length-1)+' more)':''}\n${why.join(', ')}. ${fmt(p.start)}${span(p,' to ')}. ${showAgent(p)?p.agent+'. ':''}${p.id}${p.poc?'. Contact '+pocText(p):''}`).join('\n\n');
+  const t=relayList().slice(0,n).map(({p,why})=>`${whereOf(p)}${p.blocks.length>1?' (+'+(p.blocks.length-1)+' more)':''}\n${why.join(', ')}. ${fmt(p.start)}${span(p,' to ')}. ${showAgent(p)?p.agent+'. ':''}${p.id}${p.poc?'. Contact '+pocText(p):''}${inspText(p)?'. City inspector '+inspText(p):''}`).join('\n\n');
   navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied '+n;setTimeout(()=>b.textContent='Copy list',1500)},()=>{b.textContent='Copy failed'})});
 $('kpis').addEventListener('click',e=>{const b=e.target.closest('.kpi');if(!b)return;view=view===b.dataset.v?'all':b.dataset.v;render()});
-['q','st','hood','why','sort'].forEach(id=>$(id).addEventListener(id==='q'?'input':'change',render));
+['q','st','hood','why','flag','sort'].forEach(id=>$(id).addEventListener(id==='q'?'input':'change',render));
 $('poc').addEventListener('change',scopePoc);
-$('reset').addEventListener('click',()=>{['q','st','hood','why','poc'].forEach(id=>$(id).value='');view='all';scopePoc()});
+$('reset').addEventListener('click',()=>{['q','st','hood','why','flag','poc'].forEach(id=>$(id).value='');view='all';scopePoc()});
 $('showMap').addEventListener('click',()=>{mapOn=!mapOn;prefs.mapOn=mapOn;store.set('prefs',prefs);render()});
 ['co','win','kind'].forEach(id=>$(id).addEventListener('change',()=>{view='all';load()}));
-$('agency').addEventListener('change',()=>{view='all';['q','st','hood','why','poc'].forEach(id=>$(id).value='');setupAgency();load()});
+$('agency').addEventListener('change',()=>{view='all';['q','st','hood','why','flag','poc'].forEach(id=>$(id).value='');setupAgency();load()});
 $('city').addEventListener('change',()=>load());
 $('seen').addEventListener('click',()=>{for(const k in seen)seen[k]=0;store.set('seen',seen);allPermits.forEach(p=>p.isNew=false);render()});
 $('exp').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({marks,exported:new Date().toISOString()},null,1)],{type:'application/json'});
