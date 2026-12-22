@@ -10,17 +10,17 @@
     try {
       var h = +new Date().toLocaleString('en-US', { hour: 'numeric', hourCycle: 'h23', timeZone: 'America/Los_Angeles' });
       var n = (h >= 18 || h < 6);
-      var p = matchMedia('(max-width:640px) and (orientation:portrait)').matches;
-      var sm = matchMedia('(max-width:640px)').matches;
+      // Upright phones, upright tablets, and every window wider than it is tall: one picture for each opening view (view.ts).
+      var up = innerHeight >= innerWidth, p = up && innerWidth <= 640;
       window.__sjcNight = n;
-      window.__sjcPoster = n ? (p ? './poster-phone-night.webp' : './poster-night.webp') : (p ? './poster-phone-opening-26628d637449.webp' : sm ? './poster-tall.webp' : './poster.webp');
+      window.__sjcPoster = n ? (p ? './poster-phone-night.webp' : up ? './poster-upright-night.webp' : './poster-wide-night.webp') : (p ? './poster-phone-opening-26628d637449.webp' : up ? './poster-upright.webp' : './poster-wide.webp');
       var l = document.createElement('link');
       l.rel = 'preload'; l.as = 'image'; l.fetchPriority = 'high'; l.href = window.__sjcPoster;
       document.head.appendChild(l);
     } catch (e) {}
   </script>
   <link rel="preload" href="./data/map.json" as="fetch" type="application/json" crossorigin>
-  <link rel="modulepreload" href="./assets/sjc-plane-guard-a714807bb1c3.js">
+  <link rel="modulepreload" crossorigin href="./assets/index-BYfvB72Y.js">
   <meta name="description" content="A live miniature of San José Mineta International Airport. Watch real flights land, taxi and take off as they happen. Created by Justin Terranova.">
   <link rel="canonical" href="https://liveminiatures.com/sjc/">
   <meta property="og:type" content="website">
@@ -35,29 +35,12 @@
   <meta name="twitter:description" content="A live miniature of San José Mineta International Airport. Watch real flights land, taxi and take off as they happen. Created by Justin Terranova.">
   <meta name="twitter:image" content="https://www.justinterranova.com/sjc/og.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e0603f'/%3E%3Cpath d='M16 5l3 10 9 5v3l-9-3-1 5 3 3H11l3-3-1-5-9 3v-3l9-5z' fill='%23fffaf0'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/sjc-plane-guard-a714807bb1c3.js"></script>
+  <script type="module" crossorigin src="./assets/index-BYfvB72Y.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-Bwp9DrBE.css">
   <link rel="stylesheet" href="./assets/sjc-details-dec10.css">
   <script type="module" src="./assets/sjc-details-dec10.js"></script>
-  <style>@media(max-width:640px) and (orientation:portrait){#poster{inset:0;width:100%;height:100%;object-fit:cover}}body.night-poster #poster{position:fixed!important;inset:0!important;left:0!important;top:0!important;width:100%!important;height:100%!important;object-fit:cover!important;filter:none!important}</style>
-  <style>
-  .ewr-credit-more { display: none; }
-  @media (max-width: 600px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
-    #osm { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 6px; padding: 2px 7px;
-      max-width: calc(100vw - 18px); border-radius: 6px; text-shadow: none;
-      background: #fffaf0db; color: #3b332b; border: 1px solid #d8cab2aa; box-shadow: 0 1px 4px #3c281424; }
-    body.night #osm { background: #12162ad1; color: #e6dfd4; border-color: #3b426755; box-shadow: 0 1px 6px #02041080; }
-    #osm a { color: inherit; }
-    #osm :is(.ewr-credit-desktop, .ewr-credit-label) { display: none; }
-    .ewr-credit-more { display: inline-block; position: static; }
-    .ewr-credit-more summary { cursor: pointer; list-style: none; padding: 1px 4px; font-weight: 600; }
-    .ewr-credit-more summary::-webkit-details-marker { display: none; }
-    .ewr-credit-more div { position: absolute; bottom: calc(100% + 4px); left: 0; right: auto; min-width: max-content;
-      display: grid; padding: 5px 10px; border-radius: 8px; background: #101719f2; color: #fffaf0;
-      border: 1px solid #ffffff22; box-shadow: 0 6px 18px #00000066; }
-    .ewr-credit-more div a { display: flex; align-items: center; min-height: 44px; color: #fffaf0; }
-  }
-  </style>
+  <style>#poster{object-fit:cover;filter:none;width:100%;height:100%;inset:0}@media (aspect-ratio>=10001/10000){#poster{--k:max(min(100vw / 1904, 100vh / 828), 100vw / 2100, 100vh / 1200);width:calc(2100 * var(--k));height:calc(1200 * var(--k));max-width:none;inset:50% auto auto 50%;transform:translate(-50%,-50%)}}</style>
+  <style>.ewr-credit-more{display:none}@media (width<=600px),(orientation:landscape) and (height<=500px) and (pointer:coarse){#osm{max-width:calc(100vw - 18px);text-shadow:none;color:#3b332b;background:#fffaf0db;border:1px solid #d8cab2aa;border-radius:6px;flex-wrap:wrap;align-items:center;gap:3px 6px;padding:2px 7px;display:flex;box-shadow:0 1px 4px #3c281424}body.night #osm{color:#e6dfd4;background:#12162ad1;border-color:#3b426755;box-shadow:0 1px 6px #02041080}#osm a{color:inherit}#osm :is(.ewr-credit-desktop,.ewr-credit-label){display:none}.ewr-credit-more{display:inline-block;position:static}.ewr-credit-more summary{cursor:pointer;padding:1px 4px;font-weight:600;list-style:none}.ewr-credit-more summary::-webkit-details-marker{display:none}.ewr-credit-more div{color:#fffaf0;background:#101719f2;border:1px solid #fff2;border-radius:8px;min-width:max-content;padding:5px 10px;display:grid;position:absolute;bottom:calc(100% + 4px);left:0;right:auto;box-shadow:0 6px 18px #0006}.ewr-credit-more div a{color:#fffaf0;align-items:center;min-height:44px;display:flex}}</style>
 </head>
 <body>
   <script>
@@ -67,7 +50,7 @@
   </script>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="dusk" color-interpolation-filters="sRGB"><feColorMatrix values="0.4 -0.225 0.098 0 0.006 0.103 0.114 0.05 0 0.016 0.086 -0.204 0.472 0 0.051 0 0 0 1 0"/></filter></svg>
   <img id="poster" alt="" fetchpriority="high" decoding="sync">
-  <script>try{document.getElementById('poster').src=window.__sjcPoster||'./poster.webp';}catch(e){}</script>
+  <script>try{document.getElementById('poster').src=window.__sjcPoster||'./poster-wide.webp';}catch(e){}</script>
   <canvas id="scene" role="application" aria-label="Map of San José Mineta International Airport. Drag to move, scroll or pinch to zoom. On a keyboard, arrow keys move it and plus and minus zoom."></canvas>
   <div id="labels" aria-hidden="true"></div>
   <div class="ewr-details-bar" role="group" aria-label="San José map controls">
