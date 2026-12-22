@@ -108,6 +108,13 @@
     .tw-case p { margin: 0; }
     .tw-shot { margin: 0 0 14px; }
     .tw-shot a { border-radius: 8px; }
+    .try { margin-top: 36px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: clamp(20px, 3vw, 44px); padding: clamp(14px, 1.8vw, 22px); border: 1px solid var(--line-2); border-radius: 16px; background: var(--surface); color: var(--ink); text-decoration: none; transition: border-color .15s; }
+    .try:hover { border-color: var(--accent); color: var(--ink); }
+    .try img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--rule); }
+    .try h3 { margin: 0; font: 600 clamp(1.4rem, 1.1rem + 1vw, 2rem)/1.1 var(--sans); letter-spacing: -.03em; }
+    .try p { margin: 12px 0 0; color: var(--ink-2); font-size: 16px; line-height: 1.55; }
+    .try .btn { margin-top: 18px; }
+    @media (max-width: 760px) { .try { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
 <body class="proj">
@@ -182,6 +189,14 @@
           <p class="tw-note">The work screens here are sample builds and recreations with made-up data, not real reports. The San Francisco map is my own project, built from public data.</p>
           <nav class="tw-jump" aria-label="Tools by employer"><a href="#tools-now">Current role</a><a href="#tools-united">United Site Services</a><a href="#tools-peaxy">Peaxy</a><a href="#tools-stuart">Stuart Event Rentals</a><a href="#tools-ceva">CEVA Logistics (Tesla)</a><a href="#tools-msc">MSC</a></nav>
         </header>
+        <a class="try" href="sample-report/">
+          <img src="../../assets/work/sample-report-1100.webp" width="1100" height="688" alt="The sample delivery report: on-time rate, monthly trend against a target, and what stands out." loading="lazy" decoding="async">
+          <div>
+            <h3>Click through a sample report</h3>
+            <p>Filter it, move the target, and find out why deliveries run late. The company and its data are made up.</p>
+            <b class="btn">Open the report</b>
+          </div>
+        </a>
       <div class="tw-group" id="tools-now">
         <div class="tw-ghead">
           <h3>Current role</h3>

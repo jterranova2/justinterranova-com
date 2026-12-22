@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sample delivery report, clickable · Justin Terranova</title>
+  <meta name="description" content="A clickable sample operations report by Justin Terranova: filters, targets, late-delivery reasons and the data model underneath. Every figure is made up." />
+  <meta name="author" content="Justin Terranova" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0a0c0d" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../styles.css?v=64" />
+  <link rel="stylesheet" href="report.css?v=1" />
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://www.justinterranova.com/projects/work/sample-report/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Justin Terranova" />
+  <meta property="og:title" content="A sample report you can click" />
+  <meta property="og:description" content="Filter it, change the target, find out why deliveries run late. Every figure is made up." />
+  <meta property="og:url" content="https://www.justinterranova.com/projects/work/sample-report/" />
+  <meta property="og:image" content="https://www.justinterranova.com/assets/work/sample-report-share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+</head>
+<body class="proj">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../../../">Justin Terranova<span class="brand-role hide-sm">Data and AI Architect</span></a>
+      <nav class="top-nav" id="site-nav" aria-label="Site">
+        <a class="hide-sm" href="../../../#results">Results</a>
+        <a class="hide-sm" href="../../../#experience">Experience</a>
+        <a href="../">Work projects</a>
+        <a class="hide-sm" href="../../../#work">Built</a>
+        <a href="../../../resume.html">Resume</a>
+        <a href="../../../#contact">Contact</a>
+      </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span></button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap sr-page">
+    <p class="crumbs"><a href="../">Work projects</a> <span aria-hidden="true">/</span> Sample report</p>
+    <h1>A report you can click</h1>
+    <p class="hero-sub">A made-up delivery network, one year of deliveries, and one question: why do some arrive late?</p>
+    <p class="rp-made"><b>Sample data.</b> Every name and figure is made up. It runs in the browser, so there's nothing to install or sign in to.</p>
+
+    <section class="rp" id="report" aria-label="Sample delivery report">
+      <div class="rp-bar">
+        <h2>Delivery performance</h2>
+        <div class="rp-tabs" role="tablist" aria-label="Report pages">
+          <button type="button" role="tab" id="tab-report" aria-controls="pane-report" aria-selected="true">Report</button>
+          <button type="button" role="tab" id="tab-model" aria-controls="pane-model" aria-selected="false" tabindex="-1">Data model</button>
+        </div>
+      </div>
+
+      <div id="pane-report" role="tabpanel" aria-labelledby="tab-report">
+        <div class="rp-filters" role="group" aria-label="Filters">
+          <label>Period<select id="f-period"></select></label>
+          <label>Depot<select id="f-depot"></select></label>
+          <label>Service<select id="f-service"></select></label>
+          <div class="rp-target" role="group" aria-labelledby="t-lab"><span id="t-lab">On-time target</span>
+            <span class="rp-step"><button type="button" id="t-down" aria-label="Lower the target by one point">&minus;</button><output id="t-val" aria-live="polite">92%</output><button type="button" id="t-up" aria-label="Raise the target by one point">+</button></span>
+          </div>
+          <button type="button" class="rp-clear" id="f-clear" disabled>Clear filters</button>
+        </div>
+        <p class="rp-scope" id="scope" role="status"></p>
+
+        <div class="rp-cards" id="cards"></div>
+
+        <div class="rp-grid">
+          <section class="rp-card rp-wide" aria-labelledby="c1">
+            <h3 id="c1"></h3><p class="rp-hint">Pick a month to filter the report.<span class="rp-key" id="key"></span></p>
+            <div class="rp-line" id="line"></div>
+          </section>
+          <section class="rp-card" aria-labelledby="c4">
+            <h3 id="c4">What stands out</h3><p class="rp-hint">Worked out from what's selected. Pick one to look closer.</p>
+            <ul class="rp-find" id="finds"></ul>
+          </section>
+          <section class="rp-card" aria-labelledby="c2">
+            <h3 id="c2"></h3><p class="rp-hint">Pick a depot to filter the report.</p>
+            <div class="rp-bars" id="depots"></div>
+          </section>
+          <section class="rp-card rp-wide" aria-labelledby="c3">
+            <h3 id="c3">Why deliveries were late</h3><p class="rp-hint">Pick a reason to see where and when it happens.</p>
+            <div class="rp-bars" id="reasons"></div>
+          </section>
+        </div>
+
+        <section class="rp-card rp-tab" aria-labelledby="c5">
+          <div class="rp-tabhead"><h3 id="c5">The numbers</h3>
+            <label class="rp-by">Show by<select id="t-by"><option value="depot">Depot</option><option value="month">Month</option><option value="reason">Late reason</option><option value="rows">Late deliveries, one by one</option></select></label></div>
+          <div class="rp-scroll" tabindex="0" role="region" aria-labelledby="c5"><table id="table"></table></div>
+          <p class="rp-more" id="t-note"></p>
+        </section>
+      </div>
+
+      <div id="pane-model" role="tabpanel" aria-labelledby="tab-model" hidden>
+        <p class="rp-lede">One table of deliveries in the middle, with small lookup tables around it. Every number in the report comes from here, so no two charts can disagree.</p>
+        <div class="rp-model" id="model"></div>
+        <h3 class="rp-defh">What each number means</h3>
+        <dl class="rp-defs">
+          <div><dt>On time</dt><dd>Deliveries that arrived by the promised day, out of all deliveries.</dd></div>
+          <div><dt>Late</dt><dd>Deliveries that arrived after the promised day. Each has one main reason.</dd></div>
+          <div><dt>Cost per delivery</dt><dd>Total delivery cost divided by the number of deliveries. A late one usually costs more.</dd></div>
+          <div><dt>Status</dt><dd>On target meets the target. Close is within 3 points of it. Off target is anything below that.</dd></div>
+        </dl>
+      </div>
+      <noscript><p class="rp-lede">This report needs JavaScript to run.</p></noscript>
+    </section>
+    <p class="rp-foot">Sample build by Justin Terranova. <a href="../">Back to the work projects</a></p>
+  </main>
+
+  <div class="rp-tip" id="tip" hidden></div>
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <p>&copy; <span class="year">2026</span> Justin Terranova</p>
+      <p>No cookies. <a href="../../../privacy/">How visits are counted.</a></p>
+    </div>
+  </footer>
+  <script src="report.js?v=1" defer></script>
+  <script src="/script.js?v=13" defer></script>
+  <script src="/menu.js?v=1" defer></script>
+  <script src="/jt-count.js?v=6" defer></script>
+</body>
+</html>
