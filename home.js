@@ -56,14 +56,14 @@
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, "p");
   gl.vertexAttribPointer(gl.getAttribLocation(pr, "p"), 2, gl.FLOAT, false, 0, 0);
-  var uT = gl.getUniformLocation(pr, "t"), uW = gl.getUniformLocation(pr, "w"), rip = [], last = 0, seen = true, running = false, t0 = performance.now();
+  var uT = gl.getUniformLocation(pr, "t"), uW = gl.getUniformLocation(pr, "w"), rip = [], last = 0, seen = true, dead = false, running = false, t0 = performance.now();
 
   function size() {
     var W = Math.min(1774, Math.round(cv.clientWidth * Math.min(devicePixelRatio || 1, 1.5))), H = Math.round(W * cv.clientHeight / Math.max(1, cv.clientWidth));
     if (W && (cv.width !== W || cv.height !== H)) { cv.width = W; cv.height = H; gl.viewport(0, 0, W, H); }
   }
   function frame(now) {
-    if (!seen || document.hidden) { running = false; return; }
+    if (dead || !seen || document.hidden) { running = false; return; }
     requestAnimationFrame(frame);
     if (now - last < 30) return;   // about 30 a second is plenty for slow water
     last = now;
@@ -73,7 +73,7 @@
     gl.uniform1f(uT, (now - t0) / 1000); gl.uniform4fv(uW, a); gl.drawArrays(gl.TRIANGLES, 0, 3);
     if (!cv.classList.contains("on")) cv.classList.add("on");
   }
-  function go() { if (!running && seen && !document.hidden) { running = true; requestAnimationFrame(frame); } }
+  function go() { if (!dead && !running && seen && !document.hidden) { running = true; requestAnimationFrame(frame); } }
   function touch(e, f) {
     var b = cv.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
     if (x < 0 || x > 1 || y < 0.03 || y > 1) return;
@@ -88,7 +88,7 @@
     [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(function (p) { gl.texParameteri(gl.TEXTURE_2D, p[0], p[1]); });
     img.insertAdjacentElement("afterend", cv); size();
     addEventListener("resize", size);
-    cv.addEventListener("webglcontextlost", function () { seen = false; cv.remove(); });
+    cv.addEventListener("webglcontextlost", function () { dead = true; cv.remove(); });
     hero.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") touch(e, 0.55); }, { passive: true });
     hero.addEventListener("pointerdown", function (e) { touch(e, 1); }, { passive: true });
     if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; go(); }).observe(hero);

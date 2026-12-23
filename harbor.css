@@ -1,12 +1,14 @@
 /* "Harbor": the look shared by the portfolio pages. Colors come from the harbor photo on the home page.
    One typeface, Archivo, set wide for names and narrow for markings. Add class "hb" to the body to use it. */
+.hb {
+  --sans: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: var(--sans); --mono: var(--sans);
+}
 @media screen {
 .hb {
   --bg: #0a1428; --surface: #0c1830; --panel: #0e1b34; --panel-2: #12213d;
   --ink: #f6f1ea; --ink-2: #c6cfde; --muted: #9aa8bf; --rule: #1f3050; --line-2: #34496f;
   --accent: #ffb48c; --accent-soft: rgba(255, 180, 140, .1); --accent-ink: #2b1206; --track: #1f3050;
-  --sans: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --serif: var(--sans); --mono: var(--sans);
 }
 .hb :is(h1, .sec h2, .contact h2, .crt-h) { font-stretch: 125%; }
 .hb :is(.lbl, .eyebrow, .sectors, .sec-num, .sec-hint, .top-nav, .r-src, .j-when, .wk-go, .crt-go, .build-foot, .foot-inner, .more a) { font-stretch: 88%; }
@@ -38,3 +40,10 @@
 }
 @media screen and (max-width: 360px) { .hb.proj h2 { font-stretch: 105%; } }
 @media screen and (max-width: 760px) { .hb .top .top-nav { background: #0a1428; } }
+@media screen {
+.hb.gal-page { background-color: #080e1c; }
+.hb .rig-moods button[aria-pressed="true"] { border-color: rgba(255, 180, 140, .55); background: rgba(255, 180, 140, .08); }
+.hb :is(.wk-front, .tw-open, .cs-shot a):hover { border-color: rgba(255, 180, 140, .5); }
+.hb .ask form:focus-within { box-shadow: 0 0 0 3px rgba(255, 180, 140, .16); }
+.hb .foot-inner a { display: inline-block; padding-block: 8px; margin-block: -8px; }
+}
