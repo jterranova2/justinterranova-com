@@ -32,13 +32,14 @@
 .rp-kpi .v { margin: 6px 0 8px; color: var(--ink); font: 600 clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem)/1 var(--sans); letter-spacing: -.035em; }
 .st { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); font-size: 13.5px; white-space: nowrap; }
 .st i { flex: none; width: 16px; height: 16px; border-radius: 50%; display: inline-grid; place-items: center; font: 700 11px/1 var(--sans); font-style: normal; color: #04140e; }
-.st-good i { background: var(--accent); } .st-near i { background: var(--warn); } .st-bad i { background: var(--err); }
+.st-good i { background: #8ff5cf; } .st-near i { background: var(--warn); } .st-bad i { background: var(--err); }
 .rp-grid { margin-top: 12px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 .rp-grid .rp-card { grid-column: span 2; } .rp-grid .rp-wide { grid-column: span 3; }
 .rp-hint { margin-top: 4px; color: var(--muted); font-size: 13.5px; line-height: 1.4; }
 .rp-line { position: relative; margin-top: 14px; height: 250px; }
 .rp-line svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .rp-line text { fill: var(--muted); font: 400 12px var(--sans); font-variant-numeric: tabular-nums; }
+.rp-line svg line:not([stroke-dasharray]) { stroke: #2a3d62; } .rp-line circle { stroke: var(--panel-2); }
 .rp-line .lab { fill: var(--ink); font-weight: 600; }
 .rp-line button { position: absolute; top: 0; height: 100%; padding: 0; border: 0; border-radius: 6px; background: none; cursor: pointer; }
 .rp-line button:hover { background: rgba(255,255,255,.04); }
@@ -83,7 +84,7 @@
 .rp-defs div { padding: 14px 16px; border: 1px solid var(--rule); border-radius: 12px; background: var(--panel-2); }
 .rp-foot { margin-top: 18px; color: var(--muted); font-size: 14.5px; }
 .rp-foot a { display: inline-block; padding: 8px 0; color: var(--ink); }
-.rp-tip { position: fixed; z-index: 60; max-width: 240px; padding: 9px 12px; border: 1px solid var(--line-2); border-radius: 9px; background: #171d1f; box-shadow: 0 12px 30px rgba(0,0,0,.5); font-size: 13.5px; line-height: 1.45; color: var(--ink-2); pointer-events: none; }
+.rp-tip { position: fixed; z-index: 60; max-width: 240px; padding: 9px 12px; border: 1px solid var(--line-2); border-radius: 9px; background: #1a2c4f; box-shadow: 0 12px 30px rgba(0,0,0,.5); font-size: 13.5px; line-height: 1.45; color: var(--ink-2); pointer-events: none; }
 .rp-tip b { display: block; color: var(--ink); font-size: 15px; }
 @media (max-width: 980px) {
   .rp-grid .rp-card, .rp-grid .rp-wide { grid-column: 1 / -1; }

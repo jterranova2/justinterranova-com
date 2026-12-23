@@ -1,0 +1,170 @@
+/* Home page, "Harbor": the page runs from dusk over the water, through the night, to first light at the end.
+   Color comes from the harbor photo. One typeface, Archivo, set wide for names and narrow for markings. */
+@media screen {
+/* Hero: the harbor, uncovered */
+.home .hero { background: var(--bg); }
+.home .hero-stage::before, .home .hero-stage::after { display: none; }
+.home .hero-stage { padding-block: clamp(48px, 6vw, 92px) clamp(120px, 15vw, 232px); }
+.home .hero-stage > .hero-harbor-veil { background:
+  linear-gradient(90deg, rgba(10, 20, 40, .62) 0%, rgba(10, 20, 40, .42) 34%, transparent 66%),
+  linear-gradient(0deg, var(--bg) 0%, rgba(10, 20, 40, .5) 9%, transparent 26%); }
+.home .hero h1 { font: 750 clamp(2.9rem, 8.15vw, 7.25rem)/.92 var(--sans); font-stretch: 125%; letter-spacing: -.045em; margin-left: -.05em; white-space: nowrap; background: none; color: var(--ink); -webkit-text-fill-color: currentColor; padding: 0; }
+.home .hero-copy { max-width: none; }
+.home .hero-role { font-weight: 600; font-stretch: 112%; color: var(--accent); margin-top: clamp(16px, 2vw, 28px); }
+.home .hero .hero-sub { color: #e6ebf4; }
+.hero-water { position: absolute; left: 0; top: 66.7%; width: 100%; height: 33.3%; opacity: 0; transition: opacity 1.2s; }
+.hero-water.on { opacity: 1; }
+.home .hero .sectors { font-size: 14px; letter-spacing: .03em; border-top-color: var(--rule); }
+.home .hero .sectors .k { font-weight: 600; }
+
+/* Ask */
+.home .ask-sec { background: var(--bg); border-color: var(--rule); }
+.home .askbar-h h2::before { box-shadow: none; }
+
+/* Sections share one sky, so no boxes and no bands */
+.home .sec { border-top: 0; }
+.home #results { background: linear-gradient(#0a1428, #091124); }
+.home #work, .home .crt { background: #091124; }
+.home #method { background: linear-gradient(#091124, #0a1329); }
+.home #experience { background: #0a1329; }
+.home #skills { background: linear-gradient(#0a1329, #12274b); }
+.home .sec h2 { font-weight: 700; font-size: clamp(1.9rem, 1.2rem + 2.3vw, 3.3rem); line-height: 1; letter-spacing: -.035em; }
+.home .sec-num { font-size: 15px; font-weight: 600; letter-spacing: 0; }
+.home :is(.sec-hint, .r-src) { font-size: 14px; }
+.home .lbl { font-size: 14px; letter-spacing: 0; text-transform: none; }
+.home :is(.wk-go, .crt-go, .build-foot, .more a) { font-size: 15.5px; font-weight: 600; }
+
+/* Results: a stack of shipping containers */
+.home .results { gap: 4px; padding-bottom: 10px; border-bottom: 3px solid #34496f; }
+.home .results li { --c: #35507d; border: 0; border-radius: 2px; color: #fff;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.42) 0 14px, transparent 14px calc(100% - 14px), rgba(0,0,0,.42) calc(100% - 14px)) top / 100% 9px no-repeat,
+    linear-gradient(90deg, rgba(0,0,0,.42) 0 14px, transparent 14px calc(100% - 14px), rgba(0,0,0,.42) calc(100% - 14px)) bottom / 100% 9px no-repeat,
+    linear-gradient(rgba(255,255,255,.13), rgba(255,255,255,.13)) top / 100% 9px no-repeat,
+    linear-gradient(rgba(0,0,0,.24), rgba(0,0,0,.24)) bottom / 100% 9px no-repeat,
+    repeating-linear-gradient(90deg, rgba(0,0,0,.17) 0 3px, rgba(0,0,0,.05) 3px 11px, rgba(255,255,255,.075) 11px 14px, transparent 14px 22px),
+    var(--c); }
+.home .results li:nth-child(1) { --c: #a5432c; }
+.home .results li:nth-child(2) { --c: #1c5f6b; }
+.home .results li:nth-child(3) { --c: #34507f; }
+.home .results li:nth-child(4) { --c: #8c5a17; }
+.home .results li:nth-child(5) { --c: #7a2c3b; }
+.home .results li:nth-child(6) { --c: #2f6049; }
+.home .results li:nth-child(7) { --c: #3f4a63; }
+.home .results li:hover { filter: brightness(1.09); }
+.home .results summary { padding: 28px 24px 26px; border-radius: 2px; }
+.home .results .r-fig { font-weight: 750; font-stretch: 100%; color: #fff; letter-spacing: -.04em; font-size: clamp(2.5rem, 1.7rem + 1.7vw, 3.3rem); }
+.home .results .r-lead .r-fig { font-size: clamp(3rem, 1.9rem + 3.2vw, 4.5rem); }
+.home .results h3 { font-size: 17px; }
+.home :is(.r-arrow, .r-sign), .home .r-src { color: #fff; }
+.home .r-src { opacity: .92; padding-top: 12px; }
+.home .r-story { color: #fff; border-top-color: rgba(255,255,255,.3); margin-inline: 24px; padding-bottom: 8px; font-size: 16px; }
+.home .r-more { border-color: rgba(255,255,255,.5) !important; bottom: 22px; right: 20px; }
+.home .r-more::before, .home .r-more::after { background: #fff; }
+.home .results summary:focus-visible { outline-color: #fff; outline-offset: -4px; }
+.home .results.hoist li { transform: translateY(-46px); opacity: 0; }
+.home .results.hoist.set li { transform: none; opacity: 1; transition: transform .75s cubic-bezier(.2, .75, .25, 1), opacity .3s, filter .2s; transition-delay: calc(var(--n, 0) * 90ms); }
+
+/* Work projects: pictures first */
+.home .wk-front { background: none; border: 0; border-radius: 0; padding: 0; box-shadow: none; }
+.home .wk-front .wk-txt { padding: clamp(20px, 3vw, 40px) 0 20px; }
+.home .wk-front h3 { font-stretch: 118%; font-weight: 700; font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem); }
+.home .wk-thumbs { padding-inline: 0; }
+.home .wk-thumbs li { border-radius: 3px; }
+.home .wk-go { padding-inline: 0; }
+
+/* Things I've built: four different sizes, no boxes */
+.home .builds { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(36px, 4.4vw, 60px) clamp(18px, 2.4vw, 32px); }
+.home .build { grid-column: span 7; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+.home .build:nth-child(2), .home .build:nth-child(3) { grid-column: span 5; }
+.home .build:focus-within { outline: 2px solid var(--accent); outline-offset: 8px; }
+.home .build:hover { transform: none; }
+.home .build-media { aspect-ratio: auto; height: clamp(250px, 29vw, 390px); border: 0; border-radius: 3px; }
+.home .build-media::after { background: none; box-shadow: none; }
+.home .build-txt { padding: 18px 0 0; max-width: 60ch; }
+.home .build h3 { font-weight: 700; font-stretch: 118%; font-size: clamp(1.35rem, 1.1rem + .8vw, 1.75rem); }
+.home .build-txt > p:not(.lbl):not(.build-foot) { font-size: 16px; }
+.home .build .card-pic { background: linear-gradient(#0f2145, #1c3a6d); }
+.home .build .card-pic::before { display: none; }
+.home .media-credit { font-size: 11px; }
+
+.home .crt-tile { border: 0; border-radius: 3px; box-shadow: none; }
+.home .crt-tile:hover { transform: none; }
+.home .crt-h { font-weight: 700; }
+
+/* How I work */
+.home .s-num { width: auto; height: auto; display: block; border: 0; background: none; border-radius: 0; font: 750 clamp(3.6rem, 2.4rem + 3.6vw, 6rem)/.8 var(--sans); font-stretch: 125%; letter-spacing: -.05em; color: var(--accent); }
+.home .steps h3 { font-weight: 700; }
+
+/* Experience: a passage down the page, with one light traveling it */
+.home .jobs { position: relative; padding-left: 34px; }
+.home .jobs::before { content: ""; position: absolute; left: 5px; top: 12px; bottom: 20px; width: 2px; background: linear-gradient(var(--accent), var(--accent)) top / 100% calc(var(--sail, 1) * 100%) no-repeat, #2a3d62; }
+.home .jobs::after { content: ""; position: absolute; left: 0; top: calc(6px + var(--sail, 1) * (100% - 32px)); width: 12px; height: 12px; border-radius: 50%; background: #fff3e9; box-shadow: 0 0 0 5px rgba(255, 180, 140, .28), 0 0 26px 8px rgba(255, 180, 140, .45); }
+.home .jobs li { border-top: 0; position: relative; }
+.home #experience .jobs li { padding-block: 0 34px; }
+.home .j-when { font-size: 17px; font-weight: 600; line-height: 1.4; color: var(--accent); }
+.home .jobs h3 { font-size: 19px; line-height: 1.3; }
+.home .about img { border: 0; border-radius: 3px; }
+
+.home .skills dt { font-size: 17px; }
+.home .skills dd { color: var(--ink-2); }
+.home #skills .skills > div { border-top-color: rgba(198, 207, 222, .2); }
+
+/* Contact: the same harbor at first light */
+.home .contact { position: relative; isolation: isolate; border-top: 0; background: #12274b; padding-block: clamp(72px, 9vw, 130px) clamp(230px, 27vw, 400px); }
+.home .contact::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(#12274b 0%, rgba(18, 39, 75, .55) 24%, transparent 48%), url(assets/portfolio-connected-harbor.webp) 78% 100% / cover no-repeat; }
+.home .contact h2 { font-weight: 750; letter-spacing: -.045em; }
+.home .contact-line { color: #e6ebf4; }
+.home .foot { border-top: 0; }
+
+@media (max-width: 980px) {
+  .home .build, .home .build:nth-child(n) { grid-column: span 6; }
+}
+@media (max-width: 760px) {
+  .home .hero h1 { font-size: clamp(2.7rem, 14.2vw, 6rem); white-space: normal; }
+  .home .hero-stage { padding-block: 34px 236px; }
+  .home .hero-stage > .hero-harbor { top: 0; }
+  .home .hero-stage > .hero-harbor-veil { background: linear-gradient(180deg, rgba(10, 20, 40, .55) 0%, rgba(10, 20, 40, .5) 55%, transparent 74%), linear-gradient(0deg, var(--bg) 0%, transparent 14%); }
+  .home .hero .sectors { font-size: 14px; }
+  .home .build, .home .build:nth-child(n) { grid-column: 1 / -1; }
+  .home .build-media { height: auto; aspect-ratio: 16 / 10.5; }
+  .home .results summary { padding: 22px 14px 20px; }
+  .home .results .r-fig { font-size: clamp(1.7rem, 7.6vw, 2.4rem); }
+  .home .results .r-lead .r-fig { font-size: clamp(2.6rem, 13vw, 4rem); }
+  .home .results h3 { font-size: 15px; }
+  .home .r-src { font-size: 13px; }
+  .home .r-more { bottom: 16px; right: 12px; }
+  .home .r-story { margin-inline: 14px; }
+  .home .jobs { padding-left: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home .results.hoist li { transform: none !important; opacity: 1 !important; transition: none !important; }
+  .hero-water { display: none; }
+}
+}
+
+@media screen {
+  /* First light: the same photo, brighter and warmer than the opening. */
+  .home .contact { background: #1d3a6c; }
+  .home .contact::before { background: linear-gradient(#12274b 0%, rgba(24, 48, 92, .5) 26%, transparent 52%); }
+  .home .contact::after { content: ""; position: absolute; inset: 0; z-index: -2; background: url(assets/portfolio-connected-harbor.webp) 78% 100% / cover no-repeat; filter: brightness(1.28) saturate(1.12) sepia(.12); }
+  .home .contact-links .btn-ghost { color: #fff; background: rgba(10, 20, 40, .5); border-color: rgba(255, 255, 255, .6); }
+  .home #skills .skills > div { align-content: start; padding: 16px 0 18px; border-top: 1px solid rgba(198, 207, 222, .2); }
+  .home .build .card-pic .rig { width: 34%; max-width: 190px; }
+}
+@media screen and (max-width: 760px) {
+  /* The plane would sit behind the intro text on a phone, so cover it with the sky beside it. */
+  .home .hero .harbor-frame::after { content: ""; position: absolute; left: 83.4%; top: 43.4%; width: 5.4%; height: 5.4%;
+    background: url(assets/portfolio-connected-harbor.webp) no-repeat; background-size: 1851.85% 1851.85%; background-position: 82.45% 45.88%;
+    -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent); mask-image: radial-gradient(closest-side, #000 72%, transparent); }
+  .home .contact { padding-bottom: 300px; }
+}
+@media screen and (max-width: 760px) { .home .results li.r-wide .r-fig { font-size: clamp(1.15rem, 6.1vw, 2.1rem); } }
+@media screen {
+  .home .hero-act .btn-ghost { background: rgba(10, 20, 40, .55); color: #fff; }
+  .home .contact-links .btn-ghost { background: rgba(10, 20, 40, .62); }
+}
+@media screen and (max-width: 760px) {
+  .home .hero-stage > .hero-harbor-veil { background: linear-gradient(180deg, rgba(10, 20, 40, .6) 0%, rgba(10, 20, 40, .62) 56%, transparent 76%), linear-gradient(0deg, var(--bg) 0%, transparent 14%); }
+  .home .contact::before { background: linear-gradient(#12274b 0%, rgba(18, 39, 75, .72) 36%, transparent 66%); }
+}

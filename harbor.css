@@ -1,0 +1,40 @@
+/* "Harbor": the look shared by the portfolio pages. Colors come from the harbor photo on the home page.
+   One typeface, Archivo, set wide for names and narrow for markings. Add class "hb" to the body to use it. */
+@media screen {
+.hb {
+  --bg: #0a1428; --surface: #0c1830; --panel: #0e1b34; --panel-2: #12213d;
+  --ink: #f6f1ea; --ink-2: #c6cfde; --muted: #9aa8bf; --rule: #1f3050; --line-2: #34496f;
+  --accent: #ffb48c; --accent-soft: rgba(255, 180, 140, .1); --accent-ink: #2b1206; --track: #1f3050;
+  --sans: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: var(--sans); --mono: var(--sans);
+}
+.hb :is(h1, .sec h2, .contact h2, .crt-h) { font-stretch: 125%; }
+.hb :is(.lbl, .eyebrow, .sectors, .sec-num, .sec-hint, .top-nav, .r-src, .j-when, .wk-go, .crt-go, .build-foot, .foot-inner, .more a) { font-stretch: 88%; }
+.hb .btn:hover { background: #ffc9aa; box-shadow: none; }
+.hb .btn, .hb .btn-ghost { border-radius: 4px; }
+.hb .btn-ghost { border-color: rgba(246, 241, 234, .45); }
+
+/* Header */
+.hb .top { background: rgba(10, 20, 40, .82); border-bottom-color: rgba(198, 207, 222, .14); }
+.hb .top-nav { font-size: 14.5px; font-weight: 500; }
+.hb .top-nav a { color: var(--ink-2); }
+.hb .brand { font-stretch: 112%; }
+
+.hb :is(.top, .foot) { font-stretch: 88%; }
+.hb.proj h1, .hb.gal-page h1 { font-stretch: 125%; font-weight: 750; letter-spacing: -.04em; }
+.hb.proj h2 { font-stretch: 118%; font-weight: 700; letter-spacing: -.03em; }
+.hb .foot { background: #0a1428; }
+.hb .foot-inner { font-size: 14px; }
+.hb .contact { background: linear-gradient(#0a1428, #14294e); }
+.hb .rig { --face: #8ff5cf; }
+}
+@media screen {
+.hb .hero { background: linear-gradient(#0e1e3d, var(--bg)); }
+.hb .hero-stage::before, .hb .hero-stage::after { display: none; }
+.hb.proj .hero h1, .hb.proj h1 { background: none; color: var(--ink); -webkit-text-fill-color: currentColor; }
+.hb.proj .hero .eyebrow + h1, .hb.proj .hero .lbl + h1 { margin-top: 12px; }
+.hb.sf-page .sf-vision, .hb.sf-page .sf-goal { background: var(--bg); }
+.hb.sf-page .sf-big span { text-shadow: none; }
+}
+@media screen and (max-width: 360px) { .hb.proj h2 { font-stretch: 105%; } }
+@media screen and (max-width: 760px) { .hb .top .top-nav { background: #0a1428; } }
