@@ -13,14 +13,14 @@
       // Upright phones, upright tablets, and every window wider than it is tall: one picture for each opening view (view.ts).
       var up = innerHeight >= innerWidth, p = up && innerWidth <= 640;
       window.__sjcNight = n;
-      window.__sjcPoster = n ? (p ? './poster-phone-palms-night.webp' : up ? './poster-upright-palms-night.webp' : './poster-wide-palms-night.webp') : (p ? './poster-phone-palms.webp' : up ? './poster-upright-palms.webp' : './poster-wide-palms.webp');
+      window.__sjcPoster = n ? (p ? './poster-phone-solar-night.webp' : up ? './poster-upright-solar-night.webp' : './poster-wide-solar-night.webp') : (p ? './poster-phone-solar.webp' : up ? './poster-upright-solar.webp' : './poster-wide-solar.webp');
       var l = document.createElement('link');
       l.rel = 'preload'; l.as = 'image'; l.fetchPriority = 'high'; l.href = window.__sjcPoster;
       document.head.appendChild(l);
     } catch (e) {}
   </script>
   <link rel="preload" href="./data/map-86b172d26a.json" as="fetch" type="application/json" crossorigin>
-  <link rel="modulepreload" crossorigin href="./assets/index-BmovUkUF.js">
+  <link rel="modulepreload" crossorigin href="./assets/index-Dh43ukQs.js">
   <meta name="description" content="A live miniature of San José Mineta International Airport. Watch real flights land, taxi and take off as they happen. Created by Justin Terranova.">
   <link rel="canonical" href="https://liveminiatures.com/sjc/">
   <meta property="og:type" content="website">
@@ -35,7 +35,7 @@
   <meta name="twitter:description" content="A live miniature of San José Mineta International Airport. Watch real flights land, taxi and take off as they happen. Created by Justin Terranova.">
   <meta name="twitter:image" content="https://www.justinterranova.com/sjc/og.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e0603f'/%3E%3Cpath d='M16 5l3 10 9 5v3l-9-3-1 5 3 3H11l3-3-1-5-9 3v-3l9-5z' fill='%23fffaf0'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/index-BmovUkUF.js"></script>
+  <script type="module" crossorigin src="./assets/index-Dh43ukQs.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-BVUoj8s-.css">
   <link rel="stylesheet" href="./assets/sjc-details-dec24.css">
   <script type="module" src="./assets/sjc-details-dec24.js"></script>
@@ -50,7 +50,7 @@
   </script>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="dusk" color-interpolation-filters="sRGB"><feColorMatrix values="0.4 -0.225 0.098 0 0.006 0.103 0.114 0.05 0 0.016 0.086 -0.204 0.472 0 0.051 0 0 0 1 0"/></filter></svg>
   <img id="poster" alt="" fetchpriority="high" decoding="sync">
-  <script>try{document.getElementById('poster').src=window.__sjcPoster||'./poster-wide-palms.webp';}catch(e){}</script>
+  <script>try{document.getElementById('poster').src=window.__sjcPoster||'./poster-wide-solar.webp';}catch(e){}</script>
   <canvas id="scene" role="application" aria-label="Map of San José Mineta International Airport. Drag to move, scroll or pinch to zoom. On a keyboard, arrow keys move it and plus and minus zoom."></canvas>
   <div id="labels" aria-hidden="true"></div>
   <div class="ewr-details-bar" role="group" aria-label="San José map controls">
