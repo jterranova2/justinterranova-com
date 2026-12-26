@@ -3,160 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#141210">
+  <meta name="theme-color" content="#0a0c0d">
   <meta name="author" content="Justin Terranova">
-  
-  <title>Newark Airport Live Map (EWR): Real Flights in 3D</title>
-  <meta name="description" content="A live 3D map of Newark Liberty International Airport (EWR). Watch real flights land, taxi and take off, with runways in use and weather. By Justin Terranova.">
-  <link rel="canonical" href="https://www.justinterranova.com/ewr/">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Justin Terranova">
-  <meta property="og:url" content="https://www.justinterranova.com/ewr/">
-  <meta property="og:title" content="Newark Airport Live Map (EWR): Real Flights in 3D">
-  <meta property="og:description" content="A live 3D map of Newark Liberty International Airport (EWR). Watch real flights land, taxi and take off, with runways in use and weather. By Justin Terranova.">
-  <meta property="og:image" content="https://www.justinterranova.com/ewr/og.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="EWR Miniature: a live 3D map of Newark airport with real planes on the runways and taxiways">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Newark Airport Live Map (EWR): Real Flights in 3D">
-  <meta name="twitter:description" content="A live 3D map of Newark Liberty International Airport (EWR). Watch real flights land, taxi and take off, with runways in use and weather. By Justin Terranova.">
-  <meta name="twitter:image" content="https://www.justinterranova.com/ewr/og.jpg">
-  <script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "WebPage",
-   "@id": "https://www.justinterranova.com/ewr/#webpage",
-   "url": "https://www.justinterranova.com/ewr/",
-   "name": "Newark Airport Live Map (EWR): Real Flights in 3D",
-   "description": "A live 3D map of Newark Liberty International Airport (EWR). Watch real flights land, taxi and take off, with runways in use and weather. By Justin Terranova.",
-   "isPartOf": {
-    "@id": "https://www.justinterranova.com/#website"
-   },
-   "about": {
-    "@id": "https://www.justinterranova.com/ewr/#app"
-   },
-   "author": {
-    "@id": "https://www.justinterranova.com/#person"
-   },
-   "primaryImageOfPage": {
-    "@type": "ImageObject",
-    "url": "https://www.justinterranova.com/ewr/og.jpg"
-   },
-   "inLanguage": "en"
-  },
-  {
-   "@type": "WebApplication",
-   "@id": "https://www.justinterranova.com/ewr/#app",
-   "name": "EWR Miniature",
-   "alternateName": [
-    "Newark Airport Live Map",
-    "EWR Live Map"
-   ],
-   "url": "https://www.justinterranova.com/ewr/",
-   "description": "An independent live 3D map of Newark Liberty International Airport. Real flights from public ADS-B data, the runways in use, weather and the AirTrain on a small paper model. Not for navigation, and not affiliated with the Port Authority or any airline.",
-   "applicationCategory": "TravelApplication",
-   "operatingSystem": "Any web browser",
-   "browserRequirements": "Requires JavaScript and WebGL",
-   "isAccessibleForFree": true,
-   "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-   },
-   "image": "https://www.justinterranova.com/ewr/og.jpg",
-   "creator": {
-    "@id": "https://www.justinterranova.com/#person"
-   },
-   "subjectOf": {
-    "@type": "WebPage",
-    "url": "https://www.justinterranova.com/projects/ewr/",
-    "name": "EWR Miniature: how it's built"
-   },
-   "about": {
-    "@type": "Airport",
-    "name": "Newark Liberty International Airport",
-    "iataCode": "EWR",
-    "icaoCode": "KEWR",
-    "sameAs": "https://en.wikipedia.org/wiki/Newark_Liberty_International_Airport"
-   }
-  },
-  {
-   "@type": "Person",
-   "@id": "https://www.justinterranova.com/#person",
-   "name": "Justin Terranova",
-   "url": "https://www.justinterranova.com/",
-   "jobTitle": "Data and AI Architect"
-  }
- ]
-}
-  </script>
-  
+  <title>Newark Airport Live Map (EWR) · Live Miniatures</title>
+  <meta name="description" content="The live 3D map of Newark airport is at liveminiatures.com/ewr/. Created by Justin Terranova.">
+  <link rel="canonical" href="https://liveminiatures.com/ewr/">
   <script>
-    // Before anything is drawn: which loading picture this screen and hour take (style.css places each one where the map will open), fetched at once.
-    // After dark the page starts in its night colors. Rough hours; the 3D scene uses the real sun.
-    try {
-      var h = +new Date().toLocaleString('en-US', { hour: 'numeric', hourCycle: 'h23', timeZone: 'America/New_York' });
-      var tall = matchMedia('(max-width: 640px)').matches;
-      window.__night = h >= 18 || h < 6;
-      window.__poster = './poster' + (tall ? '-tall' : '') + (window.__night ? '-night' : '') + '.webp';
-      var l = document.createElement('link');
-      l.rel = 'preload'; l.as = 'image'; l.fetchPriority = 'high'; l.href = window.__poster;
-      document.head.appendChild(l);
-    } catch (e) {}
+    // The map's home is Live Miniatures. Go there, with whatever the link carried, and leave no extra step for the Back button.
+    location.replace('https://liveminiatures.com/ewr/' + location.search + location.hash);
   </script>
-  <link rel="preload" href="./data/map.json" as="fetch" type="application/json" crossorigin>
-  
-  <script src="https://liveminiatures.com/t.js" defer></script>
-  
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e0603f'/%3E%3Cpath d='M16 5l3 10 9 5v3l-9-3-1 5 3 3H11l3-3-1-5-9 3v-3l9-5z' fill='%23fffaf0'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/index-tB_zlb-X.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C8eVDvzD.css">
+  <noscript><meta http-equiv="refresh" content="0; url=https://liveminiatures.com/ewr/"></noscript>
+  <style>
+    html,body{margin:0;height:100%;background:#0a0c0d;color:#c9d2cf;font:400 16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    body{display:grid;place-items:center;text-align:center;padding:0 20px;box-sizing:border-box}
+    a{color:#eef2f1;display:inline-block;padding:10px 0}
+  </style>
 </head>
 <body>
-  <script>
-    // After dark the page takes the night edge and the bars their night colors, so they do not flash.
-    try {
-      if (window.__night) { document.body.className = 'dim night'; document.documentElement.style.setProperty('--edge', '#070913'); document.querySelector('meta[name="theme-color"]').content = '#070913'; }
-    } catch (e) {}
-  </script>
-  
-  <script>if (window.self === window.top) document.documentElement.classList.add('ewr-standalone')</script>
-  <nav id="ewr-site-head" class="lm-cycle-header" aria-label="Live Miniatures site"><a class="lm-cycle-home" href="https://liveminiatures.com/" aria-label="Live Miniatures home"><span class="lm-cycle-icon" aria-hidden="true">◆</span><span class="lm-cycle-brand" aria-hidden="true">Live Miniatures</span><strong>Home</strong></a><div class="lm-cycle-middle"><a class="lm-cycle-step" href="https://liveminiatures.com/port/" aria-label="Previous miniature: New York Harbor" title="Previous: New York Harbor"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4 6 8l5 4"/></svg></a><p class="lm-cycle-title" aria-current="page" aria-label="Newark Liberty · EWR"><span class="lm-cycle-long" aria-hidden="true">Newark Liberty · EWR</span><span class="lm-cycle-short" aria-hidden="true">Newark · EWR</span></p><a class="lm-cycle-step" href="https://liveminiatures.com/sf/" aria-label="Next miniature: The City of San Francisco" title="Next: The City of San Francisco"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 5 4-5 4"/></svg></a></div></nav>
-  
-  <img id="poster" alt="" fetchpriority="high" decoding="sync">
-  <script>try { document.getElementById('poster').src = window.__poster || './poster.webp'; } catch (e) {}</script>
-  <canvas id="scene" role="application" aria-label="Map of Newark Liberty International Airport. Drag to move, scroll or pinch to zoom. On a keyboard, arrow keys move it and plus and minus zoom."></canvas>
-  <div id="labels" aria-hidden="true"></div>
-  <div class="ewr-details-bar" role="group" aria-label="Newark map controls">
-    <strong class="ewr-details-name">EWR Miniature</strong>
-    <select aria-label="Map details" aria-describedby="ewr-details-keys" aria-controls="panel" disabled><option value="">Map details</option></select>
-    <button type="button" class="ewr-details-search" aria-label="Search" aria-controls="panel" disabled><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m12 12 5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Search</span></button>
-    <span class="ewr-details-status"></span>
-    <span class="ewr-details-say" role="status"></span>
-    <span class="ewr-details-say" id="ewr-details-keys">Choose with the arrow keys, then press Enter to open.</span>
-  </div>
-  <div id="side">
-    <main id="card" class="sheet">
-      <header><button id="back" type="button" aria-label="Back">‹</button><h1>EWR Miniature</h1></header>
-      <p id="intro">An independent, live paper model of Newark Liberty International Airport (EWR), with real flights from public ADS-B data. Not for navigation, and not affiliated with the Port Authority or any airline. Drag, pinch or scroll to explore.</p>
-      <button id="ops" type="button" data-basis="none"><b>Runways in use</b> <span>Waiting for ATIS</span></button>
-      <div id="panel"></div>
-      <p id="feed" role="status" data-state="wait"><span id="feedline">Listening for planes…</span></p>
-    </main>
-    <div id="credit" class="sheet"><p>Created by <a href="https://www.justinterranova.com/" target="_top"><b>Justin Terranova</b></a></p></div>
-  </div>
-  <aside id="alert" class="sheet" role="status" hidden><div><b></b> <span></span></div><button type="button">Details</button></aside>
-  <button id="compass" class="sheet" type="button" aria-label="Turn the map north-up"><span>N</span></button>
-  <p id="toast" class="sheet" role="status" hidden></p>
-  <div id="osm"><span class="credit-by">Created by <a href="https://www.justinterranova.com/" target="_top"><b>Justin Terranova</b></a> · Not for navigation</span><span class="credit-wide"> · </span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a><span id="flights" hidden> · <span class="credit-label">Flight data: </span><a target="_blank" rel="noopener"></a>, <a target="_blank" rel="noopener"></a></span><span class="credit-wide"> · <a href="https://liveminiatures.com/about/#visits" target="_blank" rel="noopener">Privacy</a></span><details class="credit-more"><summary>Credits</summary><div><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> <a href="https://liveminiatures.com/about/#visits" target="_blank" rel="noopener">Privacy</a></div></details></div>
-  <section id="tv" tabindex="-1" aria-label="TV Mode. Press any key to leave." hidden><div class="brand"><p>Created by <b>Justin Terranova</b></p></div><div class="cap"><time></time><b></b><span></span></div><p>Press any key or tap to leave</p></section>
-  <p id="status" role="status"><span class="wait">Unfolding the airport…</span><span class="bad">The map could not load. Please refresh.</span></p>
-  <noscript><p>EWR Miniature is a live 3D map of Newark Liberty International Airport (EWR), created by <a href="https://www.justinterranova.com/">Justin Terranova</a>. It needs JavaScript to run. <a href="https://www.justinterranova.com/projects/ewr/">See how it's built</a>.</p></noscript>
-  
-  <script src="https://liveminiatures.com/map-ui.js?v=2" defer></script>
-  
+  <main>
+    <p>The Newark airport map is at<br><a href="https://liveminiatures.com/ewr/">liveminiatures.com/ewr</a></p>
+    <p>Created by Justin Terranova</p>
+  </main>
 </body>
 </html>
